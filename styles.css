@@ -152,7 +152,7 @@ input.bad,select.bad,textarea.bad{border-color:var(--err); background:#fdf6f4}
 .note.alert-text{white-space:pre-line; color:#8f2a17; font-weight:600}
 
 /* ---- bottom navigation bar ---- */
-body{padding-bottom:84px}
+body:has(.bottomnav){padding-bottom:84px}
 .bottomnav{position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; justify-content:space-around;
   align-items:stretch; gap:2px; padding:6px 8px calc(6px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.97); -webkit-backdrop-filter:saturate(180%) blur(12px); backdrop-filter:saturate(180%) blur(12px);
