@@ -197,6 +197,23 @@ body.lock{overflow:hidden}
   *{animation-duration:.001ms !important; transition-duration:.001ms !important}
 }
 [hidden]{display:none !important}
+
+/* ---- bottom navigation bar ---- */
+body{padding-bottom:84px}
+.bottomnav{position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; justify-content:space-around;
+  align-items:stretch; gap:2px; padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.97); -webkit-backdrop-filter:saturate(180%) blur(12px); backdrop-filter:saturate(180%) blur(12px);
+  border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(19,26,22,.07)}
+.bottomnav .bn{flex:1 1 0; max-width:150px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:3px; min-height:54px; border-radius:14px; text-decoration:none; color:var(--ink3);
+  font-size:11.5px; font-weight:600; line-height:1.1; transition:color .15s ease, background .15s ease}
+.bottomnav .bn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.bottomnav .bn.on{color:var(--green); background:rgba(14,59,46,.08)}
+.bottomnav .bn:active{background:rgba(14,59,46,.14)}
+@media (min-width:820px){
+  .bottomnav{left:50%; right:auto; transform:translateX(-50%); width:min(640px,100%); border:1px solid var(--line);
+    border-bottom:0; border-radius:18px 18px 0 0; box-shadow:0 -10px 30px rgba(19,26,22,.08)}
+}
 </style>
 <style>
 /* service registration call-to-action */
@@ -311,7 +328,7 @@ body.lock{overflow:hidden}
 <footer class="foot">
   <div class="wrap">
     <p class="foot-note" data-i18n="footNote">دليل مستقل غير ربحي، بلا حجوزات ولا أسعار. الصور من ويكيميديا كومنز برخص حرة.</p>
-    <p class="foot-links"><a href="market.html" data-i18n="footMarket">السوق</a> · <a href="my.html" data-i18n="footReg">سجّل خدمتك</a> · <a href="messages.html">رسايلي</a> · <a href="inbox.html" rel="nofollow">لوحة الإدارة</a></p>
+    <p class="foot-links"><a href="inbox.html" rel="nofollow" data-i18n="footInbox">لوحة الإدارة</a></p>
     <details class="credits">
       <summary data-i18n="creditsSum">مصادر الصور والرخص</summary>
       <ul id="creditsList"></ul>
@@ -614,6 +631,283 @@ var FRPRAC=[
  {h:"Comment organiser un séjour",b:"<ul><li>Première semaine : trois nuits au Caire, deux à Louxor, deux à Assouan.</li><li>Semaine de mer : Hurghada ou Charm avec sorties de plongée et une journée dans le désert.</li><li>Semaine tranquille : Le Caire et Siwa, ou Le Caire et le Sinaï.</li><li>Ce ne sont que des suggestions d'ordre, sans réservations ni prix.</li></ul>"},
  {h:"Conseils locaux",b:"<ul><li>Le pourboire est un usage quotidien, quelques petites coupures suffisent.</li><li>Marchander est attendu dans les souks, pas dans les magasins à prix affichés.</li><li>Couvrez épaules et genoux dans les mosquées, et retirez vos chaussures avant d'entrer.</li><li>Buvez de l'eau en bouteille, et en été plus que vous ne le pensez.</li></ul>"}
 ];
+/* ---- extra sections: museums, monuments, marine and nature reserves ---- */
+Object.assign(IMG,{
+ gem:W+"0/04/Grand_Egyptian_Museum_2025.jpg/1280px-Grand_Egyptian_Museum_2025.jpg",
+ tahrir:W+"d/d1/Facade_of_the_Egyptian_Museum%2C_Tahrir_Square%2C_Cairo%2C_Egypt1.jpg/1280px-Facade_of_the_Egyptian_Museum%2C_Tahrir_Square%2C_Cairo%2C_Egypt1.jpg",
+ nubianmuseum:W+"7/77/Aswan_Nubian_Museum_entrance.jpg/1280px-Aswan_Nubian_Museum_entrance.jpg",
+ abusimbel:W+"5/54/Templo_de_Rams%C3%A9s_II%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_03.jpg/1280px-Templo_de_Rams%C3%A9s_II%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_03.jpg",
+ saqqara:W+"4/4f/Saqqara%2C_Pyramid_of_Djoser%2C_Ancient_Egypt.jpg/1280px-Saqqara%2C_Pyramid_of_Djoser%2C_Ancient_Egypt.jpg",
+ hatshepsut:W+"7/74/Templo_funerario_de_Hatshepsut%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_13.jpg/1280px-Templo_funerario_de_Hatshepsut%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_13.jpg",
+ rasmohamed:"https://upload.wikimedia.org/wikipedia/commons/2/2f/Coral_reef_in_Ras_Muhammad_nature_park.JPG",
+ nabq:W+"d/d9/Avicennia_marina_-_Nabq_by_Hatem_Moushir_15.JPG/1280px-Avicennia_marina_-_Nabq_by_Hatem_Moushir_15.JPG",
+ hitan:W+"3/37/The_whales_fossils_at_Wadi_El-Hitan%2C_Egypt_2017.jpg/1280px-The_whales_fossils_at_Wadi_El-Hitan%2C_Egypt_2017.jpg",
+ rayan:W+"6/62/Wadi_El-Rayyan%2C_Fayoum%2C_Egypt_%283%29.jpg/1280px-Wadi_El-Rayyan%2C_Fayoum%2C_Egypt_%283%29.jpg",
+ whitedesert:W+"0/0e/White_Desert%2C_Rock_formations%2C_Egypt.jpg/1280px-White_Desert%2C_Rock_formations%2C_Egypt.jpg"
+});
+IMG.hero=W+"c/c0/Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg/1920px-Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg";
+CREDITS.push(
+ ["Grand Egyptian Museum","Amr F.Nagy","Public domain"],
+ ["Facade of the Egyptian Museum, Tahrir","Diego Delso","CC BY-SA 3.0"],
+ ["Nubian Museum, Aswan","Marc Ryckaert","CC BY 3.0"],
+ ["Temple of Ramses II, Abu Simbel","Diego Delso","CC BY-SA 4.0"],
+ ["Pyramid of Djoser, Saqqara","Vyacheslav Argenberg","CC BY 4.0"],
+ ["Temple of Hatshepsut, Luxor","Diego Delso","CC BY-SA 4.0"],
+ ["Coral reef, Ras Muhammad","Ssr","Public domain"],
+ ["Mangroves, Nabq","Hatem Moushir","CC BY-SA 3.0"],
+ ["Whale fossils, Wadi El Hitan","AhmedMosaad","CC BY-SA 4.0"],
+ ["Wadi El Rayyan, Fayoum","Mohamed Ouda","CC BY-SA 4.0"],
+ ["White Desert rock formations","Vyacheslav Argenberg","CC BY 4.0"]
+);
+CATS.push(
+ {id:"museum",ar:"متاحف",en:"Museums",fr:"Musées"},
+ {id:"monument",ar:"مزارات ومعالم",en:"Sights",fr:"Sites"},
+ {id:"marine",ar:"محميات بحرية",en:"Marine reserves",fr:"Réserves marines"},
+ {id:"reserve",ar:"محميات طبيعية",en:"Nature reserves",fr:"Réserves naturelles"}
+);
+Object.assign(S.ar,{bnHome:"الرئيسية",bnMarket:"السوق",bnProfile:"ملفي",bnMessages:"رسايلي",
+ exploreTitle:"الوجهات والمعالم",countOne:"مكان واحد",countMany:"أماكن"});
+Object.assign(S.en,{bnHome:"Home",bnMarket:"Market",bnProfile:"Profile",bnMessages:"Messages",
+ exploreTitle:"Destinations and sights",countOne:"place",countMany:"places"});
+S.fr=Object.assign(S.fr||{},{skip:"Aller au contenu",brand:"Égypte",brandSub:"Guide de voyage",langBtn:"العربية",
+ heroKicker:"Sept destinations, un seul pays",heroTitle:"Découvrez l'Égypte",
+ heroSub:"Des pyramides de Gizeh à l'oasis de Siwa : un guide pratique des grandes destinations, quand partir et comment se déplacer.",
+ searchLabel:"Chercher une destination ou un site",searchPh:"Chercher : Louxor, plongée, désert…",searchHint:"Les résultats se mettent à jour pendant la saisie",
+ exploreTitle:"Destinations et sites",emptyTitle:"Aucun résultat",emptyBtn:"Afficher tout",
+ practicalTitle:"Avant de partir",practicalLede:"Quatre choses qui évitent beaucoup de recherches.",
+ piTitle:"Compte Pi",piSignin:"Se connecter avec Pi",piChecking:"Vérification de l'environnement Pi…",
+ piFine:"Nous demandons seulement le nom d'utilisateur et ne stockons rien sur un serveur.",
+ footNote:"Un guide indépendant et non commercial. Sans réservations ni prix. Photos de Wikimedia Commons sous licences libres.",
+ svcKicker:"Guides et prestataires",svcTitle:"Faites-vous trouver",svcLede:"Guide, chauffeur, maison d'hôtes, restaurant ou village ? Connectez-vous avec Pi, créez votre profil, et nous le vérifions avant publication.",
+ svcCta:"Créer mon profil",svcMarket:"Parcourir le marché",footMarket:"Marché",svcFine:"L'inscription est gratuite. Les coordonnées ne vont qu'au propriétaire du guide.",
+ footReg:"Mon profil",footInbox:"Administration",
+ creditsSum:"Crédits et licences des photos",creditsNote:"Chaque photo provient de Wikimedia Commons sous la licence indiquée à côté.",
+ sHighlights:"À voir",sWhen:"Quand partir",sMove:"Se déplacer",sTips:"Conseils locaux",
+ countOne:"lieu",countMany:"lieux",close:"Fermer",
+ bnHome:"Accueil",bnMarket:"Marché",bnProfile:"Profil",bnMessages:"Messages"});
+DATA.push(
+{id:"gem",img:IMG.gem,tags:["museum","history"],
+ kw:["gem","grand egyptian museum","tutankhamun","ramses","متحف","المتحف المصري الكبير","المتحف الكبير","توت عنخ آمون","رمسيس","الهرم","giza","جيزة"],
+ ar:{name:"المتحف المصري الكبير",region:"الجيزة، بجوار الأهرامات",line:"أكبر متحف في العالم لآثار حضارة واحدة، ويستقبلك تمثال رمسيس الثاني في البهو.",
+  intro:"المتحف المصري الكبير على هضبة الجيزة، على بعد نحو كيلومترين من الأهرامات. يضم مجموعة توت عنخ آمون كاملة في مكان واحد لأول مرة، وأكثر من مئة ألف قطعة. المدخل الرئيسي يفتح على بهو واسع فيه تمثال رمسيس الثاني، ثم السلالم العظيمة التي تطل على الأهرامات.",
+  hl:["قاعات توت عنخ آمون","تمثال رمسيس الثاني في البهو","السلالم العظيمة وإطلالتها على الأهرامات","قاعة المراكب الشمسية"],
+  when:"احجز التذكرة أونلاين قبل الزيارة، والمتحف مفتوح طول العام. الصباح الباكر أهدأ، وزيارة الأهرامات في نفس اليوم تحتاج بداية مبكرة.",
+  move:"من وسط القاهرة نحو 45 دقيقة بالسيارة أو تطبيق نقل. المتحف على طريق الإسكندرية الصحراوي بجوار الأهرامات، فيمكن الجمع بينهما في يوم واحد.",
+  tips:"التصوير بدون فلاش في أغلب القاعات. خصص ثلاث ساعات على الأقل. ممنوع الأكل والشرب داخل القاعات، وفيه كافيتيريا في الخارج."},
+ en:{name:"Grand Egyptian Museum",region:"Giza, beside the pyramids",line:"The largest museum in the world for a single civilisation, with Ramses II in its atrium.",
+  intro:"The Grand Egyptian Museum sits on the Giza plateau about two kilometres from the pyramids. It holds the complete Tutankhamun collection together for the first time, and more than a hundred thousand objects. The main entrance opens into a wide hall with the colossus of Ramses II, then the grand staircase facing the pyramids.",
+  hl:["The Tutankhamun galleries","The Ramses II colossus in the atrium","The grand staircase and its pyramid view","The solar boats hall"],
+  when:"Book the ticket online before you go; it is open all year. Early morning is quietest, and adding the pyramids the same day means starting early.",
+  move:"About 45 minutes by car or ride app from central Cairo. It sits on the Alexandria desert road next to the pyramids, so the two fit in one day.",
+  tips:"No flash photography in most galleries. Allow at least three hours. No food or drink inside the galleries; there is a café outside."},
+ fr:{name:"Grand Musée égyptien",region:"Gizeh, à côté des pyramides",line:"Le plus grand musée du monde consacré à une seule civilisation, avec Ramsès II dans son atrium.",
+  intro:"Le Grand Musée égyptien occupe le plateau de Gizeh, à deux kilomètres des pyramides. Il réunit pour la première fois l'ensemble de la collection de Toutânkhamon et plus de cent mille objets. L'entrée principale donne sur une vaste salle avec le colosse de Ramsès II, puis le grand escalier face aux pyramides.",
+  hl:["Les salles de Toutânkhamon","Le colosse de Ramsès II dans l'atrium","Le grand escalier et sa vue sur les pyramides","La salle des barques solaires"],
+  when:"Réservez le billet en ligne avant la visite ; le musée est ouvert toute l'année. Le matin est le plus calme, et ajouter les pyramides le même jour impose de commencer tôt.",
+  move:"Environ 45 minutes en voiture ou en VTC depuis le centre du Caire. Il est sur la route du désert d'Alexandrie, à côté des pyramides : les deux se combinent en une journée.",
+  tips:"Pas de flash dans la plupart des salles. Comptez au moins trois heures. Ni nourriture ni boisson dans les salles ; un café se trouve dehors."}},
+{id:"tahrir",img:IMG.tahrir,tags:["museum","history","city"],
+ kw:["egyptian museum","tahrir","متحف","التحرير","المتحف المصري","ميدان التحرير","توت عنخ آمون","cairo","قاهرة","متحف قديم"],
+ ar:{name:"المتحف المصري بالتحرير",region:"وسط القاهرة، ميدان التحرير",line:"المتحف التاريخي في قلب القاهرة، بمبنى وردي وحديقة تماثيل أمامه.",
+  intro:"المتحف المصري بالتحرير أقدم متحف أثري في الشرق الأوسط، افتتح سنة 1902، ومازال يعرض مجموعاته الكلاسيكية: آثار الدولة القديمة والوسطى والحديثة، وكنوز توت عنخ آمون التي انتقل جزء كبير منها إلى المتحف الكبير. المبنى نفسه قطعة أثرية، وميدان التحرير حوله قلب المدينة.",
+  hl:["ما تبقى من مجموعة توت عنخ آمون","قاعات الدولة القديمة في الدور الأرضي","حديقة التماثيل خارج المبنى","قربه من وسط البلد وخان الخليلي"],
+  when:"طول العام. الصباح أهدأ من بعد الظهر، وأيام الأسبوع أقل زحاماً.",
+  move:"محطة مترو التحرير على بعد دقائق سيراً، وهو أسهل وصولاً من الجيزة. من خان الخليلي نحو 20 دقيقة بالسيارة.",
+  tips:"بعض القاعات تُعاد ترتيبها بين فترة وأخرى، فتأكد من المعروض قبل الزيارة. التصوير العادي مسموح بدون فلاش."},
+ en:{name:"Egyptian Museum, Tahrir",region:"Downtown Cairo, Tahrir Square",line:"The historic museum in the heart of Cairo, in a pink building with a garden of statues.",
+  intro:"The Egyptian Museum on Tahrir is the oldest archaeological museum in the Middle East, opened in 1902, and still shows its classic collections: Old, Middle and New Kingdom pieces and the Tutankhamun treasures whose larger part has moved to the Grand Egyptian Museum. The building itself is a monument, and Tahrir Square around it is the centre of the city.",
+  hl:["The Tutankhamun material still held here","The Old Kingdom galleries on the ground floor","The garden of statues outside","Its position beside downtown and Khan el-Khalili"],
+  when:"Open all year. Mornings are quieter than afternoons, and weekdays are less crowded.",
+  move:"Tahrir metro station is a few minutes' walk away, which makes it easier to reach than Giza. About 20 minutes by car from Khan el-Khalili.",
+  tips:"Some galleries are rearranged from time to time, so check what is on show before you go. Ordinary photography is allowed, without flash."},
+ fr:{name:"Musée égyptien du Caire (Tahrir)",region:"Centre-ville, place Tahrir",line:"Le musée historique au cœur du Caire, dans un bâtiment rose et un jardin de statues.",
+  intro:"Le musée égyptien de Tahrir est le plus ancien musée archéologique du Moyen-Orient, ouvert en 1902. Il présente toujours ses collections classiques : Ancien, Moyen et Nouvel Empire, ainsi que les pièces de Toutânkhamon dont la plus grande partie a rejoint le Grand Musée égyptien. Le bâtiment est lui-même un monument, et la place Tahrir qui l'entoure est le centre de la ville.",
+  hl:["Les pièces de Toutânkhamon restées ici","Les salles de l'Ancien Empire au rez-de-chaussée","Le jardin de statues à l'extérieur","Sa proximité du centre et de Khan el-Khalili"],
+  when:"Ouvert toute l'année. Le matin est plus calme que l'après-midi, et les jours de semaine sont moins fréquentés.",
+  move:"La station de métro Tahrir est à quelques minutes à pied, plus simple d'accès que Gizeh. Environ 20 minutes en voiture depuis Khan el-Khalili.",
+  tips:"Certaines salles sont réaménagées de temps à autre : vérifiez ce qui est exposé avant de venir. Photos autorisées, sans flash."}},
+{id:"nubianmuseum",img:IMG.nubianmuseum,tags:["museum","history"],
+ kw:["nubian museum","nubia","متحف النوبة","النوبة","أسوان","aswan","نوبي","متحف"],
+ ar:{name:"متحف النوبة",region:"أسوان",line:"تاريخ النوبة ولغتها وحياتها قبل التهجير وبعده.",
+  intro:"متحف النوبة في أسوان مخصص لثقافة النوبة: الآثار التي أنقذتها اليونسكو من الغرق بعد بناء السد العالي، والبيوت النوبية، والموسيقى، واللغة. مبناه محاط بحديقة صخرية على شكل قرى نوبية، وهو مدخل جيد لفهم ما تراه في القرى حول أسوان.",
+  hl:["قطع من معابد نوبية غارقة","قسم الحياة النوبية والبيوت","الحديقة الصخرية حول المتحف","قربه من الشلال وقرية نوبية"],
+  when:"طول العام، ويغلق جزئياً في بعض الأعياد. ساعتان تكفيان.",
+  move:"في أسوان على طريق الشلال، نحو عشر دقائق من الكورنيش بالسيارة أو التوك توك.",
+  tips:"ادخل المتحف قبل جولة القرى النوبية، فالمعروض يشرح ما ستراه بعدها. التصوير بدون فلاش."},
+ en:{name:"Nubian Museum",region:"Aswan",line:"Nubian history, language and daily life before and after the resettlement.",
+  intro:"The Nubian Museum in Aswan is devoted to Nubian culture: the monuments UNESCO saved from the rising water after the High Dam, Nubian houses, music and language. Its building sits in a rocky garden laid out like Nubian villages, and it is the best introduction to what you see in the villages around Aswan.",
+  hl:["Pieces from drowned Nubian temples","The Nubian life and house section","The rock garden around the museum","Its position near the cataract and a Nubian village"],
+  when:"Open all year, partly closed around some holidays. Two hours is enough.",
+  move:"In Aswan on the Cataract road, about ten minutes from the corniche by car or tuk-tuk.",
+  tips:"Go through the museum before touring the Nubian villages; the exhibits explain what you will see afterwards. No flash."},
+ fr:{name:"Musée nubien",region:"Assouan",line:"L'histoire, la langue et la vie nubiennes avant et après le déplacement des villages.",
+  intro:"Le musée nubien d'Assouan est consacré à la culture nubienne : les monuments sauvés par l'UNESCO après la montée des eaux du haut barrage, les maisons nubiennes, la musique et la langue. Le bâtiment est entouré d'un jardin rocheux dessiné comme des villages nubiens ; c'est la meilleure introduction à ce que l'on voit dans les villages autour d'Assouan.",
+  hl:["Des pièces de temples nubiens engloutis","La section sur la vie et la maison nubiennes","Le jardin rocheux autour du musée","Sa proximité de la cataracte et d'un village nubien"],
+  when:"Ouvert toute l'année, partiellement fermé autour de certaines fêtes. Deux heures suffisent.",
+  move:"À Assouan, sur la route de la cataracte, à une dizaine de minutes de la corniche en voiture ou en touk-touk.",
+  tips:"Visitez le musée avant de parcourir les villages nubiens : les collections expliquent ce que vous verrez ensuite. Sans flash."}},
+{id:"abusimbel",img:IMG.abusimbel,tags:["monument","history"],
+ kw:["abu simbel","ramses","nefertari","أبو سمبل","ابو سمبل","رمسيس","نفرتاري","أسوان","معبد","temple","sun alignment"],
+ ar:{name:"أبو سمبل",region:"أسوان، قرب الحدود السودانية",line:"معبدان نُحتا في الصخر، وأربعة تماثيل لرمسيس الثاني تحرس المدخل.",
+  intro:"أبو سمبل معبدان حُفرا في الجبل في عهد رمسيس الثاني قبل أكثر من ثلاثة آلاف سنة: المعبد الكبير بأربعة تماثيل ضخمة، ومعبد صغير للإلهة حتحور وزوجته نفرتاري. نُقلا حجراً حجراً في الستينيات لإنقاذهما من مياه بحيرة ناصر.",
+  hl:["المعبد الكبير وتماثيل رمسيس الأربعة","معبد نفرتاري","تعامد الشمس مرتين في السنة","البحيرة حول المعبدين"],
+  when:"من أكتوبر إلى مارس أفضل. تعامد الشمس في 22 فبراير و22 أكتوبر حدث مزدحم يحتاج حجزاً مبكراً. الصيف حار جداً.",
+  move:"من أسوان رحلة يوم واحد: طيران نحو 45 دقيقة أو سيارة نحو ثلاث ساعات ونصف في قافلة تبدأ قبل الفجر.",
+  tips:"الزيارة في الصباح الباكر أفضل للضوء والزحام. خذ ماءً وقبعة، فالممر بين المعبدين مكشوف تماماً."},
+ en:{name:"Abu Simbel",region:"Aswan, near the Sudanese border",line:"Two temples cut into the rock, with four colossi of Ramses II guarding the entrance.",
+  intro:"Abu Simbel is two temples carved into the mountain under Ramses II more than three thousand years ago: the Great Temple with four colossal statues, and the smaller temple of Hathor and his wife Nefertari. Both were moved block by block in the 1960s to save them from Lake Nasser.",
+  hl:["The Great Temple and the four colossi","The temple of Nefertari","The twice-yearly sun alignment","The lake around the temples"],
+  when:"October to March is best. The sun alignment on 22 February and 22 October is crowded and needs early booking. Summer is very hot.",
+  move:"A day trip from Aswan: about 45 minutes by air, or three and a half hours by car in a convoy that leaves before dawn.",
+  tips:"Go early for the light and the space. Take water and a hat; the walk between the two temples is fully exposed."},
+ fr:{name:"Abou Simbel",region:"Assouan, près de la frontière soudanaise",line:"Deux temples taillés dans la roche, gardés par quatre colosses de Ramsès II.",
+  intro:"Abou Simbel, ce sont deux temples creusés dans la montagne sous Ramsès II il y a plus de trois mille ans : le grand temple aux quatre colosses, et le petit temple d'Hathor et de Néfertari, son épouse. Les deux ont été déplacés bloc par bloc dans les années 1960 pour les sauver du lac Nasser.",
+  hl:["Le grand temple et les quatre colosses","Le temple de Néfertari","L'alignement solaire deux fois par an","Le lac autour des temples"],
+  when:"D'octobre à mars, c'est le mieux. L'alignement du 22 février et du 22 octobre attire beaucoup de monde et se réserve tôt. L'été est très chaud.",
+  move:"Une excursion à la journée depuis Assouan : environ 45 minutes en avion, ou trois heures et demie en voiture en convoi qui part avant l'aube.",
+  tips:"Partez tôt pour la lumière et l'espace. Emportez de l'eau et un chapeau : le trajet entre les deux temples est totalement exposé."}},
+{id:"saqqara",img:IMG.saqqara,tags:["monument","history"],
+ kw:["saqqara","djoser","step pyramid","سقارة","زوسر","هرم مدرج","الهرم المدرج","منف","memphis","imhotep"],
+ ar:{name:"سقارة وهرم زوسر",region:"الجيزة، جنوب الأهرامات",line:"أقدم هرم في العالم، وأول بناء حجري ضخم في التاريخ.",
+  intro:"سقارة جبانة منف القديمة، وفيها هرم زوسر المدرج، أول هرم بناه المصريون وأول مبنى ضخم من الحجر، صممه إمحوتب نحو 2650 قبل الميلاد. حوله مقابر الدولة القديمة، ومنها مقبرة مري روكا، وأهرامات صغيرة وسرابيوم الأبقار المقدسة.",
+  hl:["هرم زوسر المدرج","مقبرة مري روكا ونقوشها","دهاليز السرابيوم","بانوراما الصحراء في اتجاه الجيزة"],
+  when:"من أكتوبر إلى أبريل. الصباح الباكر أفضل، والموقع مكشوف تماماً للشمس.",
+  move:"نحو 30 دقيقة بالسيارة من الجيزة أو 45 من وسط القاهرة. يزار في نفس يوم الأهرامات أو منف.",
+  tips:"تذكرة المنطقة تشمل أكثر من موقع فاحتفظ بها. بعض المقابر تفتح بالتناوب. لا تصعد على الهرم."},
+ en:{name:"Saqqara and Djoser's pyramid",region:"Giza, south of the pyramids",line:"The oldest pyramid in the world, and the first great stone building in history.",
+  intro:"Saqqara is the necropolis of ancient Memphis. It holds the Step Pyramid of Djoser, the first pyramid the Egyptians built and the first large stone structure, designed by Imhotep around 2650 BC. Around it lie Old Kingdom tombs, including that of Mereruka, smaller pyramids and the Serapeum of the sacred bulls.",
+  hl:["The Step Pyramid of Djoser","The tomb of Mereruka and its reliefs","The Serapeum galleries","The desert view back towards Giza"],
+  when:"October to April. Early morning is best, and the site is completely open to the sun.",
+  move:"About 30 minutes by car from Giza, 45 from central Cairo. Easy to combine with the pyramids or with Memphis.",
+  tips:"One ticket covers several monuments, so keep it. Some tombs open on rotation. Do not climb the pyramid."},
+ fr:{name:"Saqqarah et la pyramide de Djéser",region:"Gizeh, au sud des pyramides",line:"La plus ancienne pyramide du monde et le premier grand bâtiment en pierre de l'histoire.",
+  intro:"Saqqarah est la nécropole de l'ancienne Memphis. On y trouve la pyramide à degrés de Djéser, la première pyramide construite par les Égyptiens et le premier grand édifice en pierre, conçu par Imhotep vers 2650 av. J.-C. Autour s'étendent des tombes de l'Ancien Empire, dont celle de Mérérouka, des pyramides plus petites et le Sérapéum des taureaux sacrés.",
+  hl:["La pyramide à degrés de Djéser","La tombe de Mérérouka et ses reliefs","Les galeries du Sérapéum","La vue sur le désert vers Gizeh"],
+  when:"D'octobre à avril. Le petit matin est le meilleur moment, et le site est totalement exposé au soleil.",
+  move:"Environ 30 minutes en voiture depuis Gizeh, 45 depuis le centre du Caire. Facile à combiner avec les pyramides ou Memphis.",
+  tips:"Un seul billet couvre plusieurs monuments : gardez-le. Certaines tombes ouvrent en rotation. Ne montez pas sur la pyramide."}},
+{id:"hatshepsut",img:IMG.hatshepsut,tags:["monument","history"],
+ kw:["hatshepsut","deir el-bahari","حتشبسوت","الدير البحري","الأقصر","luxor","معبد","temple","punt"],
+ ar:{name:"معبد حتشبسوت",region:"الأقصر، البر الغربي",line:"ثلاثة مدرجات محفورة في الجبل، تحرسها الأعمدة وتطل على النيل.",
+  intro:"معبد حتشبسوت في الدير البحري من أجمل معابد مصر: ثلاثة مدرجات متتابعة على محور واحد مع الجرف الصخري خلفها، وفيها نقوش لرحلتها إلى بلاد بونت. بنته الملكة التي حكمت مصر نحو عشرين سنة في القرن الخامس عشر قبل الميلاد.",
+  hl:["المدرجات الثلاثة والأعمدة","نقوش رحلة بونت","جرف الدير البحري خلف المعبد","قربه من وادي الملوك"],
+  when:"من نوفمبر إلى فبراير. الزيارة في الصباح لأن الشمس تضرب الواجهة بعد الظهر.",
+  move:"على الضفة الغربية للأقصر، نحو 20 دقيقة بالسيارة من العبارة. يزار مع وادي الملوك في نفس الصباح.",
+  tips:"فيه ترام صغير من البوابة إلى المعبد. التصوير داخل المقابر الملحقة قد يحتاج تذكرة إضافية."},
+ en:{name:"Hatshepsut's temple",region:"Luxor, west bank",line:"Three terraces cut against the cliff, held by colonnades and facing the Nile.",
+  intro:"Hatshepsut's temple at Deir el-Bahari is one of Egypt's most beautiful: three terraces on a single axis with the rock cliff rising behind, and reliefs of her expedition to the land of Punt. It was built by the queen who ruled Egypt for about twenty years in the fifteenth century BC.",
+  hl:["The three terraces and their colonnades","The Punt expedition reliefs","The Deir el-Bahari cliff behind the temple","Its closeness to the Valley of the Kings"],
+  when:"November to February. Go in the morning, since the facade takes the sun after midday.",
+  move:"On the west bank of Luxor, about 20 minutes by car from the ferry. Usually paired with the Valley of the Kings in the same morning.",
+  tips:"A small tram runs from the gate to the temple. Photography in the attached tombs may need an extra ticket."},
+ fr:{name:"Temple d'Hatchepsout",region:"Louxor, rive ouest",line:"Un temple à trois terrasses adossé à la falaise, tenu par des colonnades et face au Nil.",
+  intro:"Le temple d'Hatchepsout à Deir el-Bahari est l'un des plus beaux d'Égypte : trois terrasses sur un même axe, avec la falaise qui monte derrière, et des reliefs de son expédition au pays de Pount. Il fut bâti par la reine qui gouverna l'Égypte pendant une vingtaine d'années au XVe siècle av. J.-C.",
+  hl:["Les trois terrasses et leurs colonnades","Les reliefs de l'expédition au pays de Pount","La falaise de Deir el-Bahari derrière le temple","Sa proximité de la Vallée des Rois"],
+  when:"De novembre à février. Venez le matin : la façade prend le soleil après midi.",
+  move:"Sur la rive ouest de Louxor, à environ 20 minutes en voiture du bac. Se combine avec la Vallée des Rois dans la même matinée.",
+  tips:"Un petit tram relie l'entrée au temple. Les photos dans les tombes attenantes peuvent demander un billet supplémentaire."}},
+{id:"rasmohamed",img:IMG.rasmohamed,tags:["marine","sea","nature"],
+ kw:["ras mohammed","ras muhammad","رأس محمد","محمد","شعاب","غطس","سنوركل","diving","sharm","شرم الشيخ","reef","محمية"],
+ ar:{name:"محمية رأس محمد",region:"جنوب سيناء، عند مدخل خليج العقبة",line:"شعاب مرجانية تبدأ من الشاطئ، وأشهر موقع غطس في مصر.",
+  intro:"رأس محمد أول محمية طبيعية في مصر، أُعلنت سنة 1983، وأشهر موقع غطس في البحر الأحمر: شعاب تبدأ من الشاطئ مباشرة، وحائط مرجاني شهير، وقناة مانجروف داخلية. فوق الماء صخور وخلجان، وتحتها شعاب وأسماك بلا رحلة قارب طويلة.",
+  hl:["الشعاب القريبة من الشاطئ","قناة المانجروف","حائط الشعاب الشهير","غروب الشمس على الخليج"],
+  when:"من مارس إلى نوفمبر للغطس والسنوركل. الماء دافئ طول العام تقريباً، والصباح أفضل للضوء والزحام.",
+  move:"نحو 20 دقيقة بالسيارة من شرم الشيخ. الدخول بتذكرة محمية، والرحلات المنظمة تشمل النقل والسنوركل.",
+  tips:"ممنوع لمس الشعاب أو الوقوف عليها، وممنوع أخذ أي شيء من الماء. استخدم واقي شمس مقاوم للماء أو قميصاً واقياً."},
+ en:{name:"Ras Muhammad reserve",region:"South Sinai, at the mouth of the Gulf of Aqaba",line:"Coral reefs right off the shore, and Egypt's best-known dive site.",
+  intro:"Ras Muhammad was Egypt's first protected area, declared in 1983, and is the country's most famous dive site: reefs that start at the beach, a celebrated coral wall, and an inland mangrove channel. Above the water there are cliffs and bays; below it, reef and fish without a long boat ride.",
+  hl:["The reef close to the beach","The mangrove channel","The famous reef wall","Sunset over the gulf"],
+  when:"March to November for diving and snorkelling. The water is warm most of the year, and mornings are best for light and space.",
+  move:"About 20 minutes by car from Sharm el-Sheikh. Entry is by reserve ticket; organised trips include transport and snorkelling.",
+  tips:"Do not touch or stand on the coral, and take nothing from the water. Use reef-safe sunscreen or a rash vest."},
+ fr:{name:"Réserve de Ras Mohammed",region:"Sinaï du Sud, à l'entrée du golfe d'Aqaba",line:"Des récifs coralliens dès la rive, et le site de plongée le plus connu d'Égypte.",
+  intro:"Ras Mohammed est la première aire protégée d'Égypte, créée en 1983, et le site de plongée le plus célèbre du pays : des récifs qui commencent au bord de la plage, une paroi corallienne réputée et un chenal de mangroves à l'intérieur. Au-dessus de l'eau, falaises et criques ; en dessous, récifs et poissons sans long trajet en bateau.",
+  hl:["Le récif près de la plage","Le chenal de mangroves","La paroi corallienne réputée","Le coucher de soleil sur le golfe"],
+  when:"De mars à novembre pour la plongée et le masque et tuba. L'eau est chaude presque toute l'année, et le matin est le meilleur moment.",
+  move:"Environ 20 minutes en voiture depuis Charm el-Cheikh. L'entrée se fait avec un billet de réserve ; les sorties organisées incluent transport et masque et tuba.",
+  tips:"Ne touchez pas le corail et ne marchez pas dessus ; ne prenez rien dans l'eau. Utilisez une crème solaire compatible avec les récifs ou un lycra."}},
+{id:"nabq",img:IMG.nabq,tags:["marine","nature"],
+ kw:["nabq","مانجروف","نبق","محمية نبق","دهب","dahab","شرم الشيخ","mangrove","طيور","birds"],
+ ar:{name:"محمية نبق",region:"جنوب سيناء، بين شرم الشيخ ودهب",line:"أكبر تجمع مانجروف على خليج العقبة، وكثبان رملية وشعاب.",
+  intro:"محمية نبق أطول محمية ساحلية على خليج العقبة، وفيها أجمل غابات المانجروف في مصر: أشجار تنمو في ماء مالح وتحتضن أسماكاً صغيرة وطيوراً. خلف الساحل كثبان رملية وجبال، والبدو يعيشون فيها على الرعي والزراعة المحدودة.",
+  hl:["غابة المانجروف","الكثبان الرملية","الطيور المهاجرة في الخريف والربيع","شعاب قريبة من الشاطئ"],
+  when:"من أكتوبر إلى أبريل للطيور والطقس المعتدل. الصيف حار والسنوركل أفضل في الصباح.",
+  move:"نحو 35 دقيقة بالسيارة من شرم الشيخ على طريق دهب. الدخول بتذكرة محمية.",
+  tips:"امشِ على الممرات الخشبية فقط، فجذور المانجروف حساسة. خذ ماءً، فالمحمية بلا خدمات كثيرة."},
+ en:{name:"Nabq reserve",region:"South Sinai, between Sharm el-Sheikh and Dahab",line:"The largest mangrove stand on the Gulf of Aqaba, with dunes and reefs.",
+  intro:"Nabq is the longest coastal reserve on the Gulf of Aqaba, with Egypt's finest mangrove forest: trees growing in salt water that shelter small fish and birds. Behind the shore lie sand dunes and mountains, and Bedouin families still live there on grazing and small-scale farming.",
+  hl:["The mangrove forest","The sand dunes","Migrating birds in autumn and spring","The reef close to the shore"],
+  when:"October to April for the birds and the milder weather. Summer is hot, and snorkelling is better in the morning.",
+  move:"About 35 minutes by car from Sharm el-Sheikh on the Dahab road. Entry is by reserve ticket.",
+  tips:"Stay on the wooden walkways; the mangrove roots are fragile. Take water, since the reserve has few facilities."},
+ fr:{name:"Réserve de Nabq",region:"Sinaï du Sud, entre Charm el-Cheikh et Dahab",line:"La plus grande mangrove du golfe d'Aqaba, avec dunes et récifs.",
+  intro:"Nabq est la plus longue réserve côtière du golfe d'Aqaba, avec la plus belle mangrove d'Égypte : des arbres qui poussent dans l'eau salée et abritent de petits poissons et des oiseaux. Derrière la côte s'étendent des dunes et des montagnes, et des familles bédouines y vivent encore de l'élevage et d'une agriculture limitée.",
+  hl:["La forêt de mangrove","Les dunes de sable","Les oiseaux migrateurs en automne et au printemps","Le récif près de la rive"],
+  when:"D'octobre à avril pour les oiseaux et un temps plus doux. L'été est chaud et le masque et tuba se pratique mieux le matin.",
+  move:"Environ 35 minutes en voiture depuis Charm el-Cheikh sur la route de Dahab. Entrée avec un billet de réserve.",
+  tips:"Restez sur les passerelles en bois : les racines de mangrove sont fragiles. Emportez de l'eau, la réserve a peu de services."}},
+{id:"hitan",img:IMG.hitan,tags:["reserve","nature","desert"],
+ kw:["wadi el hitan","wadi al-hitan","وادي الحيتان","الحيتان","الفيوم","fayoum","يونسكو","unesco","حفريات","fossils","whales"],
+ ar:{name:"وادي الحيتان",region:"الفيوم، الصحراء الغربية",line:"هياكل حيتان عمرها 40 مليون سنة في قلب الصحراء، وموقع تراث عالمي.",
+  intro:"وادي الحيتان داخل محمية وادي الريان موقع تراث عالمي لليونسكو: هياكل عظمية كاملة لحيتان عاشت هنا عندما كان المكان بحراً قبل نحو 40 مليون سنة. الهياكل ممددة على الرمل كما سقطت، وبعضها بأطراف خلفية تشرح كيف تحولت الحيتان من البر إلى البحر.",
+  hl:["هياكل الحيتان على الرمل","جبل الريان والبحيرات القريبة","تكوينات صخرية وقواقع بحرية","سماء صافية للمراقبة الفلكية"],
+  when:"من أكتوبر إلى أبريل، فالصيف حار جداً في الصحراء. الزيارة نهاراً في رحلة منظمة.",
+  move:"نحو ساعتين بالسيارة من القاهرة إلى الفيوم ثم داخل المحمية. آخر الطريق ترابي، والسيارة العادية تكفي بحذر.",
+  tips:"لا تلمس الهياكل ولا تصعد عليها. خذ ماءً وطعاماً، فالمكان بلا خدمات. الظل قليل جداً."},
+ en:{name:"Wadi El Hitan",region:"Fayoum, Western Desert",line:"Forty-million-year-old whale skeletons in the open desert, a World Heritage site.",
+  intro:"Wadi El Hitan in the Wadi El Rayan reserve is a UNESCO World Heritage site: complete whale skeletons of animals that lived here when this was sea, about 40 million years ago. The skeletons lie on the sand as they fell, some with hind limbs that show how whales moved from land back to water.",
+  hl:["The whale skeletons on the sand","Gebel Rayan and the nearby lakes","Rock formations and sea shells","Clear skies for stargazing"],
+  when:"October to April; summer in the desert is extremely hot. Visit by day on an organised trip.",
+  move:"About two hours by car from Cairo to Fayoum and on into the reserve. The last stretch is a dirt track, fine in an ordinary car with care.",
+  tips:"Do not touch or climb on the skeletons. Take water and food; there are no services. Shade is very limited."},
+ fr:{name:"Wadi El-Hitan",region:"Fayoum, désert occidental",line:"Des squelettes de baleines vieux de 40 millions d'années en plein désert, patrimoine mondial.",
+  intro:"Wadi El-Hitan, dans la réserve de Wadi El-Rayyan, est inscrit au patrimoine mondial de l'UNESCO : des squelettes complets de baleines qui vivaient ici quand la région était une mer, il y a environ 40 millions d'années. Les squelettes reposent sur le sable tels qu'ils sont tombés, certains avec des membres postérieurs qui montrent le retour des baleines à l'eau.",
+  hl:["Les squelettes de baleines sur le sable","Le Gebel Rayyan et les lacs voisins","Formations rocheuses et coquillages marins","Un ciel limpide pour observer les étoiles"],
+  when:"D'octobre à avril ; l'été est très chaud dans le désert. Visite de jour, en excursion organisée.",
+  move:"Environ deux heures en voiture du Caire jusqu'à Fayoum puis dans la réserve. Le dernier tronçon est une piste, praticable en voiture ordinaire avec prudence.",
+  tips:"Ne touchez pas les squelettes et ne montez pas dessus. Emportez eau et nourriture : aucun service sur place. L'ombre est rare."}},
+{id:"rayan",img:IMG.rayan,tags:["reserve","nature","desert"],
+ kw:["wadi el rayan","wadi al-rayyan","وادي الريان","الفيوم","fayoum","بحيرات","شلالات","waterfalls","lakes"],
+ ar:{name:"وادي الريان",region:"الفيوم",line:"بحيرات في وسط الصحراء وشلالات صغيرة بين الكثبان.",
+  intro:"محمية وادي الريان محمية طبيعية في الفيوم، فيها بحيرتان كبيرتان تكونتا من مياه زائدة عن حاجة الزراعة، وشلالات تصب من العليا إلى السفلى. حول البحيرات كثبان رملية وعيون كبريتية، وقريب منها الصحراء السوداء وجبل الريان.",
+  hl:["البحيرات والشلالات","الكثبان الرملية حول البحيرات","العيون الكبريتية","الصحراء السوداء القريبة"],
+  when:"من أكتوبر إلى أبريل. الصيف حار لكن البحيرة تخفف الحرارة في الصباح.",
+  move:"نحو ساعة ونصف من القاهرة إلى الفيوم ثم 30 دقيقة إلى البحيرات. السيارة أسهل من المواصلات العامة.",
+  tips:"الشلالات صغيرة في مواسم الجفاف. المكان مناسب للعائلات، ويحتاج ماءً وطعاماً معك."},
+ en:{name:"Wadi El Rayan",region:"Fayoum",line:"Lakes in the middle of the desert and small waterfalls between the dunes.",
+  intro:"Wadi El Rayan is a nature reserve in Fayoum with two large lakes formed from agricultural drainage water, and waterfalls running from the upper lake to the lower one. Around the water lie sand dunes and sulphur springs, with the Black Desert and Gebel Rayan nearby.",
+  hl:["The lakes and the waterfalls","The dunes around the lakes","The sulphur springs","The nearby Black Desert"],
+  when:"October to April. Summer is hot, though the lake softens it in the morning.",
+  move:"About an hour and a half from Cairo to Fayoum, then 30 minutes to the lakes. A car is much easier than public transport.",
+  tips:"The waterfalls are small in dry seasons. Good for families; bring water and food."},
+ fr:{name:"Wadi El-Rayyan",region:"Fayoum",line:"Des lacs au milieu du désert et de petites cascades entre les dunes.",
+  intro:"Wadi El-Rayyan est une réserve naturelle du Fayoum, avec deux grands lacs formés par les eaux de drainage agricole et des cascades qui passent du lac supérieur au lac inférieur. Autour de l'eau, des dunes et des sources sulfureuses, avec le Désert Noir et le Gebel Rayyan à proximité.",
+  hl:["Les lacs et les cascades","Les dunes autour des lacs","Les sources sulfureuses","Le Désert Noir tout proche"],
+  when:"D'octobre à avril. L'été est chaud, même si le lac l'adoucit le matin.",
+  move:"Environ une heure et demie du Caire à Fayoum, puis 30 minutes jusqu'aux lacs. La voiture est bien plus simple que les transports en commun.",
+  tips:"Les cascades sont petites en saison sèche. Idéal en famille ; emportez eau et nourriture."}},
+{id:"whitedesert",img:IMG.whitedesert,tags:["reserve","nature","desert"],
+ kw:["white desert","الصحراء البيضاء","الفرافرة","farafra","الوادي الجديد","تخييم","camping","chalk"],
+ ar:{name:"الصحراء البيضاء",region:"الوادي الجديد، قرب الفرافرة",line:"تكوينات طباشيرية بيضاء بشكل فطر وخيام، تتحول ذهباً عند الغروب.",
+  intro:"الصحراء البيضاء محمية طبيعية غرب مصر، على بعد نحو 45 كيلومتراً من الفرافرة. الرياح نحتت الطباشير الأبيض إلى أشكال تشبه الفطر والخيام، وبينها تكوينات جيرية وقشرة صحراوية. المبيت في خيام بين التكوينات تجربة مختلفة، والسماء فيها من أصفى ما في مصر.",
+  hl:["تكوينات الفطر والخيمة","غروب الشمس على الطباشير","المبيت في مخيم صحراوي","الصحراء السوداء في الطريق"],
+  when:"من أكتوبر إلى أبريل. ليالي الشتاء باردة جداً، والصيف نهاره حارق.",
+  move:"نحو أربع ساعات ونصف بالسيارة من القاهرة عبر الفرافرة، وآخر الطريق صحراوي. الرحلات المنظمة هي الوسيلة العملية.",
+  tips:"لا تذهب وحدك بسيارة عادية، فالاتجاهات صعبة. خذ طبقات دافئة للّيل، وماءً أكثر مما تظن."},
+ en:{name:"White Desert",region:"New Valley, near Farafra",line:"White chalk formations shaped like mushrooms and tents, turning gold at sunset.",
+  intro:"The White Desert is a national park in western Egypt, about 45 kilometres from Farafra. Wind has carved the white chalk into shapes that look like mushrooms and tents, with limestone and desert crust between them. Camping among the formations is an experience of its own, and the night sky is among the clearest in Egypt.",
+  hl:["The mushroom and tent formations","Sunset on the chalk","A night in a desert camp","The Black Desert on the way"],
+  when:"October to April. Winter nights are very cold, and summer days are scorching.",
+  move:"About four and a half hours by car from Cairo through Farafra, with the last stretch on desert tracks. Organised trips are the practical way.",
+  tips:"Do not go alone in an ordinary car; navigation is hard. Take warm layers for the night and more water than you think."},
+ fr:{name:"Désert Blanc",region:"Vallée Nouvelle, près de Farafra",line:"Des formations de craie blanche en forme de champignons et de tentes, dorées au coucher du soleil.",
+  intro:"Le Désert Blanc est un parc national de l'ouest de l'Égypte, à environ 45 kilomètres de Farafra. Le vent a sculpté la craie blanche en formes de champignons et de tentes, entre lesquelles alternent calcaire et croûte désertique. Dormir sous tente parmi les formations est une expérience à part, et le ciel nocturne est parmi les plus purs d'Égypte.",
+  hl:["Les formations en champignons et en tentes","Le coucher de soleil sur la craie","Une nuit dans un camp du désert","Le Désert Noir sur la route"],
+  when:"D'octobre à avril. Les nuits d'hiver sont très froides et les journées d'été brûlantes.",
+  move:"Environ quatre heures et demie en voiture du Caire via Farafra, le dernier tronçon sur piste. Les excursions organisées sont la solution pratique.",
+  tips:"N'y allez pas seul en voiture ordinaire : l'orientation est difficile. Prenez des couches chaudes pour la nuit et plus d'eau que prévu."}}
+);
+
 DATA.forEach(function(d){ if(FRDEST[d.id]) d.fr=FRDEST[d.id]; });
 PRAC.forEach(function(p,i){ if(FRPRAC[i]) p.fr=FRPRAC[i]; });
 var HAY={};
@@ -667,8 +961,7 @@ function renderCards(){
   });
   var n=list.length, label="";
   if(n>0){
-    if(state.lang==="ar") label = n===1 ? "وجهة واحدة" : n+" وجهات";
-    else label = n===1 ? ("1 "+t("countOne")) : (n+" "+t("countMany"));
+    label = n===1 ? t("countOne") : (n+" "+t("countMany"));
   }
   txt($("#resultCount"), label);
   $("#empty").hidden = n>0;
@@ -940,5 +1233,11 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
   start();
 })();
 </script>
-<a data-deed-badge href="https://deed.page/?ref=badge" target="_blank" rel="noopener nofollow" aria-label="Published with deed.page" style="all:initial;position:fixed;right:10px;bottom:10px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:4px 8px;border-radius:6px;background:rgba(22,20,15,.78);color:#f6f3ec;font:500 11px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.9">Published with deed.page</a><a data-deed-report href="https://deed.page/abuse?site=egypt-travel-guide-app" target="_blank" rel="noopener nofollow" aria-label="Report abuse on this site" style="all:initial;position:fixed;right:10px;bottom:38px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:2px 6px;border-radius:5px;background:rgba(22,20,15,.6);color:#f6f3ec;font:500 10px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.75">Report abuse</a></body>
+<a data-deed-badge href="https://deed.page/?ref=badge" target="_blank" rel="noopener nofollow" aria-label="Published with deed.page" style="all:initial;position:fixed;right:10px;bottom:86px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:4px 8px;border-radius:6px;background:rgba(22,20,15,.78);color:#f6f3ec;font:500 11px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.9">Published with deed.page</a><a data-deed-report href="https://deed.page/abuse?site=egypt-travel-guide-app" target="_blank" rel="noopener nofollow" aria-label="Report abuse on this site" style="all:initial;position:fixed;right:10px;bottom:114px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:2px 6px;border-radius:5px;background:rgba(22,20,15,.6);color:#f6f3ec;font:500 10px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.75">Report abuse</a><nav class="bottomnav" aria-label="التنقل">
+  <a class="bn on" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg><span data-i18n="bnHome">الرئيسية</span></a>
+  <a class="bn" href="market.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg><span data-i18n="bnMarket">السوق</span></a>
+  <a class="bn" href="my.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.6-3.6 4-5.2 7-5.2s5.4 1.6 7 5.2"/></svg><span data-i18n="bnProfile">ملفي</span></a>
+  <a class="bn" href="messages.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v9h-9l-4 3.5v-3.5h-2z"/></svg><span data-i18n="bnMessages">رسايلي</span></a>
+</nav>
+</body>
 </html>
