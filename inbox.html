@@ -85,6 +85,8 @@
     top.appendChild(el("span","tag", o.username || ""));
     card.appendChild(top);
     card.appendChild(el("div","pcard-meta", [o.type, o.city, o.price_pi ? (o.price_pi + " π") : ""].filter(Boolean).join(" · ")));
+    if(o.email){ var em = el("p","note","الإيميل: " + o.email); em.dir = "ltr"; card.appendChild(em); }
+    if(o.phone){ var ph = el("p","note","الهاتف: " + o.phone); ph.dir = "ltr"; card.appendChild(ph); }
     if(o.description) card.appendChild(el("p","pcard-desc", o.description));
     card.appendChild(el("p","note", "اتقدّم: " + ETG.fmtDate(o.created_at || o.submitted_at)));
 

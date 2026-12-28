@@ -104,6 +104,18 @@
         <p class="hint">اكتب الرقم بالبي بس، من غير أي عملة تانية.</p>
         <p class="err" id="priceErr">السعر لازم يكون رقم بالبي.</p>
       </div>
+      <div class="field">
+        <label for="email">البريد الإلكتروني <span style="color:var(--err)">*</span></label>
+        <input type="email" id="email" maxlength="120" inputmode="email" dir="ltr" placeholder="name@example.com">
+        <p class="hint">مش بيظهر في السوق. بيوصل لصاحب الدليل بس عشان يراجع ملفك.</p>
+        <p class="err" id="emailErr">اكتب بريد إلكتروني صحيح.</p>
+      </div>
+      <div class="field">
+        <label for="phone">رقم الهاتف <span style="color:var(--err)">*</span></label>
+        <input type="tel" id="phone" maxlength="20" inputmode="tel" dir="ltr" placeholder="01012345678 أو +201012345678">
+        <p class="hint">مش بيظهر في السوق. بيوصل لصاحب الدليل بس عشان يراجع ملفك.</p>
+        <p class="err" id="phoneErr">اكتب رقم موبايل مصري صحيح (01xxxxxxxxx أو +201xxxxxxxxx).</p>
+      </div>
       <button class="btn" type="submit" id="saveBtn">احفظ وأبعت للمراجعة</button>
       <p class="note" id="saveStatus"></p>
     </form>
@@ -158,6 +170,8 @@
     $("city").value = p.city || "";
     $("desc").value = p.description || "";
     $("pricePi").value = p.price_pi || "";
+    $("email").value = p.email || "";
+    $("phone").value = p.phone || "";
     $("descCount").textContent = String((p.description || "").length);
   }
 
@@ -174,7 +188,9 @@
       type: $("type").value,
       city: $("city").value.trim(),
       description: $("desc").value.trim(),
-      price_pi: $("pricePi").value.trim()
+      price_pi: $("pricePi").value.trim(),
+      email: $("email").value.trim(),
+      phone: $("phone").value.trim().replace(/[\s\-().]/g, "")
     };
     var ok = true;
     if(f.name.length < 2){ fail("nameErr", true); ok = false; } else fail("nameErr", false);
@@ -182,6 +198,8 @@
     if(f.city.length < 2){ fail("cityErr", true); ok = false; } else fail("cityErr", false);
     if(f.description.length > 800){ fail("descErr", true); ok = false; } else fail("descErr", false);
     if(f.price_pi && !/^\d{1,7}(\.\d{1,2})?$/.test(f.price_pi)){ fail("priceErr", true); ok = false; } else fail("priceErr", false);
+    if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(f.email)){ fail("emailErr", true); ok = false; } else fail("emailErr", false);
+    if(!/^(\+20|0020|0)1\d{9}$/.test(f.phone)){ fail("phoneErr", true); ok = false; } else fail("phoneErr", false);
     if(!ok) return;
 
     $("saveBtn").disabled = true;
