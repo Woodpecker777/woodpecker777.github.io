@@ -36,6 +36,15 @@
     <p>ملفك مربوط بحساب باي بتاعك. أي تعديل بيرجع لصاحب الدليل يراجعه قبل ما يظهر في السوق.</p>
   </div>
 
+  <section class="card" id="sessionCard">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">الحساب</h2>
+      <button class="btn-ghost btn-sm" type="button" id="signOutBtn">تسجيل خروج</button>
+    </div>
+    <p class="note">تسجيل الخروج بيقفل الجلسة على السيرفر وبيمسح التوكن من المتصفح، وبعدها بيعمل دخول جديد بحساب باي على طول.</p>
+    <p class="note" id="signOutStatus"></p>
+  </section>
+
   <section class="card" id="loginCard" hidden>
     <h2>سجّل دخول الأول</h2>
     <p>عشان تعمل ملفك أو تعدّله، لازم تدخل بحساب باي. بنطلب اسم المستخدم بس.</p>
@@ -188,6 +197,29 @@
         : (code === "bad_request" ? "في حاجة في البيانات مش مظبوطة. راجع الحقول." : "مش عارفين نحفظ دلوقتي. جرّب تاني.");
     }).then(function(){ $("saveBtn").disabled = false; });
   };
+
+  /* Always-visible sign-out. It does not depend on the header, which only shows
+     its own sign-out control when a username happens to be cached: this button
+     ends the session on the server, drops the stored token, then starts a real
+     Pi sign-in again, so the account and its role are rebuilt from scratch. */
+  (function(){
+    var btn = $("signOutBtn"), status = $("signOutStatus");
+    if(!btn) return;
+    btn.onclick = function(){
+      btn.disabled = true;
+      status.textContent = "بنقفل الجلسة…";
+      ETGAPI.logout().then(function(){
+        status.textContent = "اتقفلت الجلسة. بنعمل دخول جديد بحساب باي…";
+        return ETGAPI.login();
+      }).then(function(){
+        status.textContent = "تم الدخول من جديد. بنحدّث الصفحة…";
+        location.reload();
+      }).catch(function(e){
+        btn.disabled = false;
+        status.textContent = ETG.loginError(e) || "مش عارفين ندخل دلوقتي. جرّب تاني.";
+      });
+    };
+  })();
 
   ETG.requireLogin(function(){
     ETGAPI.me().then(function(d){
