@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سوق الخدمات | دليل مصر</title>
+<meta name="description" content="مرشدين وسواقين وبيوت ضيافة ومطاعم وقرى في مصر، كلهم اتراجعوا واتوافق عليهم من صاحب الدليل.">
+<meta name="theme-color" content="#0e3b2e">
+<link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="دليل مصر">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 4l9 24H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 20h10" stroke="currentColor" stroke-width="2.2"/></svg>
+      </span>
+      <span class="brand-txt"><strong>دليل مصر</strong><small>Egypt Travel Guide</small></span>
+    </a>
+    <nav class="navlinks">
+      <a class="navlink on" href="market.html">السوق</a>
+      <a class="navlink" href="my.html">ملفي</a>
+      <a class="navlink" href="messages.html">رسايلي</a>
+      <span class="who" id="who" hidden></span>
+      <button class="btn-ghost btn-sm" type="button" id="authBtn">دخول بحساب باي</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="head">
+    <p class="eyebrow">سوق الخدمات</p>
+    <h1>ناس محلية تثق فيهم</h1>
+    <p>مرشدين وسواقين وبيوت ضيافة ومطاعم وقرى. كل واحد هنا اتوافق عليه من صاحب الدليل، والتواصل معاه جوه التطبيق.</p>
+  </div>
+
+  <div style="display:grid;gap:10px;grid-template-columns:1fr;margin-top:14px" class="searchrow">
+    <input type="search" id="q" placeholder="دوّر بالاسم أو المدينة" aria-label="بحث">
+    <select id="city" aria-label="المدينة"><option value="">كل المدن</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="toolbar"><span class="count" id="count">—</span></div>
+
+  <div class="cards" id="cards"></div>
+  <div class="empty" id="empty" hidden>لسه مفيش مزودين منشورين. أول ما صاحب الدليل يوافق على حد، هتلاقيه هنا.</div>
+  <div class="loading" id="loading">بنحمّل السوق…</div>
+
+  <section class="card cta">
+    <h2>انت مرشد أو عندك مكان؟</h2>
+    <p>سجّل دخول بحساب باي، واعمل ملفك، وصاحب الدليل يراجعه وينشره.</p>
+    <a class="btn" href="my.html">اعمل ملفي</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-note">دليل مستقل غير ربحي، بلا حجوزات ولا مدفوعات. التواصل بينك وبين المزود جوه التطبيق.</p>
+    <p class="foot-links"><a href="./">الصفحة الرئيسية</a> · <a href="my.html">ملفي</a> · <a href="messages.html">رسايلي</a> · <a href="inbox.html" rel="nofollow">لوحة الإدارة</a></p>
+  </div>
+</footer>
+
+<script src="api.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = ETG.$;
+  var all = [], type = "all", city = "", q = "";
+  ETG.mountHeader();
+
+  function render(){
+    var box = $("cards"); box.textContent = "";
+    var items = all.filter(function(p){
+      if(type !== "all" && p.type !== type) return false;
+      if(city && p.city !== city) return false;
+      if(q){
+        var hay = [p.name, p.city, p.description, p.type].join(" ").toLowerCase();
+        if(hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    $("count").textContent = items.length === 0 ? "" : (items.length === 1 ? "مزود واحد" : items.length + " مزودين");
+    $("empty").hidden = items.length !== 0;
+    if(items.length === 0 && all.length > 0) $("empty").textContent = "مفيش نتايج مطابقة للفلتر أو البحث.";
+
+    items.forEach(function(p){
+      var a = document.createElement("a");
+      a.className = "pcard";
+      a.href = "p.html?id=" + encodeURIComponent(p.username);
+      var top = document.createElement("div"); top.className = "pcard-top";
+      var nm = document.createElement("div"); nm.className = "pcard-name"; nm.textContent = p.name || "مزود خدمة";
+      top.appendChild(nm);
+      if(p.type){ var t = document.createElement("span"); t.className = "tag"; t.textContent = p.type; top.appendChild(t); }
+      a.appendChild(top);
+      var meta = document.createElement("div"); meta.className = "pcard-meta";
+      var bits = []; if(p.city) bits.push(p.city); if(p.price_pi) bits.push(p.price_pi + " π");
+      meta.textContent = bits.join(" · ");
+      a.appendChild(meta);
+      if(p.description){ var d = document.createElement("p"); d.className = "pcard-desc"; d.textContent = p.description; a.appendChild(d); }
+      var f = document.createElement("div"); f.className = "pcard-foot"; f.textContent = "التفاصيل ›"; a.appendChild(f);
+      box.appendChild(a);
+    });
+  }
+
+  function chips(){
+    var box = $("chips"); box.textContent = "";
+    var seen = [];
+    all.forEach(function(p){ if(p.type && seen.indexOf(p.type) === -1) seen.push(p.type); });
+    ["all"].concat(seen).forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip";
+      b.textContent = t === "all" ? "الكل" : t;
+      b.setAttribute("aria-pressed", type === t ? "true" : "false");
+      b.onclick = function(){ type = t; chips(); render(); };
+      box.appendChild(b);
+    });
+  }
+
+  function cities(){
+    var sel = $("city"), seen = {};
+    all.forEach(function(p){ if(p.city) seen[p.city] = 1; });
+    Object.keys(seen).sort().forEach(function(c){
+      var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
+    });
+    sel.onchange = function(){ city = sel.value; render(); };
+  }
+
+  function load(){
+    ETGAPI.providers().then(function(d){
+      all = (d.providers || []).slice();
+      all.sort(function(a,b){ return String(b.updated_at||"").localeCompare(String(a.updated_at||"")); });
+      $("loading").hidden = true;
+      cities(); chips(); render();
+    }).catch(function(){
+      $("loading").textContent = "مش عارفين نحمّل السوق دلوقتي. حاول تحدّث الصفحة.";
+    });
+  }
+
+  $("q").oninput = function(){ q = $("q").value.trim().toLowerCase(); render(); };
+  load();
+})();
+</script>
+<a data-deed-badge href="https://deed.page/?ref=badge" target="_blank" rel="noopener nofollow" aria-label="Published with deed.page" style="all:initial;position:fixed;right:10px;bottom:10px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:4px 8px;border-radius:6px;background:rgba(22,20,15,.78);color:#f6f3ec;font:500 11px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.9">Published with deed.page</a><a data-deed-report href="https://deed.page/abuse?site=egypt-travel-guide-app" target="_blank" rel="noopener nofollow" aria-label="Report abuse on this site" style="all:initial;position:fixed;right:10px;bottom:38px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:2px 6px;border-radius:5px;background:rgba(22,20,15,.6);color:#f6f3ec;font:500 10px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.75">Report abuse</a></body>
+</html>

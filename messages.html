@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسايلي | دليل مصر</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e3b2e">
+<link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="دليل مصر">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 4l9 24H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 20h10" stroke="currentColor" stroke-width="2.2"/></svg>
+      </span>
+      <span class="brand-txt"><strong>دليل مصر</strong><small>Egypt Travel Guide</small></span>
+    </a>
+    <nav class="navlinks">
+      <a class="navlink" href="market.html">السوق</a>
+      <a class="navlink" href="my.html">ملفي</a>
+      <a class="navlink on" href="messages.html">رسايلي</a>
+      <span class="who" id="who" hidden></span>
+      <button class="btn-ghost btn-sm" type="button" id="authBtn">دخول بحساب باي</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow">
+  <div class="head">
+    <p class="eyebrow">جوه التطبيق</p>
+    <h1>رسايلي</h1>
+    <p>كل الكلام بينك وبين المزودين هنا. مفيش أرقام تليفونات ولا تواصل بره التطبيق.</p>
+  </div>
+
+  <section class="card" id="loginCard" hidden>
+    <h2>سجّل دخول الأول</h2>
+    <p>الرسايل بتتفتح بحساب باي بتاعك، عشان محدش غيرك يشوفها.</p>
+    <button class="btn" type="button" id="loginBtn">دخول بحساب باي</button>
+    <p class="note" id="loginNote"></p>
+  </section>
+
+  <div class="loading" id="loading">بنحمّل رسايلك…</div>
+  <div class="empty" id="empty" hidden>لسه مفيش رسايل. افتح السوق وابعت رسالة لأي مزود.</div>
+  <div id="threads"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap narrow">
+    <p class="foot-note">دليل مستقل غير ربحي، بلا حجوزات ولا مدفوعات.</p>
+    <p class="foot-links"><a href="./">الصفحة الرئيسية</a> · <a href="market.html">السوق</a> · <a href="my.html">ملفي</a></p>
+  </div>
+</footer>
+
+<script src="api.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = ETG.$;
+  ETG.mountHeader();
+
+  function bubbles(container, list){
+    container.textContent = "";
+    if(!list.length){
+      var e = document.createElement("div");
+      e.className = "thread-meta";
+      e.textContent = "لسه مفيش رسايل.";
+      container.appendChild(e);
+      return;
+    }
+    list.forEach(function(m){
+      var el = document.createElement("div");
+      el.className = "bubble " + (m.mine ? "me" : "them");
+      el.textContent = m.body || "";
+      var t = document.createElement("span"); t.className = "t"; t.textContent = ETG.fmtDate(m.at);
+      el.appendChild(t);
+      container.appendChild(el);
+    });
+  }
+
+  ETG.requireLogin(function(){
+    ETGAPI.threads().then(function(d){
+      var list = d.threads || [];
+      $("loading").hidden = true;
+      $("empty").hidden = list.length !== 0;
+      var box = $("threads"); box.textContent = "";
+
+      list.forEach(function(t){
+        var card = document.createElement("section");
+        card.className = "card";
+        var head = document.createElement("div"); head.className = "thread-head";
+        var nm = document.createElement("span"); nm.className = "thread-name"; nm.textContent = t.with;
+        var meta = document.createElement("span"); meta.className = "thread-meta";
+        meta.textContent = (t.message_count || 0) + " رسالة · " + ETG.fmtShort(t.last_at);
+        head.appendChild(nm); head.appendChild(meta);
+        card.appendChild(head);
+
+        var body = document.createElement("div"); body.className = "thread-body"; card.appendChild(body);
+
+        var form = document.createElement("form"); form.className = "reply";
+        var input = document.createElement("input");
+        input.type = "text"; input.placeholder = "اكتب رسالتك…"; input.maxLength = 2000; input.autocomplete = "off";
+        var btn = document.createElement("button"); btn.className = "btn"; btn.type = "submit"; btn.textContent = "ابعت";
+        form.appendChild(input); form.appendChild(btn); card.appendChild(form);
+
+        var note = document.createElement("p"); note.className = "note"; card.appendChild(note);
+
+        function load(){
+          ETGAPI.messages(t.id).then(function(md){ bubbles(body, md.messages || []); })
+            .catch(function(){ note.textContent = "مش عارفين نحمّل الرسايل دلوقتي."; });
+        }
+
+        form.onsubmit = function(ev){
+          ev.preventDefault();
+          var text = input.value.trim();
+          if(!text) return;
+          btn.disabled = true;
+          ETGAPI.send(t.id, text).then(function(){
+            input.value = "";
+            note.textContent = "اتبعتت.";
+            load();
+          }).catch(function(err){
+            note.textContent = (err && err.status === 429)
+              ? "بعتّ رسايل كتير في وقت قصير. استنى شوية."
+              : "الرسالة ماتبعتتش. جرّب تاني.";
+          }).then(function(){ btn.disabled = false; });
+        };
+
+        load();
+        box.appendChild(card);
+      });
+    }).catch(function(){
+      $("loading").textContent = "مش عارفين نحمّل رسايلك دلوقتي. حاول تحدّث الصفحة.";
+    });
+  });
+})();
+</script>
+<a data-deed-badge href="https://deed.page/?ref=badge" target="_blank" rel="noopener nofollow" aria-label="Published with deed.page" style="all:initial;position:fixed;right:10px;bottom:10px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:4px 8px;border-radius:6px;background:rgba(22,20,15,.78);color:#f6f3ec;font:500 11px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.9">Published with deed.page</a><a data-deed-report href="https://deed.page/abuse?site=egypt-travel-guide-app" target="_blank" rel="noopener nofollow" aria-label="Report abuse on this site" style="all:initial;position:fixed;right:10px;bottom:38px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:2px 6px;border-radius:5px;background:rgba(22,20,15,.6);color:#f6f3ec;font:500 10px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.75">Report abuse</a></body>
+</html>
