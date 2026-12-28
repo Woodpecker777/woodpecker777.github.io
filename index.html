@@ -198,6 +198,19 @@ body.lock{overflow:hidden}
 }
 [hidden]{display:none !important}
 </style>
+<style>
+/* service registration call-to-action */
+.svc-sec{padding-block:10px 40px}
+.svc-card{background:linear-gradient(180deg,#fff,#fbf8f1); border:1px solid var(--line); border-radius:var(--r-lg); padding:22px; box-shadow:var(--sh)}
+.svc-kicker{margin:0 0 8px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.svc-card h2{font-size:clamp(1.2rem,4.6vw,1.5rem)}
+.svc-lede{margin:8px 0 0; font-size:14.5px; color:var(--ink2); max-width:46ch}
+.btn-svc{display:inline-flex; align-items:center; justify-content:center; margin-top:16px; width:100%; border-radius:12px; background:var(--green); color:#fff; text-decoration:none; padding:14px 18px; font-size:15px; font-weight:700; min-height:50px}
+.btn-svc:hover{background:var(--green2)}
+.svc-fine{margin-top:11px; font-size:12.5px; color:var(--ink3)}
+.btn-svc-ghost{display:inline-flex; align-items:center; justify-content:center; margin-top:10px; width:100%; border-radius:12px; background:#fff; border:1px solid var(--line); color:var(--ink); text-decoration:none; padding:13px 18px; font-size:15px; font-weight:700; min-height:48px}
+.btn-svc-ghost:hover{border-color:#cfc4ac}
+</style>
 </head>
 <body>
 
@@ -265,6 +278,19 @@ body.lock{overflow:hidden}
     </div>
   </section>
 
+  <section class="svc-sec" id="svc" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <div class="svc-card">
+        <p class="svc-kicker" data-i18n="svcKicker">للمرشدين وأصحاب الخدمات</p>
+        <h2 id="svcTitle" data-i18n="svcTitle">خلّي المسافرين يوصلوا لك</h2>
+        <p class="svc-lede" data-i18n="svcLede">مرشد، سواق، بيت ضيافة، مطعم أو قرية؟ سجّل خدمتك، وإحنا نراجعها قبل ما تظهر في الدليل.</p>
+        <a class="btn-svc" href="my.html" data-i18n="svcCta">سجّل خدمتك</a>
+        <a class="btn-svc-ghost" href="market.html" data-i18n="svcMarket">تصفح السوق</a>
+        <p class="svc-fine" data-i18n="svcFine">التسجيل مجاني، وبيانات التواصل بتوصل لصاحب الدليل بس.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="pi-sec" id="piSec" aria-labelledby="piTitle">
     <div class="wrap">
       <div class="pi-card">
@@ -285,6 +311,7 @@ body.lock{overflow:hidden}
 <footer class="foot">
   <div class="wrap">
     <p class="foot-note" data-i18n="footNote">دليل مستقل غير ربحي، بلا حجوزات ولا أسعار. الصور من ويكيميديا كومنز برخص حرة.</p>
+    <p class="foot-links"><a href="market.html" data-i18n="footMarket">السوق</a> · <a href="my.html" data-i18n="footReg">سجّل خدمتك</a> · <a href="messages.html">رسايلي</a> · <a href="inbox.html" rel="nofollow">لوحة الإدارة</a></p>
     <details class="credits">
       <summary data-i18n="creditsSum">مصادر الصور والرخص</summary>
       <ul id="creditsList"></ul>
@@ -368,7 +395,7 @@ var S={
   practicalTitle:"قبل السفر",practicalLede:"أربعة أشياء تُغني عن كثير من البحث.",
   piTitle:"حساب Pi",piSignin:"تسجيل الدخول بحساب Pi",piChecking:"جارٍ التحقق من بيئة Pi…",
   piFine:"نطلب اسم المستخدم فقط، ولا نحتفظ بأي بيانات على خادم.",
-  footNote:"دليل مستقل غير ربحي، بلا حجوزات ولا أسعار. الصور من ويكيميديا كومنز برخص حرة.",
+  footNote:"دليل مستقل غير ربحي، بلا حجوزات ولا أسعار. الصور من ويكيميديا كومنز برخص حرة.",svcKicker:"للمرشدين وأصحاب الخدمات",svcTitle:"خلّي المسافرين يوصلوا لك",svcLede:"مرشد، سواق، بيت ضيافة، مطعم أو قرية؟ ادخل بحساب باي، اعمل ملفك، وإحنا نراجعه قبل ما يظهر في السوق.",svcCta:"اعمل ملفي",svcMarket:"تصفح السوق",footMarket:"السوق",svcFine:"التسجيل مجاني، وبيانات التواصل بتوصل لصاحب الدليل بس.",footReg:"اعمل ملفي",footInbox:"لوحة الإدارة",
   creditsSum:"مصادر الصور والرخص",creditsNote:"كل صورة من ويكيميديا كومنز تحت الرخصة المذكورة بجوارها.",
   sHighlights:"أهم ما تراه",sWhen:"متى تزور",sMove:"كيف تتنقل",sTips:"نصائح محلية",
   countOne:"وجهة واحدة",countMany:"وجهات",close:"إغلاق"},
@@ -380,7 +407,7 @@ var S={
   practicalTitle:"Before you go",practicalLede:"Four things that save a lot of searching.",
   piTitle:"Pi account",piSignin:"Sign in with Pi",piChecking:"Checking for the Pi environment…",
   piFine:"We ask for your username only and store nothing on a server.",
-  footNote:"An independent, non-commercial guide. No bookings, no prices. Photos from Wikimedia Commons under free licences.",
+  footNote:"An independent, non-commercial guide. No bookings, no prices. Photos from Wikimedia Commons under free licences.",svcKicker:"For guides and service providers",svcTitle:"Let travellers find you",svcLede:"A guide, a driver, a guesthouse, a restaurant or a village? Sign in with Pi, create your profile, and we review it before it appears in the marketplace.",svcCta:"Create my profile",svcMarket:"Browse the marketplace",footMarket:"Marketplace",svcFine:"Registration is free. Contact details go to the guide’s owner only.",footReg:"My profile",footInbox:"Admin",
   creditsSum:"Photo credits and licences",creditsNote:"Every photo is from Wikimedia Commons under the licence named beside it.",
   sHighlights:"What to see",sWhen:"When to go",sMove:"Getting around",sTips:"Local tips",
   countOne:"destination",countMany:"destinations",close:"Close"}
@@ -531,7 +558,7 @@ S.fr={skip:"Aller au contenu",brand:"Égypte",brandSub:"Guide de voyage",
  practicalTitle:"Avant de partir",practicalLede:"Quatre points qui épargnent beaucoup de recherches.",
  piTitle:"Compte Pi",piSignin:"Se connecter avec Pi",piChecking:"Vérification de l'environnement Pi…",
  piFine:"Nous demandons uniquement votre nom d'utilisateur et ne stockons rien sur un serveur.",
- footNote:"Un guide indépendant et non commercial. Sans réservations ni prix. Photos de Wikimedia Commons sous licences libres.",
+ footNote:"Un guide indépendant et non commercial. Sans réservations ni prix. Photos de Wikimedia Commons sous licences libres.",svcKicker:"Guides et prestataires",svcTitle:"Faites-vous trouver",svcLede:"Guide, chauffeur, maison d’hôtes, restaurant ou village ? Connectez-vous avec Pi, créez votre profil, et nous le vérifions avant publication.",svcCta:"Créer mon profil",svcMarket:"Parcourir le marché",footMarket:"Marché",svcFine:"L’inscription est gratuite. Les coordonnées ne vont qu’au propriétaire du guide.",footReg:"Mon profil",footInbox:"Administration",
  creditsSum:"Crédits et licences des photos",creditsNote:"Chaque photo provient de Wikimedia Commons sous la licence indiquée à côté.",
  sHighlights:"À voir",sWhen:"Quand partir",sMove:"Se déplacer",sTips:"Conseils locaux",
  countOne:"destination",countMany:"destinations",close:"Fermer"};
@@ -687,6 +714,9 @@ function openSheet(id){
 function closeSheet(){
   $("#sheet").hidden=true; document.body.classList.remove("lock");
   if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  /* Leaving a destination is a break between content: the one place
+     Pi's Ads guide puts an interstitial. See the Pi Ads block below. */
+  if(window.__piAds) window.__piAds.transition();
 }
 
 function applyLang(){
@@ -731,16 +761,101 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 </script>
 <script>
 /* ------------------------------------------------------------
-   Pi SDK — sign-in with the username scope only.
-   Set PI_SANDBOX to true only if you open the app through
-   sandbox.minepi.com. For the registered app URL it stays false.
+   Pi Ads — interstitial only.
+
+   Follows Pi's Ads guide (developers.minepi.com/docs/setup-ads/Ads)
+   and the Ads module in the Pi SDK reference.
+
+   Ad type: "interstitial" only.
+   - Banner: Pi's guide states banner ads are NOT supported through the
+     SDK; they are switched on with "Enable Loading Banner Ads" in the
+     Developer Portal (Dev Ad Network > Settings). Nothing to do here.
+   - Rewarded: meant for granting an in-app reward. This guide gives no
+     reward, so a rewarded ad has nothing to pay for.
+
+   Placement: one interstitial when a destination panel is closed, which
+   is the "natural transition point or break between content" the guide
+   describes. It is never shown over content being read, and it is not
+   requested on page load, so nothing renders into the page and the
+   layout never shifts. Throttled to 1 per 3 closes and 90s apart.
+
+   Availability: isAdReady() -> requestAd() -> showAd(), the guide's
+   "Interstitial Ads Advanced Usage" flow. Support is read once from
+   nativeFeaturesList() ("ad_network"), as the guide's "Support for Ad
+   Network on user's Pi Browser" section says.
+
+   No other ad network is loaded anywhere in this page.
    ------------------------------------------------------------ */
 (function(){
-  var PI_SANDBOX = false;
-  var SDK_URL = "https://sdk.minepi.com/pi-sdk.js";
-  var SDK_TIMEOUT = 8000;
-  var INIT_TIMEOUT = 8000;
+  var AD_TYPE = "interstitial";
+  var CLOSES_PER_AD = 3;
+  var MIN_GAP_MS = 90000;
 
+  var PiApi = null;
+  var supported = null;      /* null = not known yet, then true / false */
+  var closes = 0;
+  var lastShown = 0;
+  var busy = false;
+
+  /* The sign-in script calls this once Pi.init() has resolved, which is
+     when the SDK's modules become usable. */
+  window.__piAdsReady = function(Pi){
+    PiApi = Pi;
+    try{
+      if(Pi && typeof Pi.nativeFeaturesList === "function"){
+        Pi.nativeFeaturesList().then(function(list){
+          supported = Array.isArray(list) && list.indexOf("ad_network") !== -1;
+        }, function(){ supported = null; });
+      }
+    }catch(e){ supported = null; }
+  };
+
+  function showInterstitial(){
+    if(busy) return;
+    if(supported === false) return;
+    if(!PiApi || !PiApi.Ads || typeof PiApi.Ads.showAd !== "function") return;
+    busy = true;
+    function done(){ busy = false; }
+
+    Promise.resolve()
+      .then(function(){ return PiApi.Ads.isAdReady(AD_TYPE); })
+      .then(function(res){
+        if(res && res.ready === true){
+          lastShown = Date.now();
+          return PiApi.Ads.showAd(AD_TYPE).then(function(out){
+            if(out && out.result === "ADS_NOT_SUPPORTED") supported = false;
+          });
+        }
+        /* No ad loaded yet: ask for the next one instead of blocking
+           the reader. A later transition may have one ready. */
+        return PiApi.Ads.requestAd(AD_TYPE).then(function(req){
+          if(req && req.result === "ADS_NOT_SUPPORTED") supported = false;
+        });
+      })
+      .catch(function(){ /* ads must never break the guide */ })
+      .then(done, done);
+  }
+
+  window.__piAds = {
+    transition: function(){
+      closes++;
+      if(closes % CLOSES_PER_AD !== 0) return;
+      if(Date.now() - lastShown < MIN_GAP_MS) return;
+      showInterstitial();
+    }
+  };
+})();
+</script>
+<script src="api.js?v=11"></script>
+<script>
+/* ------------------------------------------------------------
+   Pi SDK — sign-in with the username scope only.
+   The SDK is loaded and initialised by api.js (sandbox:false, the value for
+   the registered app URL), so this page does not carry its own copy.
+   ------------------------------------------------------------ */
+(function(){
+  /* Phase Two: this page uses the one Pi SDK loader in api.js, so the home page
+     cannot drift from the API client again. The UI states below are unchanged. */
   var statusEl = document.getElementById("piStatus");
   var btn = document.getElementById("piSignin");
   var userEl = document.getElementById("piUser");
@@ -786,64 +901,44 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
   }
   window.__piRelabel = function(){ if(phase==="checking"){ statusEl.textContent = (window.S && S[lang()].piChecking) || statusEl.textContent; } else { paint(); } };
 
-  function withTimeout(promise, ms){
-    return new Promise(function(resolve, reject){
-      var done=false;
-      var id=setTimeout(function(){ if(!done){ done=true; reject(new Error("timeout")); } }, ms);
-      promise.then(function(v){ if(!done){ done=true; clearTimeout(id); resolve(v); } },
-                   function(e){ if(!done){ done=true; clearTimeout(id); reject(e); } });
-    });
-  }
-
-  function loadSdk(){
-    return new Promise(function(resolve, reject){
-      if(window.Pi && window.Pi.init) return resolve(window.Pi);
-      var s=document.createElement("script");
-      s.src=SDK_URL; s.async=true;
-      var settled=false;
-      var id=setTimeout(function(){ if(!settled){ settled=true; reject(new Error("timeout")); } }, SDK_TIMEOUT);
-      s.onload=function(){ if(settled) return; settled=true; clearTimeout(id);
-        if(window.Pi && window.Pi.init) resolve(window.Pi); else reject(new Error("no Pi object")); };
-      s.onerror=function(){ if(settled) return; settled=true; clearTimeout(id); reject(new Error("load failed")); };
-      document.head.appendChild(s);
-    });
-  }
-
   function start(){
-    var ua = navigator.userAgent || "";
-    var looksLikePi = /PiBrowser/i.test(ua);
-    if(!looksLikePi){
-      /* Outside the Pi Browser: one clear line, no button, no SDK request. */
-      phase="outside"; paint(); return;
-    }
+    /* No user-agent guessing: try the real SDK and let it decide. */
     phase="checking"; paint();
-    loadSdk()
+    ETGAPI.initPi()
       .then(function(Pi){
-        return withTimeout(Pi.init({version:"2.0", sandbox:PI_SANDBOX}), INIT_TIMEOUT);
+        phase="ready"; paint();
+        /* Ads can only be used after Pi.init() resolves. */
+        if(window.__piAdsReady) window.__piAdsReady(Pi);
+        /* A session already in this browser is shown only while the server still
+           accepts it; api.js clears it on a 401. */
+        if(ETGAPI.session()){
+          ETGAPI.me().then(function(out){
+            if(out && out.user && out.user.username){ username=out.user.username; phase="signed"; paint(); }
+          }).catch(function(){});
+        }
       })
-      .then(function(){ phase="ready"; paint(); })
-      .catch(function(){ phase="slow"; paint(); });
+      .catch(function(){ phase="outside"; paint(); });
   }
 
+  /* Sign-in now really signs in: api.js asks Pi for an access token, the Worker
+     verifies it with Pi, and the session it returns is the one the other pages use. */
   btn.addEventListener("click", function(){
     if(phase!=="ready") return;
-    if(!window.Pi || !window.Pi.authenticate){ phase="slow"; paint(); return; }
     phase="signing"; paint();
-    var auth;
-    try{
-      auth = window.Pi.authenticate(["username"], function onIncompletePaymentFound(){ /* no payments in this app */ });
-    }catch(e){ phase="failed"; statusEl.textContent=L[lang()].failed; btn.hidden=false; btn.disabled=false; return; }
-    withTimeout(auth, 30000).then(function(res){
-      username = (res && res.user && res.user.username) ? res.user.username : "";
+    ETGAPI.login().then(function(out){
+      username = (out && out.user && out.user.username) || "";
       if(!username) throw new Error("no username");
       phase="signed"; paint();
-    }).catch(function(){
-      phase="failed"; statusEl.textContent=L[lang()].failed; btn.hidden=false; btn.disabled=false;
+    }).catch(function(e){
+      phase="failed";
+      var code = (e && e.message) || "";
+      statusEl.textContent = (code==="auth-timeout"||code==="sdk-timeout"||code==="init-timeout") ? L[lang()].slow : L[lang()].failed;
+      btn.hidden=false; btn.disabled=false;
     });
   });
 
   start();
 })();
 </script>
-</body>
+<a data-deed-badge href="https://deed.page/?ref=badge" target="_blank" rel="noopener nofollow" aria-label="Published with deed.page" style="all:initial;position:fixed;right:10px;bottom:10px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:4px 8px;border-radius:6px;background:rgba(22,20,15,.78);color:#f6f3ec;font:500 11px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.9">Published with deed.page</a><a data-deed-report href="https://deed.page/abuse?site=egypt-travel-guide-app" target="_blank" rel="noopener nofollow" aria-label="Report abuse on this site" style="all:initial;position:fixed;right:10px;bottom:38px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:2px 6px;border-radius:5px;background:rgba(22,20,15,.6);color:#f6f3ec;font:500 10px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.75">Report abuse</a></body>
 </html>
