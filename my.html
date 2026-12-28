@@ -36,15 +36,6 @@
     <p>ملفك مربوط بحساب باي بتاعك. أي تعديل بيرجع لصاحب الدليل يراجعه قبل ما يظهر في السوق.</p>
   </div>
 
-  <section class="card" id="sessionCard">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-      <h2 style="margin:0">الحساب</h2>
-      <button class="btn-ghost btn-sm" type="button" id="signOutBtn">تسجيل خروج</button>
-    </div>
-    <p class="note">تسجيل الخروج بيقفل الجلسة على السيرفر وبيمسح التوكن من المتصفح، وبعدها بيعمل دخول جديد بحساب باي على طول.</p>
-    <p class="note" id="signOutStatus"></p>
-  </section>
-
   <section class="card" id="loginCard" hidden>
     <h2>سجّل دخول الأول</h2>
     <p>عشان تعمل ملفك أو تعدّله، لازم تدخل بحساب باي. بنطلب اسم المستخدم بس.</p>
@@ -216,30 +207,52 @@
     }).then(function(){ $("saveBtn").disabled = false; });
   };
 
-  /* Always-visible sign-out. It does not depend on the header, which only shows
-     its own sign-out control when a username happens to be cached: this button
-     ends the session on the server, drops the stored token, then starts a real
-     Pi sign-in again, so the account and its role are rebuilt from scratch. */
-  (function(){
-    var btn = $("signOutBtn"), status = $("signOutStatus");
-    if(!btn) return;
-    btn.onclick = function(){
-      btn.disabled = true;
-      status.textContent = "بنقفل الجلسة…";
-      ETGAPI.logout().then(function(){
-        status.textContent = "اتقفلت الجلسة. بنعمل دخول جديد بحساب باي…";
-        return ETGAPI.login();
-      }).then(function(){
-        status.textContent = "تم الدخول من جديد. بنحدّث الصفحة…";
-        location.reload();
-      }).catch(function(e){
-        btn.disabled = false;
-        status.textContent = ETG.loginError(e) || "مش عارفين ندخل دلوقتي. جرّب تاني.";
-      });
-    };
-  })();
+  /* One control for both directions, in the header: "تسجيل خروج" while signed in,
+     "دخول بحساب باي" while signed out.
+
+     Signing out ends the session on the server, drops the stored token and leaves
+     the page signed out. It must never call Pi.authenticate() by itself: inside Pi
+     Browser that returns the cached account silently, so the page would reload
+     straight back into a signed-in state and the button would look dead. A new
+     sign-in happens only when the button is tapped again while signed out. */
+  var authBtn = $("authBtn");
+  function paintAuth(){
+    if(!authBtn) return;
+    var signedIn = !!(window.ETGAPI && ETGAPI.session());
+    authBtn.disabled = false;
+    authBtn.textContent = signedIn ? "تسجيل خروج" : "دخول بحساب باي";
+    authBtn.onclick = function(){ signedIn ? signOut() : startLogin(); };
+    var who = $("who");
+    if(who && !signedIn){ who.textContent = ""; who.hidden = true; }
+  }
+
+  function startLogin(){
+    authBtn.disabled = true;
+    authBtn.textContent = "بنسجّل دخول…";
+    ETG.login().then(function(){ location.reload(); })
+      .catch(function(e){ paintAuth(); var m = ETG.loginError(e); if(m) alert(m); });
+  }
+
+  function signOut(){
+    authBtn.disabled = true;
+    authBtn.textContent = "بنقفل الجلسة…";
+    return ETGAPI.logout().then(function(){
+      ETG.setName("");
+      var who = $("who"); if(who){ who.textContent = ""; who.hidden = true; }
+      $("statusCard").hidden = true;
+      $("formCard").hidden = true;
+      $("loading").hidden = true;
+      paintAuth();
+      ETG.showLoginCard();
+      var n = $("loginNote");
+      if(n){ n.className = "note"; n.textContent = "خرجت من حسابك. ادخل تاني لما تحب."; }
+    });
+  }
+
+  paintAuth();
 
   ETG.requireLogin(function(){
+    paintAuth();
     ETGAPI.me().then(function(d){
       me = d.user;
       if(!d.provider){
