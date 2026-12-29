@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة | دليل مصر</title>
+<meta name="theme-color" content="#0e3b2e">
+<link rel="stylesheet" href="styles.css?v=12">
+<style>
+  .kpis{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-block:14px 4px}
+  .kpi{display:flex; flex-direction:column; gap:2px; align-items:flex-start; text-align:start;
+       min-height:78px; padding:12px 14px; border:1px solid var(--line); background:var(--card);
+       border-radius:14px; font:inherit; color:inherit; cursor:pointer}
+  .kpi b{font-size:26px; line-height:1.1; font-variant-numeric:tabular-nums}
+  .kpi span{font-size:12.5px; color:var(--ink2); font-weight:600}
+  .kpi[data-hot="1"]{border-color:#c9a227; background:#fdf7e3}
+  .qrow{display:flex; align-items:center; gap:10px; min-height:52px; padding:10px 2px;
+        border-bottom:1px solid var(--line2); text-decoration:none; color:inherit}
+  .qrow:last-child{border-bottom:0}
+  .qrow .grow{flex:1; min-width:0}
+  .qrow .nm{font-weight:700; font-size:14.5px}
+  .qrow .sub{font-size:12.5px; color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .qrow .badge{min-width:22px; height:22px; border-radius:11px; background:var(--green); color:#fff;
+        font-size:12px; font-weight:700; display:grid; place-items:center; padding-inline:6px}
+  .kicker{font-size:13px; color:var(--ink2); margin:14px 0 6px; font-weight:700}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="دليل مصر">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 4l9 24H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 20h10" stroke="currentColor" stroke-width="2.2"/></svg>
+      </span>
+      <span class="brand-txt"><strong>دليل مصر</strong><small>Egypt Travel Guide</small></span>
+    </a>
+    <nav class="navlinks">
+      <a class="navlink" href="market.html">السوق</a>
+      <span class="who" id="who" hidden></span>
+      <button class="btn-ghost btn-sm" type="button" id="authBtn">دخول بحساب باي</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow">
+  <div class="head">
+    <p class="eyebrow">خاص بصاحب الدليل</p>
+    <h1>لوحة الإدارة</h1>
+    <p>كل اللي محتاج قرارك في مكان واحد، ومعه المزودين والرسايل والأدمن.</p>
+  </div>
+
+  <section class="card" id="loginCard" hidden>
+    <h2>سجّل دخول الأول</h2>
+    <p>الدخول بحساب باي، واللوحة دي بتفتح لصاحب الدليل والأدمن بس.</p>
+    <button class="btn" type="button" id="loginBtn">دخول بحساب باي</button>
+    <p class="note" id="loginNote"></p>
+  </section>
+
+  <section class="card alert" id="deniedCard" hidden>
+    <h2>الحساب ده مش صاحب الدليل</h2>
+    <p>الصفحة دي بتفتح لصاحب الدليل والأدمن بس. مفيش أي بيانات اتعرضت.</p>
+  </section>
+
+  <div class="loading" id="loading">بنحمّل اللوحة…</div>
+
+  <div id="area" hidden>
+    <div class="kpis" id="kpis">
+      <button class="kpi" type="button" data-go="queue"><b id="kQueue">—</b><span>محتاج قرارك</span></button>
+      <button class="kpi" type="button" data-go="providers"><b id="kProv">—</b><span>مزودين في السوق</span></button>
+      <button class="kpi" type="button" data-go="msgs"><b id="kMsgs">—</b><span>رسايل مش مقروءة</span></button>
+      <button class="kpi" type="button" data-go="admins"><b id="kActs">—</b><span>قرارات النهاردة</span></button>
+    </div>
+
+    <div class="tabs" role="group" aria-label="أقسام اللوحة">
+      <button class="tab" type="button" data-tab="queue" aria-pressed="true">محتاج قرارك</button>
+      <button class="tab" type="button" data-tab="providers" aria-pressed="false">المزودون</button>
+      <button class="tab" type="button" data-tab="msgs" aria-pressed="false">الرسايل</button>
+      <button class="tab" type="button" data-tab="admins" aria-pressed="false">الأدمن</button>
+    </div>
+
+    <section class="state on" id="st-queue">
+      <div class="toolbar">
+        <span class="count" id="qCount">—</span>
+        <button class="btn-ghost btn-sm" type="button" id="refreshBtn">تحديث</button>
+      </div>
+      <div id="queueList"></div>
+      <p class="note">الأقدم الأول. الموافقة بتظهر المزود في السوق فورًا، والرفض بيمنعه.</p>
+    </section>
+
+    <section class="state" id="st-providers">
+      <p class="kicker" id="provCount">—</p>
+      <div id="provList"></div>
+    </section>
+
+    <section class="state" id="st-msgs">
+      <p class="kicker" id="msgCount">—</p>
+      <div id="msgList"></div>
+      <p class="note"><a href="messages.html">افتح رسائلي</a> — الرسايل بتتفتح لطرفي المحادثة بس.</p>
+    </section>
+
+    <section class="state" id="st-admins">
+      <section class="card" id="adminsCard" hidden>
+        <h2>الأدمن</h2>
+        <p class="note">انت بس اللي تضيف أو تشيل أدمن. الأدمن بيساعدك في المراجعة والرد على الدعم، ومش بيقدر يضيف أدمن تاني ولا يغيّر حسابك.</p>
+        <div id="adminsList"></div>
+        <div class="btn-row" style="margin-top:12px">
+          <input type="text" id="adminUsername" placeholder="اسم المستخدم على باي" dir="ltr" autocomplete="off" style="flex:1; min-width:180px">
+          <button class="btn" type="button" id="addAdminBtn">أضف أدمن</button>
+        </div>
+        <p class="note" id="adminNote"></p>
+      </section>
+      <section class="card" id="actionsCard">
+        <h2>آخر قرارات الإدارة</h2>
+        <p class="note">كل موافقة أو رفض أو تعيين بيتسجل هنا باسم اللي عمله والوقت.</p>
+        <div id="actionsList"></div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap narrow">
+    <p class="foot-note">صفحة خاصة بصاحب الدليل والأدمن. مفيش أي بيانات بتظهر من غير تسجيل دخول.</p>
+    <p class="foot-links"><a href="./">الصفحة الرئيسية</a> · <a href="market.html">السوق</a> · <a href="inbox.html">المراجعة بالتفصيل</a></p>
+  </div>
+</footer>
+
+<nav class="bottomnav" aria-label="التنقل">
+  <a class="bn" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg><span>الرئيسية</span></a>
+  <a class="bn" href="market.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg><span>السوق</span></a>
+  <a class="bn" href="my.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.6-3.6 4-5.2 7-5.2s5.4 1.6 7 5.2"/></svg><span>ملفي</span></a>
+  <a class="bn" href="messages.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v9h-9l-4 3.5v-3.5h-2z"/></svg><span>رسايلي</span></a>
+</nav>
+
+<script src="api.js?v=12"></script>
+<script src="app.js?v=12"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = ETG.$;
+  ETG.mountHeader();
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function clear(node){ if(node) node.textContent = ""; }
+  function when(iso){ return ETG.fmtShort ? ETG.fmtShort(iso) : (iso || ""); }
+
+  var data = { pending: [], drafts: [], photos: [], providers: [], threads: [], admins: [], actions: [], owner: null };
+
+  /* ---------- photos inside a review card ---------- */
+  function photoGrid(photos){
+    var grid = el("div","photo-grid");
+    (photos || []).forEach(function(ph){
+      var cell = el("div","photo-cell");
+      var img = document.createElement("img");
+      img.src = ETGAPI.imgUrl(ph.key, ph.status); img.alt = ""; img.loading = "lazy";
+      cell.appendChild(img);
+      cell.appendChild(el("span","photo-tag" + (ph.status === "pending" ? " pending" : ""),
+        ph.status === "pending" ? "مستنية موافقة" : (ph.status === "published" ? "منشورة" : "مرفوضة")));
+      if(ph.status === "pending"){
+        var tools = el("div","photo-tools");
+        var a = el("button",null,"موافقة"); a.type = "button";
+        var r = el("button",null,"رفض"); r.type = "button";
+        a.onclick = function(){ decidePhoto(ph.id, "approved", a, r); };
+        r.onclick = function(){ decidePhoto(ph.id, "rejected", a, r); };
+        tools.appendChild(a); tools.appendChild(r); cell.appendChild(tools);
+      }
+      grid.appendChild(cell);
+    });
+    return grid;
+  }
+
+  function decidePhoto(id, decision, a, r){
+    a.disabled = true; r.disabled = true;
+    ETGAPI.decidePhoto(id, decision).then(function(){ load(); })
+      .catch(function(){ a.disabled = false; r.disabled = false; });
+  }
+
+  /* ---------- one provider / draft review card ---------- */
+  function reviewCard(o, kind){
+    var card = el("section","card");
+    var top = el("div","pcard-top");
+    top.appendChild(el("div","pcard-name", o.name || "بدون اسم"));
+    top.appendChild(el("span","tag", o.username || ""));
+    card.appendChild(top);
+    card.appendChild(el("div","pcard-meta", [o.type, o.city, o.price_pi ? (o.price_pi + " π") : ""].filter(Boolean).join(" · ")));
+    if(kind === "draft") card.appendChild(el("p","note","تعديل على ملف موجود."));
+    if(o.email){ var em = el("p","note","الإيميل: " + o.email); em.dir = "ltr"; card.appendChild(em); }
+    if(o.phone){ var ph = el("p","note","الهاتف: " + o.phone); ph.dir = "ltr"; card.appendChild(ph); }
+    if(o.description) card.appendChild(el("p","pcard-desc", o.description));
+    if(o.photos && o.photos.length){
+      card.appendChild(el("p","note","الصور (" + o.photos.length + ")"));
+      card.appendChild(photoGrid(o.photos));
+    }
+    card.appendChild(el("p","note","اتقدّم: " + ETG.fmtDate(o.created_at || o.submitted_at)));
+
+    var bar = el("div","btn-row");
+    var ok = el("button","btn","موافقة ونشر"); ok.type = "button";
+    var no = el("button","btn-ghost btn-sm","رفض"); no.type = "button";
+    var st = el("p","note","");
+    ok.onclick = function(){ decide(kind, o, "approved", ok, no, st); };
+    no.onclick = function(){ decide(kind, o, "rejected", ok, no, st); };
+    bar.appendChild(ok); bar.appendChild(no);
+    card.appendChild(bar); card.appendChild(st);
+    return card;
+  }
+
+  function decide(kind, o, decision, ok, no, st){
+    var note = "";
+    if(decision === "rejected"){ note = window.prompt("سبب الرفض (اختياري):", "") || ""; }
+    ok.disabled = true; no.disabled = true;
+    st.textContent = "بنحفظ…";
+    var p = (kind === "provider")
+      ? ETGAPI.decideProvider(o.id, decision, note)
+      : ETGAPI.decideDraft(o.user_id, decision, note);
+    p.then(function(){
+      st.textContent = (decision === "approved" ? "اتوافق عليه." : "اترفض.");
+      load();
+    }).catch(function(err){
+      if(err && err.data && err.data.error === "photos_pending" && decision === "approved"){
+        var go = window.confirm("فيه " + err.data.count + " صورة لسه مستنية موافقة. تنشر الملف من غيرها؟");
+        if(!go){
+          st.textContent = "الملف مستني موافقة على الصور الأول.";
+          ok.disabled = false; no.disabled = false;
+          return;
+        }
+        var forced = (kind === "provider")
+          ? ETGAPI.decideProvider(o.id, decision, note, true)
+          : ETGAPI.decideDraft(o.user_id, decision, note, true);
+        forced.then(function(){ st.textContent = "اتوافق عليه من غير الصور المستنية."; load(); })
+          .catch(function(){ st.textContent = "مش عارفين نحفظ. جرّب تاني."; ok.disabled = false; no.disabled = false; });
+        return;
+      }
+      st.textContent = "مش عارفين نحفظ. جرّب تاني.";
+      ok.disabled = false; no.disabled = false;
+    });
+  }
+
+  /* ---------- the single decision queue ---------- */
+  function renderQueue(){
+    var box = $("queueList"); clear(box);
+    var items = [];
+    data.pending.forEach(function(o){ items.push({ at: o.created_at, kind: "provider", o: o }); });
+    data.drafts.forEach(function(o){ items.push({ at: o.submitted_at, kind: "draft", o: o }); });
+
+    var busyUsers = {};
+    data.pending.forEach(function(o){ busyUsers[o.user_id] = true; });
+    var byUser = {};
+    data.photos.forEach(function(ph){
+      if(busyUsers[ph.user_id]) return;
+      (byUser[ph.user_id] = byUser[ph.user_id] || []).push(ph);
+    });
+    Object.keys(byUser).forEach(function(uid){
+      items.push({ at: byUser[uid][0].created_at, kind: "photos", user: uid, photos: byUser[uid] });
+    });
+
+    items.sort(function(a,b){ return String(a.at || "").localeCompare(String(b.at || "")); });
+
+    $("qCount").textContent = items.length
+      ? (items.length + " حاجة مستنية قرارك")
+      : "مفيش حاجة مستنية";
+    $("kQueue").textContent = String(items.length);
+    $("kQueue").parentNode.setAttribute("data-hot", items.length ? "1" : "0");
+
+    if(!items.length){ box.appendChild(el("div","empty","خلصت كل حاجة. مفيش قرارات مستنية.")); return; }
+
+    items.forEach(function(it){
+      if(it.kind === "photos"){
+        var card = el("section","card");
+        var top = el("div","pcard-top");
+        top.appendChild(el("div","pcard-name","صور مستنية الموافقة"));
+        top.appendChild(el("span","tag", it.photos[0].username || ""));
+        card.appendChild(top);
+        card.appendChild(el("p","note","الصور دي لمزود منشور بالفعل. الموافقة بتظهرها في السوق."));
+        card.appendChild(photoGrid(it.photos));
+        box.appendChild(card);
+        return;
+      }
+      box.appendChild(reviewCard(it.o, it.kind));
+    });
+  }
+
+  /* ---------- providers ---------- */
+  function renderProviders(){
+    var box = $("provList"); clear(box);
+    var list = data.providers || [];
+    $("kProv").textContent = String(list.length);
+    $("provCount").textContent = list.length ? (list.length + " مزود في السوق") : "مفيش مزودين منشورين لسه.";
+    if(!list.length){ box.appendChild(el("div","empty","مفيش مزودين منشورين لسه.")); return; }
+    var card = el("section","card");
+    list.forEach(function(p){
+      var a = el("a","qrow");
+      a.href = "p.html?id=" + encodeURIComponent(p.username || "");
+      var g = el("div","grow");
+      g.appendChild(el("div","nm", p.name || p.username || "بدون اسم"));
+      g.appendChild(el("div","sub", [p.type, p.city, p.price_pi ? (p.price_pi + " π") : "", (p.photos && p.photos.length) ? (p.photos.length + " صورة") : ""].filter(Boolean).join(" · ")));
+      a.appendChild(g);
+      a.appendChild(el("span","thread-meta", "‹"));
+      card.appendChild(a);
+    });
+    box.appendChild(card);
+  }
+
+  /* ---------- messages ---------- */
+  function renderMsgs(){
+    var box = $("msgList"); clear(box);
+    var list = (data.threads || []).slice().sort(function(a,b){ return (b.unread || 0) - (a.unread || 0); });
+    var unread = list.reduce(function(n,t){ return n + (t.unread || 0); }, 0);
+    $("kMsgs").textContent = String(unread);
+    $("msgCount").textContent = list.length ? (list.length + " محادثة · " + unread + " مش مقروء") : "مفيش رسايل لسه.";
+    if(!list.length){ box.appendChild(el("div","empty","مفيش رسايل لسه.")); return; }
+    var card = el("section","card");
+    list.forEach(function(t){
+      var a = el("a","qrow");
+      a.href = "messages.html#t=" + t.id;
+      var g = el("div","grow");
+      var nm = el("div","nm", t.name || "بدون اسم");
+      if(t.support){ nm.appendChild(document.createTextNode(" ")); nm.appendChild(el("span","tag","الدعم")); }
+      g.appendChild(nm);
+      g.appendChild(el("div","sub", t.preview || ""));
+      a.appendChild(g);
+      if(t.unread) a.appendChild(el("span","badge", String(t.unread)));
+      card.appendChild(a);
+    });
+    box.appendChild(card);
+  }
+
+  /* ---------- admins + log ---------- */
+  function renderAdmins(){
+    var box = $("adminsList"); clear(box);
+    if(!data.owner){ $("adminsCard").hidden = true; return; }
+    $("adminsCard").hidden = false;
+    (data.admins || []).forEach(function(a){
+      var row = el("div","pcard-top");
+      row.appendChild(el("div","pcard-name", a.username));
+      if(a.username === data.owner){
+        row.appendChild(el("span","tag","صاحب الدليل"));
+      } else {
+        var rm = el("button","btn-ghost btn-sm","شيله");
+        rm.type = "button";
+        rm.onclick = function(){
+          if(!window.confirm("تشيل " + a.username + " من الأدمن؟")) return;
+          rm.disabled = true;
+          ETGAPI.removeAdmin(a.username).then(function(){ $("adminNote").textContent = "اتشال."; load(); })
+            .catch(function(){ rm.disabled = false; $("adminNote").textContent = "مش عارفين نشيله دلوقتي."; });
+        };
+        row.appendChild(rm);
+      }
+      box.appendChild(row);
+    });
+  }
+
+  function renderActions(){
+    var box = $("actionsList"); clear(box);
+    var list = data.actions || [];
+    if(!list.length){ box.appendChild(el("div","empty","مفيش قرارات لسه.")); return; }
+    list.forEach(function(a){
+      var row = el("div","pcard-top");
+      var what = a.action === "admin.appoint" ? "بقى أدمن"
+        : a.action === "admin.remove" ? "اتشال من الأدمن" : a.action;
+      row.appendChild(el("div","pcard-name", (a.target || a.actor_username) + " · " + what));
+      var w = el("span","thread-meta", when(a.created_at)); w.style.whiteSpace = "nowrap";
+      row.appendChild(w);
+      box.appendChild(row);
+    });
+  }
+
+  function todayCount(){
+    var d = new Date();
+    var y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+    return (data.actions || []).filter(function(a){
+      var t = new Date(a.created_at);
+      return t.getFullYear() === y && t.getMonth() === m && t.getDate() === day;
+    }).length;
+  }
+
+  /* ---------- tabs ---------- */
+  function showTab(name){
+    ["queue","providers","msgs","admins"].forEach(function(n){
+      $("st-" + n).classList.toggle("on", n === name);
+    });
+    var tabs = document.querySelectorAll(".tab");
+    for(var i = 0; i < tabs.length; i++){
+      tabs[i].setAttribute("aria-pressed", tabs[i].getAttribute("data-tab") === name ? "true" : "false");
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- load ---------- */
+  function load(){
+    var q = ETGAPI.adminQueue().catch(function(){ return { pending: [], drafts: [] }; });
+    var ph = ETGAPI.adminPhotos().catch(function(){ return { photos: [] }; });
+    var pr = ETGAPI.providers().catch(function(){ return { providers: [] }; });
+    var th = ETGAPI.threads().catch(function(){ return { threads: [] }; });
+    var ac = ETGAPI.adminActions().catch(function(){ return { actions: [] }; });
+    var ad = ETGAPI.ownerAdmins().catch(function(){ return null; });
+    return Promise.all([q, ph, pr, th, ac, ad]).then(function(r){
+      data.pending = r[0].pending || [];
+      data.drafts = r[0].drafts || [];
+      data.photos = (r[1].photos || []).filter(function(p){ return p.status === "pending" || !p.status; });
+      data.providers = r[2].providers || [];
+      data.threads = r[3].threads || [];
+      data.actions = r[4].actions || [];
+      data.owner = r[5] ? (r[5].owner || null) : null;
+      data.admins = r[5] ? (r[5].admins || []) : [];
+      $("loading").hidden = true;
+      renderQueue(); renderProviders(); renderMsgs(); renderAdmins(); renderActions();
+      $("kActs").textContent = String(todayCount());
+    }).catch(function(){
+      $("loading").hidden = true;
+      $("loading").textContent = "مش عارفين نحمّل اللوحة دلوقتي.";
+      $("loading").hidden = false;
+    });
+  }
+
+  var tabs = document.querySelectorAll(".tab");
+  for(var i = 0; i < tabs.length; i++){
+    tabs[i].onclick = function(){ showTab(this.getAttribute("data-tab")); };
+  }
+  var kpis = document.querySelectorAll(".kpi");
+  for(var k = 0; k < kpis.length; k++){
+    kpis[k].onclick = function(){ showTab(this.getAttribute("data-go")); };
+  }
+  $("refreshBtn").onclick = function(){ $("refreshBtn").disabled = true; load().then(function(){ $("refreshBtn").disabled = false; }); };
+
+  if($("addAdminBtn")){
+    $("addAdminBtn").onclick = function(){
+      var u = ($("adminUsername").value || "").trim();
+      if(!u) return;
+      $("addAdminBtn").disabled = true;
+      $("adminNote").textContent = "بندوّر على الاسم…";
+      ETGAPI.appointAdmin(u).then(function(d){
+        $("adminNote").textContent = "بقى أدمن: " + d.username;
+        $("adminUsername").value = "";
+        load();
+      }).catch(function(err){
+        var code = err && err.data && err.data.error;
+        $("adminNote").textContent = code === "not_signed_in"
+          ? "مفيش حد بالاسم ده دخل التطبيق لسه. خليه يدخل بحساب باي الأول، وبعدين ضيفه."
+          : (code === "already_admin" ? "ده أدمن بالفعل." : "مش عارفين نضيفه دلوقتي.");
+      }).then(function(){ $("addAdminBtn").disabled = false; });
+    };
+  }
+
+  ETG.requireLogin(function(){
+    ETGAPI.me().then(function(me){
+      if(!me.user || me.user.role !== "admin"){
+        $("loading").hidden = true;
+        $("deniedCard").hidden = false;
+        return;
+      }
+      $("area").hidden = false;
+      load();
+    }).catch(function(){
+      $("loading").hidden = true;
+      $("deniedCard").hidden = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
