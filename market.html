@@ -6,7 +6,7 @@
 <title>سوق الخدمات | دليل مصر</title>
 <meta name="description" content="مرشدين وسواقين وبيوت ضيافة ومطاعم وقرى في مصر، كلهم اتراجعوا واتوافق عليهم من صاحب الدليل.">
 <meta name="theme-color" content="#0e3b2e">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -61,8 +61,8 @@
   </div>
 </footer>
 
-<script src="api.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="api.js?v=12"></script>
+<script src="app.js?v=12"></script>
 <script>
 (function(){
   "use strict";
@@ -89,6 +89,12 @@
       var a = document.createElement("a");
       a.className = "pcard";
       a.href = "p.html?id=" + encodeURIComponent(p.username);
+      if(p.photos && p.photos.length){
+        var ph = document.createElement("img");
+        ph.className = "pcard-photo"; ph.loading = "lazy"; ph.alt = "";
+        ph.src = ETGAPI.imgUrl(p.photos[0].key, "published");
+        a.appendChild(ph);
+      }
       var top = document.createElement("div"); top.className = "pcard-top";
       var nm = document.createElement("div"); nm.className = "pcard-name"; nm.textContent = p.name || "مزود خدمة";
       top.appendChild(nm);

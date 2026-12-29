@@ -6,7 +6,7 @@
 <title>ملفي | دليل مصر</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e3b2e">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -55,6 +55,15 @@
       <a class="btn-ghost btn-sm" id="viewLink" href="#">افتح صفحتي</a>
       <a class="btn-ghost btn-sm" href="messages.html">رسايلي</a>
     </div>
+  </section>
+
+  <section class="card" id="photosCard" hidden>
+    <h2>صور المكان</h2>
+    <p class="note">لحد 6 صور للغرف أو الخدمة. كل صورة بتستنى موافقة صاحب الدليل قبل ما تظهر في السوق.</p>
+    <div class="photo-grid" id="photoGrid"></div>
+    <button class="photo-add" type="button" id="addPhotoBtn">+ ضيف صورة</button>
+    <input type="file" id="photoInput" accept="image/*" hidden>
+    <p class="note" id="photoStatus"></p>
   </section>
 
   <section class="card" id="formCard" hidden>
@@ -120,8 +129,8 @@
   </div>
 </footer>
 
-<script src="api.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="api.js?v=12"></script>
+<script src="app.js?v=12"></script>
 <script>
 (function(){
   "use strict";
@@ -165,6 +174,76 @@
     $("phone").value = p.phone || "";
     $("descCount").textContent = String((p.description || "").length);
   }
+
+  /* ---- photos ---- */
+  var photos = [];
+  function photoCell(ph, i){
+    var cell = document.createElement("div"); cell.className = "photo-cell";
+    var img = document.createElement("img");
+    img.src = ETGAPI.imgUrl(ph.key, ph.status); img.alt = ""; img.loading = "lazy";
+    cell.appendChild(img);
+    if(ph.status !== "published"){
+      var tag = document.createElement("span");
+      tag.className = "photo-tag" + (ph.status === "pending" ? " pending" : "");
+      tag.textContent = ph.status === "pending" ? "مستنية موافقة" : "مرفوضة";
+      cell.appendChild(tag);
+    }
+    var tools = document.createElement("div"); tools.className = "photo-tools";
+    var up = document.createElement("button"); up.type = "button"; up.textContent = "◀"; up.disabled = i === 0;
+    var down = document.createElement("button"); down.type = "button"; down.textContent = "▶"; down.disabled = i === photos.length - 1;
+    var del = document.createElement("button"); del.type = "button"; del.textContent = "حذف";
+    up.onclick = function(){ movePhoto(ph.id, "up"); };
+    down.onclick = function(){ movePhoto(ph.id, "down"); };
+    del.onclick = function(){
+      if(!window.confirm("تحذف الصورة دي؟")) return;
+      del.disabled = true;
+      ETGAPI.deletePhoto(ph.id).then(loadPhotos).catch(function(){ del.disabled = false; $("photoStatus").textContent = "مش عارفين نحذف دلوقتي."; });
+    };
+    tools.appendChild(up); tools.appendChild(down); tools.appendChild(del);
+    cell.appendChild(tools);
+    return cell;
+  }
+
+  function movePhoto(id, dir){
+    $("photoStatus").textContent = "بنرتّب…";
+    ETGAPI.movePhoto(id, dir).then(loadPhotos).catch(function(){ $("photoStatus").textContent = "مش عارفين نرتّب دلوقتي."; });
+  }
+
+  function loadPhotos(){
+    return ETGAPI.photosMine().then(function(d){
+      photos = d.photos || [];
+      var grid = $("photoGrid"); grid.textContent = "";
+      photos.forEach(function(ph, i){ grid.appendChild(photoCell(ph, i)); });
+      $("addPhotoBtn").disabled = photos.length >= 6;
+      $("addPhotoBtn").textContent = photos.length >= 6 ? "وصلت للحد الأقصى (6 صور)" : "+ ضيف صورة";
+      var pending = photos.filter(function(ph){ return ph.status === "pending"; }).length;
+      if(pending) $("photoStatus").textContent = pending + " صورة مستنية موافقة صاحب الدليل.";
+    }).catch(function(){ $("photoStatus").textContent = "مش عارفين نحمّل الصور دلوقتي."; });
+  }
+
+  $("addPhotoBtn").onclick = function(){ $("photoInput").click(); };
+
+  $("photoInput").onchange = function(){
+    var file = this.files && this.files[0];
+    this.value = "";
+    if(!file) return;
+    $("addPhotoBtn").disabled = true;
+    $("photoStatus").textContent = "بنضغط الصورة…";
+    ETG.compressImage(file, function(err, blob){
+      if(err){ $("photoStatus").textContent = "الصورة مش مقروءة. جرّب صورة تانية."; $("addPhotoBtn").disabled = false; return; }
+      $("photoStatus").textContent = "بنرفع…";
+      ETGAPI.uploadPhoto(blob).then(function(){
+        $("photoStatus").textContent = "اترفعت. مستنية موافقة صاحب الدليل.";
+        return loadPhotos();
+      }).catch(function(e){
+        var code = e && e.data && e.data.error;
+        $("photoStatus").textContent = code === "too_many_photos"
+          ? "وصلت للحد الأقصى (6 صور)."
+          : (code === "bad_request" ? "الصورة كبيرة أوي. جرّب صورة تانية." : "مش عارفين نرفع دلوقتي. جرّب تاني.");
+        $("addPhotoBtn").disabled = false;
+      });
+    });
+  };
 
   function fail(id, on){ var el = $(id); if(el) el.className = "err" + (on ? " on" : ""); }
 
@@ -244,6 +323,7 @@
       var who = $("who"); if(who){ who.textContent = ""; who.hidden = true; }
       $("statusCard").hidden = true;
       $("formCard").hidden = true;
+      $("photosCard").hidden = true;
       $("loading").hidden = true;
       paintAuth();
       ETG.showLoginCard();
@@ -256,6 +336,8 @@
 
   ETG.requireLogin(function(){
     paintAuth();
+    $("photosCard").hidden = false;
+    loadPhotos();
     ETGAPI.me().then(function(d){
       me = d.user;
       if(!d.provider){

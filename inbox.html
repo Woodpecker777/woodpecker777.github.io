@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>لوحة الإدارة | دليل مصر</title>
 <meta name="theme-color" content="#0e3b2e">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -68,8 +68,8 @@
   </div>
 </footer>
 
-<script src="api.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="api.js?v=12"></script>
+<script src="app.js?v=12"></script>
 <script>
 (function(){
   "use strict";
@@ -88,6 +88,29 @@
     if(o.email){ var em = el("p","note","الإيميل: " + o.email); em.dir = "ltr"; card.appendChild(em); }
     if(o.phone){ var ph = el("p","note","الهاتف: " + o.phone); ph.dir = "ltr"; card.appendChild(ph); }
     if(o.description) card.appendChild(el("p","pcard-desc", o.description));
+    if(o.photos && o.photos.length){
+      card.appendChild(el("p","note","الصور (" + o.photos.length + ")"));
+      var grid = el("div","photo-grid");
+      o.photos.forEach(function(ph){
+        var cell = el("div","photo-cell");
+        var img = document.createElement("img");
+        img.src = ETGAPI.imgUrl(ph.key, ph.status); img.alt = ""; img.loading = "lazy";
+        cell.appendChild(img);
+        var tag = el("span","photo-tag" + (ph.status === "pending" ? " pending" : ""),
+          ph.status === "pending" ? "مستنية موافقة" : (ph.status === "published" ? "منشورة" : "مرفوضة"));
+        cell.appendChild(tag);
+        var tools = el("div","photo-tools");
+        var a = el("button",null,"موافقة"); a.type = "button";
+        var r = el("button",null,"رفض"); r.type = "button";
+        var isPending = ph.status === "pending";
+        a.disabled = !isPending; r.disabled = !isPending;
+        a.onclick = function(){ decidePhoto(ph.id, "approved", a, r); };
+        r.onclick = function(){ decidePhoto(ph.id, "rejected", a, r); };
+        tools.appendChild(a); tools.appendChild(r); cell.appendChild(tools);
+        grid.appendChild(cell);
+      });
+      card.appendChild(grid);
+    }
     card.appendChild(el("p","note", "اتقدّم: " + ETG.fmtDate(o.created_at || o.submitted_at)));
 
     var bar = el("div","btn-row");
@@ -101,6 +124,11 @@
     return card;
   }
 
+  function decidePhoto(id, decision, a, r){
+    a.disabled = true; r.disabled = true;
+    ETGAPI.decidePhoto(id, decision).then(function(){ load(); }).catch(function(){ a.disabled = false; r.disabled = false; });
+  }
+
   function decide(kind, o, decision, ok, no, st){
     var note = "";
     if(decision === "rejected"){ note = window.prompt("سبب الرفض (اختياري):", "") || ""; }
@@ -112,7 +140,22 @@
     p.then(function(){
       st.textContent = (decision === "approved" ? "اتوافق عليه." : "اترفض.");
       load();
-    }).catch(function(){
+    }).catch(function(err){
+      /* A profile cannot go live with photos still waiting, unless he says so here. */
+      if(err && err.data && err.data.error === "photos_pending" && decision === "approved"){
+        var go = window.confirm("فيه " + err.data.count + " صورة لسه مستنية موافقة. تنشر الملف من غيرها؟");
+        if(!go){
+          st.textContent = "الملف مستني موافقة على الصور الأول.";
+          ok.disabled = false; no.disabled = false;
+          return;
+        }
+        var forced = (kind === "provider")
+          ? ETGAPI.decideProvider(o.id, decision, note, true)
+          : ETGAPI.decideDraft(o.user_id, decision, note, true);
+        forced.then(function(){ st.textContent = "اتوافق عليه من غير الصور المستنية."; load(); })
+          .catch(function(){ st.textContent = "مش عارفين نحفظ. جرّب تاني."; ok.disabled = false; no.disabled = false; });
+        return;
+      }
       st.textContent = "مش عارفين نحفظ. جرّب تاني.";
       ok.disabled = false; no.disabled = false;
     });

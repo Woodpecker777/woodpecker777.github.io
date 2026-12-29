@@ -74,6 +74,36 @@ window.ETG = (function () {
     return ETGAPI.logout().then(function () { location.reload(); });
   }
 
+  /* Photos are compressed on the phone before they are uploaded: long edge at most
+     1600px, then the JPEG quality steps down until the file fits under 300 KB, which
+     is the limit the Worker enforces as well. */
+  function compressImage(file, cb) {
+    var maxEdge = 1600, limit = 300 * 1024;
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) { cb(new Error("read-failed")); return; }
+      var scale = Math.min(1, maxEdge / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+      var canvas = document.createElement("canvas");
+      canvas.width = cw; canvas.height = ch;
+      canvas.getContext("2d").drawImage(img, 0, 0, cw, ch);
+      var q = 0.85;
+      (function attempt() {
+        canvas.toBlob(function (blob) {
+          if (!blob) { cb(new Error("compress-failed")); return; }
+          if (blob.size <= limit || q <= 0.4) { cb(null, blob); return; }
+          q -= 0.1;
+          attempt();
+        }, "image/jpeg", q);
+      })();
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); cb(new Error("read-failed")); };
+    img.src = url;
+  }
+
   function mountHeader() {
     var u = cachedName();
     var who = $("who");
@@ -185,7 +215,7 @@ window.ETG = (function () {
     $: $, esc: esc, fmtDate: fmtDate, fmtShort: fmtShort,
     cachedName: cachedName, setName: setName, hasSession: hasSession,
     looksLikePiBrowser: looksLikePiBrowser, login: login, logout: logout, loginError: loginError,
-    mountHeader: mountHeader, requireLogin: requireLogin, verifySession: verifySession,
+    mountHeader: mountHeader, requireLogin: requireLogin, verifySession: verifySession, compressImage: compressImage,
     showLoginCard: showLoginCard, showRetry: showRetry
   };
 })();

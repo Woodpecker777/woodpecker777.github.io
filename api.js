@@ -50,7 +50,10 @@ window.ETGAPI = (function () {
     var tok = session();
     if (tok) headers.Authorization = "Bearer " + tok;
     var body;
-    if (options.body !== undefined) {
+    if (options.form !== undefined) {
+      /* Let the browser set the multipart boundary itself. */
+      body = options.form;
+    } else if (options.body !== undefined) {
       headers["Content-Type"] = "application/json";
       body = JSON.stringify(options.body);
     }
@@ -229,11 +232,31 @@ window.ETGAPI = (function () {
     },
     deleteProvider: function () { return api("/api/providers/mine", { method: "DELETE" }); },
     adminQueue: function () { return api("/api/admin/queue"); },
-    decideProvider: function (id, decision, note) {
-      return api("/api/admin/providers/" + id + "/decision", { method: "POST", body: { decision: decision, note: note || "" } });
+    photosMine: function () { return api("/api/photos/mine"); },
+    uploadPhoto: function (blob) {
+      var fd = new FormData();
+      fd.append("photo", blob, "photo.jpg");
+      return api("/api/photos", { method: "POST", form: fd });
     },
-    decideDraft: function (userId, decision, note) {
-      return api("/api/admin/drafts/" + userId + "/decision", { method: "POST", body: { decision: decision, note: note || "" } });
+    movePhoto: function (id, dir) { return api("/api/photos/" + id + "/move", { method: "POST", body: { dir: dir } }); },
+    deletePhoto: function (id) { return api("/api/photos/" + id, { method: "DELETE" }); },
+    adminPhotos: function () { return api("/api/admin/photos/queue"); },
+    decidePhoto: function (id, decision) {
+      return api("/api/admin/photos/" + id + "/decision", { method: "POST", body: { decision: decision } });
+    },
+    imgUrl: function (key, status) {
+      var u = BASE + "/img/" + key;
+      if (status && status !== "published") {
+        var t = session();
+        if (t) u += "?t=" + encodeURIComponent(t);
+      }
+      return u;
+    },
+    decideProvider: function (id, decision, note, force) {
+      return api("/api/admin/providers/" + id + "/decision", { method: "POST", body: { decision: decision, note: note || "", force: !!force } });
+    },
+    decideDraft: function (userId, decision, note, force) {
+      return api("/api/admin/drafts/" + userId + "/decision", { method: "POST", body: { decision: decision, note: note || "", force: !!force } });
     },
     threads: function () { return api("/api/threads"); },
     openThread: function (to) { return api("/api/threads", { method: "POST", body: { to: to } }); },

@@ -6,7 +6,7 @@
 <title>مزود خدمة | دليل مصر</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e3b2e">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -96,8 +96,8 @@
   </div>
 </footer>
 
-<script src="api.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="api.js?v=12"></script>
+<script src="app.js?v=12"></script>
 <script>
 (function(){
   "use strict";
@@ -209,6 +209,20 @@
     if(!provider.description) $("pDesc").hidden = true;
     $("pCity").textContent = provider.city || "—";
     $("pPrice").textContent = provider.price_pi ? (provider.price_pi + " π") : "حسب الاتفاق";
+    if(provider.photos && provider.photos.length){
+      var album = document.createElement("div"); album.className = "album";
+      provider.photos.forEach(function(ph){
+        var link = document.createElement("a");
+        link.href = ETGAPI.imgUrl(ph.key, "published");
+        link.target = "_blank"; link.rel = "noopener";
+        var im = document.createElement("img");
+        im.src = link.href; im.alt = ""; im.loading = "lazy";
+        link.appendChild(im);
+        album.appendChild(link);
+      });
+      var anchor = $("pDesc");
+      anchor.parentNode.insertBefore(album, anchor.nextSibling);
+    }
     show("profile");
     mountMessaging();
   }).catch(function(){ show("gone"); });
