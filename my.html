@@ -59,7 +59,7 @@
 
   <section class="card" id="photosCard" hidden>
     <h2>صور المكان</h2>
-    <p class="note">لحد 6 صور للغرف أو الخدمة. كل صورة بتستنى موافقة صاحب الدليل قبل ما تظهر في السوق.</p>
+    <p class="note" id="photosHint">كل صورة بتستنى موافقة صاحب الدليل قبل ما تظهر في السوق.</p>
     <div class="photo-grid" id="photoGrid"></div>
     <button class="photo-add" type="button" id="addPhotoBtn">+ ضيف صورة</button>
     <input type="file" id="photoInput" accept="image/*" hidden>
@@ -176,7 +176,7 @@
   }
 
   /* ---- photos ---- */
-  var photos = [];
+  var photos = [], photoLimit = 6;
   function photoCell(ph, i){
     var cell = document.createElement("div"); cell.className = "photo-cell";
     var img = document.createElement("img");
@@ -212,10 +212,12 @@
   function loadPhotos(){
     return ETGAPI.photosMine().then(function(d){
       photos = d.photos || [];
+      photoLimit = d.limit || 6;
       var grid = $("photoGrid"); grid.textContent = "";
       photos.forEach(function(ph, i){ grid.appendChild(photoCell(ph, i)); });
-      $("addPhotoBtn").disabled = photos.length >= 6;
-      $("addPhotoBtn").textContent = photos.length >= 6 ? "وصلت للحد الأقصى (6 صور)" : "+ ضيف صورة";
+      $("photosHint").textContent = "لحد " + photoLimit + " صور للغرف أو الخدمة. كل صورة بتستنى موافقة صاحب الدليل قبل ما تظهر في السوق.";
+      $("addPhotoBtn").disabled = photos.length >= photoLimit;
+      $("addPhotoBtn").textContent = photos.length >= photoLimit ? ("وصلت للحد الأقصى (" + photoLimit + " صور)") : "+ ضيف صورة";
       var pending = photos.filter(function(ph){ return ph.status === "pending"; }).length;
       if(pending) $("photoStatus").textContent = pending + " صورة مستنية موافقة صاحب الدليل.";
     }).catch(function(){ $("photoStatus").textContent = "مش عارفين نحمّل الصور دلوقتي."; });
@@ -238,7 +240,7 @@
       }).catch(function(e){
         var code = e && e.data && e.data.error;
         $("photoStatus").textContent = code === "too_many_photos"
-          ? "وصلت للحد الأقصى (6 صور)."
+          ? ("وصلت للحد الأقصى (" + photoLimit + " صور).")
           : (code === "bad_request" ? "الصورة كبيرة أوي. جرّب صورة تانية." : "مش عارفين نرفع دلوقتي. جرّب تاني.");
         $("addPhotoBtn").disabled = false;
       });
