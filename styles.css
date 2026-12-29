@@ -185,3 +185,20 @@ body:has(.bottomnav){padding-bottom:84px}
 @media (min-width:560px){ .album{grid-template-columns:repeat(3,1fr)} }
 
 #authBtn{white-space:nowrap}
+
+/* رسائلي: conversation list (Messenger-style) */
+.conv{display:flex; gap:12px; align-items:center; padding:13px 14px; border-radius:14px; background:var(--card); border:1px solid var(--line2); margin-bottom:9px; text-decoration:none; color:inherit; min-height:66px}
+.conv:active{background:#fbf9f4}
+.conv.unread{border-color:#cfe0d6; box-shadow:0 1px 4px rgba(14,59,46,.10)}
+.conv-av{width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#e7efe9; color:var(--green); font-weight:800; font-size:17px; flex:0 0 auto}
+.conv-mid{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+.conv-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+.conv-name{font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.conv-time{font-size:11.5px; color:var(--ink3); flex:0 0 auto}
+.conv-preview{font-size:13.5px; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.conv-dot{min-width:22px; height:22px; padding-inline:6px; border-radius:999px; background:var(--green); color:#fff; font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.conv-bar{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+.conv-who{font-weight:700; font-size:15px; text-decoration:none; color:var(--ink)}
+.conv-who[href]{text-decoration:underline; text-underline-offset:3px}
+.thread-card{padding:0}
+.thread-card .thread-body{max-height:58vh; padding:12px}

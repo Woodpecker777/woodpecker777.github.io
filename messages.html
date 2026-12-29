@@ -6,7 +6,7 @@
 <title>رسايلي | دليل مصر</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e3b2e">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -30,7 +30,7 @@
 </header>
 
 <main id="main" class="wrap narrow">
-  <div class="head">
+  <div class="head" id="listHead">
     <p class="eyebrow">جوه التطبيق</p>
     <h1>رسايلي</h1>
     <p>كل الكلام بينك وبين المزودين هنا. مفيش أرقام تليفونات ولا تواصل بره التطبيق.</p>
@@ -45,7 +45,22 @@
 
   <div class="loading" id="loading">بنحمّل رسايلك…</div>
   <div class="empty" id="empty" hidden>لسه مفيش رسايل. افتح السوق وابعت رسالة لأي مزود.</div>
-  <div id="threads"></div>
+  <div id="convList"></div>
+
+  <section id="threadView" hidden>
+    <div class="conv-bar">
+      <a class="btn-ghost btn-sm" href="#list" id="backBtn">‹ كل الرسايل</a>
+      <a class="conv-who" id="threadWho" href="#"></a>
+    </div>
+    <div class="card thread-card">
+      <div class="thread-body" id="threadBody"></div>
+    </div>
+    <form class="reply" id="replyForm">
+      <input type="text" id="replyInput" placeholder="اكتب رسالتك…" maxlength="2000" autocomplete="off">
+      <button class="btn" type="submit" id="sendBtn">ابعت</button>
+    </form>
+    <p class="note" id="sendNote"></p>
+  </section>
 </main>
 
 <footer class="foot">
@@ -55,98 +70,148 @@
   </div>
 </footer>
 
-<script src="api.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="api.js?v=12"></script>
+<script src="app.js?v=12"></script>
 <script>
 (function(){
   "use strict";
   var $ = ETG.$;
   ETG.mountHeader();
 
-  function bubbles(container, list){
-    container.textContent = "";
-    if(!list.length){
-      var e = document.createElement("div");
-      e.className = "thread-meta";
-      e.textContent = "لسه مفيش رسايل.";
-      container.appendChild(e);
-      return;
-    }
-    list.forEach(function(m){
-      var el = document.createElement("div");
-      el.className = "bubble " + (m.mine ? "me" : "them");
-      el.textContent = m.body || "";
-      var t = document.createElement("span"); t.className = "t"; t.textContent = ETG.fmtDate(m.at);
-      el.appendChild(t);
-      container.appendChild(el);
+  var threads = [], current = null, sending = false;
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+  function fmtTime(iso){
+    if(!iso) return "";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return "";
+    var today = new Date();
+    var sameDay = d.toDateString() === today.toDateString();
+    if(sameDay) return d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    return ETG.fmtShort(iso);
+  }
+
+  /* ---- the list: one row per conversation, newest first ---- */
+  function renderList(){
+    var box = $("convList"); box.textContent = "";
+    $("empty").hidden = threads.length !== 0;
+    threads.forEach(function(t){
+      var row = document.createElement("a");
+      row.className = "conv" + (t.unread ? " unread" : "");
+      row.href = "#t=" + t.id;
+
+      var av = el("span", "conv-av", (t.name || "?").trim().charAt(0));
+      row.appendChild(av);
+
+      var mid = el("div", "conv-mid");
+      var top = el("div", "conv-top");
+      top.appendChild(el("span", "conv-name", t.name || t.with));
+      top.appendChild(el("span", "conv-time", fmtTime(t.last_at)));
+      mid.appendChild(top);
+      var line = t.preview ? t.preview : "لسه مفيش رسايل";
+      mid.appendChild(el("span", "conv-preview", line));
+      row.appendChild(mid);
+
+      if(t.unread){
+        var dot = el("span", "conv-dot", String(t.unread));
+        row.appendChild(dot);
+      }
+      box.appendChild(row);
     });
   }
 
-  ETG.requireLogin(function(){
-    ETGAPI.threads().then(function(d){
-      var list = d.threads || [];
+  function loadList(){
+    return ETGAPI.threads().then(function(d){
+      threads = d.threads || [];
       $("loading").hidden = true;
-      $("empty").hidden = list.length !== 0;
-      var box = $("threads"); box.textContent = "";
-
-      list.forEach(function(t){
-        var card = document.createElement("section");
-        card.className = "card";
-        var head = document.createElement("div"); head.className = "thread-head";
-        var nm = document.createElement("span"); nm.className = "thread-name";
-        /* The other side is shown by their provider name when they have one, and the
-           name links back to their listing; without a profile we keep the Pi username. */
-        if(t.has_profile){
-          var nmLink = document.createElement("a");
-          nmLink.href = "p.html?id=" + encodeURIComponent(t.with);
-          nmLink.textContent = t.name || t.with;
-          nm.appendChild(nmLink);
-        } else {
-          nm.textContent = t.name || t.with;
-        }
-        var meta = document.createElement("span"); meta.className = "thread-meta";
-        meta.textContent = (t.message_count || 0) + " رسالة · " + ETG.fmtShort(t.last_at);
-        head.appendChild(nm); head.appendChild(meta);
-        card.appendChild(head);
-
-        var body = document.createElement("div"); body.className = "thread-body"; card.appendChild(body);
-
-        var form = document.createElement("form"); form.className = "reply";
-        var input = document.createElement("input");
-        input.type = "text"; input.placeholder = "اكتب رسالتك…"; input.maxLength = 2000; input.autocomplete = "off";
-        var btn = document.createElement("button"); btn.className = "btn"; btn.type = "submit"; btn.textContent = "ابعت";
-        form.appendChild(input); form.appendChild(btn); card.appendChild(form);
-
-        var note = document.createElement("p"); note.className = "note"; card.appendChild(note);
-
-        function load(){
-          ETGAPI.messages(t.id).then(function(md){ bubbles(body, md.messages || []); })
-            .catch(function(){ note.textContent = "مش عارفين نحمّل الرسايل دلوقتي."; });
-        }
-
-        form.onsubmit = function(ev){
-          ev.preventDefault();
-          var text = input.value.trim();
-          if(!text) return;
-          btn.disabled = true;
-          ETGAPI.send(t.id, text).then(function(){
-            input.value = "";
-            note.textContent = "اتبعتت.";
-            load();
-          }).catch(function(err){
-            note.textContent = (err && err.status === 429)
-              ? "بعتّ رسايل كتير في وقت قصير. استنى شوية."
-              : "الرسالة ماتبعتتش. جرّب تاني.";
-          }).then(function(){ btn.disabled = false; });
-        };
-
-        load();
-        box.appendChild(card);
-      });
+      renderList();
     }).catch(function(){
-      $("loading").textContent = "مش عارفين نحمّل رسايلك دلوقتي. حاول تحدّث الصفحة.";
+      $("loading").textContent = "مش عارفين نحمّل رسايلك دلوقتي.";
     });
-  });
+  }
+
+  /* ---- one conversation ---- */
+  function bubbles(list){
+    var body = $("threadBody"); body.textContent = "";
+    if(!list.length){
+      body.appendChild(el("div", "thread-meta", "لسه مفيش رسايل."));
+      return;
+    }
+    list.forEach(function(m){
+      var b = el("div", "bubble " + (m.mine ? "me" : "them"), m.body || "");
+      var t = el("span", "t", ETG.fmtDate(m.at));
+      b.appendChild(t);
+      body.appendChild(b);
+    });
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function openThread(id){
+    var t = null;
+    threads.forEach(function(x){ if(String(x.id) === String(id)) t = x; });
+    current = t || { id: id, name: "", with: "", has_profile: false };
+    $("listHead").hidden = true;
+    $("convList").hidden = true;
+    $("empty").hidden = true;
+    $("threadView").hidden = false;
+    var who = $("threadWho");
+    who.textContent = current.name || current.with || "محادثة";
+    if(current.has_profile && current.with){
+      who.href = "p.html?id=" + encodeURIComponent(current.with);
+      who.removeAttribute("aria-disabled");
+    } else {
+      who.removeAttribute("href");
+    }
+    $("threadBody").textContent = "";
+    $("sendNote").textContent = "";
+    ETGAPI.messages(id).then(function(d){
+      bubbles(d.messages || []);
+      /* Opening it clears the marker on the server, so refresh the list behind us. */
+      loadList();
+    }).catch(function(){
+      $("threadBody").textContent = "مش عارفين نحمّل الرسايل دلوقتي.";
+    });
+  }
+
+  function showList(){
+    current = null;
+    $("threadView").hidden = true;
+    $("listHead").hidden = false;
+    $("convList").hidden = false;
+    loadList();
+  }
+
+  function route(){
+    var m = (location.hash || "").match(/^#t=(\d+)$/);
+    if(m) openThread(m[1]);
+    else showList();
+  }
+
+  window.addEventListener("hashchange", route);
+
+  $("replyForm").onsubmit = function(ev){
+    ev.preventDefault();
+    var text = $("replyInput").value.trim();
+    if(!text || !current || sending) return;
+    sending = true;
+    $("sendBtn").disabled = true;
+    $("sendNote").textContent = "بنبعت…";
+    ETGAPI.send(current.id, text).then(function(){
+      $("replyInput").value = "";
+      $("sendNote").textContent = "";
+      return ETGAPI.messages(current.id).then(function(d){ bubbles(d.messages || []); });
+    }).catch(function(err){
+      $("sendNote").textContent = (err && err.status === 429)
+        ? "بعتّ رسايل كتير في وقت قصير. استنى شوية."
+        : "الرسالة ماتبعتتش. جرّب تاني.";
+    }).then(function(){
+      sending = false;
+      $("sendBtn").disabled = false;
+    });
+  };
+
+  ETG.requireLogin(function(){ route(); });
 })();
 </script>
 <nav class="bottomnav" aria-label="التنقل">
