@@ -35,8 +35,8 @@
   <section class="card" id="profile" hidden>
     <span class="tag" id="pType">—</span>
     <h1 id="pName" style="font-size:clamp(1.5rem,6vw,2rem);margin-top:12px">—</h1>
-    <p id="pMeta" style="margin-top:6px;font-size:14px;color:var(--ink3)"></p>
-    <p id="pDesc" style="margin-top:16px;font-size:15.5px;color:var(--ink);white-space:pre-wrap"></p>
+    <h2 style="margin-top:16px;font-size:14px;color:var(--ink3);font-weight:600">عن المكان</h2>
+    <p id="pDesc" style="margin-top:6px;font-size:15.5px;color:var(--ink);white-space:pre-wrap"></p>
     <div style="margin-top:18px;border-top:1px solid var(--line2);padding-top:14px">
       <div style="display:flex;justify-content:space-between;gap:14px;padding-block:8px">
         <span style="color:var(--ink3);font-size:14.5px">المدينة أو المنطقة</span>
@@ -205,7 +205,6 @@
     document.title = (provider.name || "مزود خدمة") + " | دليل مصر";
     $("pType").textContent = provider.type || "خدمة";
     $("pName").textContent = provider.name || "مزود خدمة";
-    $("pMeta").textContent = [provider.type, provider.city].filter(Boolean).join(" · ");
     $("pDesc").textContent = provider.description || "";
     if(!provider.description) $("pDesc").hidden = true;
     $("pCity").textContent = provider.city || "—";

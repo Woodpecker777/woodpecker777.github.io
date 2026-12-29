@@ -93,7 +93,17 @@
         var card = document.createElement("section");
         card.className = "card";
         var head = document.createElement("div"); head.className = "thread-head";
-        var nm = document.createElement("span"); nm.className = "thread-name"; nm.textContent = t.with;
+        var nm = document.createElement("span"); nm.className = "thread-name";
+        /* The other side is shown by their provider name when they have one, and the
+           name links back to their listing; without a profile we keep the Pi username. */
+        if(t.has_profile){
+          var nmLink = document.createElement("a");
+          nmLink.href = "p.html?id=" + encodeURIComponent(t.with);
+          nmLink.textContent = t.name || t.with;
+          nm.appendChild(nmLink);
+        } else {
+          nm.textContent = t.name || t.with;
+        }
         var meta = document.createElement("span"); meta.className = "thread-meta";
         meta.textContent = (t.message_count || 0) + " رسالة · " + ETG.fmtShort(t.last_at);
         head.appendChild(nm); head.appendChild(meta);
