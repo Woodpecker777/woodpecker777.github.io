@@ -223,8 +223,12 @@
       if(!list.length){ box.appendChild(el("div", "empty", "مفيش قرارات لسه.")); return; }
       list.forEach(function(a){
         var row = el("div", "pcard-top");
-        row.appendChild(el("div", "pcard-name", a.actor_username + " · " + a.action));
-        row.appendChild(el("span", "thread-meta", ETG.fmtShort(a.created_at)));
+        var what = a.action === "admin.appoint" ? "بقى أدمن"
+          : a.action === "admin.remove" ? "اتشال من الأدمن" : a.action;
+        row.appendChild(el("div", "pcard-name", (a.target || a.actor_username) + " · " + what));
+        var when = el("span", "thread-meta", ETG.fmtShort(a.created_at));
+        when.style.whiteSpace = "nowrap";
+        row.appendChild(when);
         box.appendChild(row);
       });
     }).catch(function(){});
