@@ -43,6 +43,14 @@
     <p class="note" id="loginNote"></p>
   </section>
 
+  <a class="conv support-row" id="supportRow" href="#support">
+    <span class="conv-av support-av">؟</span>
+    <div class="conv-mid">
+      <div class="conv-top"><span class="conv-name">كلّم الدعم</span></div>
+      <span class="conv-preview">مشكلة في التطبيق أو سؤال؟ اكتب لصاحب الدليل هنا.</span>
+    </div>
+  </a>
+
   <div class="loading" id="loading">بنحمّل رسايلك…</div>
   <div class="empty" id="empty" hidden>لسه مفيش رسايل. افتح السوق وابعت رسالة لأي مزود.</div>
   <div id="convList"></div>
@@ -109,6 +117,10 @@
       top.appendChild(el("span", "conv-name", t.name || t.with));
       top.appendChild(el("span", "conv-time", fmtTime(t.last_at)));
       mid.appendChild(top);
+      if(t.support){
+        var tag = el("span", "conv-tag", "الدعم");
+        top.insertBefore(tag, top.firstChild);
+      }
       var line = t.preview ? t.preview : "لسه مفيش رسايل";
       mid.appendChild(el("span", "conv-preview", line));
       row.appendChild(mid);
@@ -147,6 +159,19 @@
     body.scrollTop = body.scrollHeight;
   }
 
+  function openSupport(){
+    $("sendNote").textContent = "بنفتح محادثة الدعم…";
+    ETGAPI.supportThread().then(function(d){
+      $("sendNote").textContent = "";
+      location.hash = "#t=" + d.thread.id;
+    }).catch(function(err){
+      var code = err && err.data && err.data.error;
+      $("sendNote").textContent = code === "cannot_message_self"
+        ? "انت صاحب الدليل، الرسايل بتوصل لك في نفس القائمة."
+        : "مش عارفين نفتح محادثة الدعم دلوقتي.";
+    });
+  }
+
   function openThread(id){
     var t = null;
     threads.forEach(function(x){ if(String(x.id) === String(id)) t = x; });
@@ -165,6 +190,8 @@
     }
     $("threadBody").textContent = "";
     $("sendNote").textContent = "";
+    /* Start at the top so the back control is never tucked under the sticky header. */
+    window.scrollTo(0, 0);
     ETGAPI.messages(id).then(function(d){
       bubbles(d.messages || []);
       /* Opening it clears the marker on the server, so refresh the list behind us. */

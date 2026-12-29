@@ -259,6 +259,11 @@ window.ETGAPI = (function () {
       return api("/api/admin/drafts/" + userId + "/decision", { method: "POST", body: { decision: decision, note: note || "", force: !!force } });
     },
     threads: function () { return api("/api/threads"); },
+    supportThread: function () { return api("/api/support", { method: "POST" }); },
+    ownerAdmins: function () { return api("/api/owner/admins"); },
+    appointAdmin: function (username) { return api("/api/owner/admins", { method: "POST", body: { username: username } }); },
+    removeAdmin: function (username) { return api("/api/owner/admins/" + encodeURIComponent(username), { method: "DELETE" }); },
+    adminActions: function () { return api("/api/admin/actions"); },
     openThread: function (to) { return api("/api/threads", { method: "POST", body: { to: to } }); },
     messages: function (threadId) { return api("/api/threads/" + threadId + "/messages"); },
     send: function (threadId, text) {

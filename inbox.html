@@ -55,6 +55,23 @@
     </div>
     <h2 style="font-size:1.1rem;margin-top:18px">ملفات مستنية الموافقة</h2>
     <div id="pendingList"></div>
+
+    <section class="card" id="adminsCard" hidden>
+      <h2>الأدمن</h2>
+      <p class="note">انت بس اللي تضيف أو تشيل أدمن. الأدمن بيساعدك في المراجعة والرد على الدعم، ومش بيقدر يضيف أدمن تاني ولا يغيّر حسابك.</p>
+      <div id="adminsList"></div>
+      <div class="btn-row" style="margin-top:12px">
+        <input type="text" id="adminUsername" placeholder="اسم المستخدم على باي" dir="ltr" autocomplete="off" style="flex:1; min-width:180px">
+        <button class="btn" type="button" id="addAdminBtn">أضف أدمن</button>
+      </div>
+      <p class="note" id="adminNote"></p>
+    </section>
+
+    <section class="card" id="actionsCard" hidden>
+      <h2>آخر قرارات الإدارة</h2>
+      <p class="note">كل موافقة أو رفض أو تعيين بيتسجل هنا باسم اللي عمله والوقت.</p>
+      <div id="actionsList"></div>
+    </section>
     <h2 style="font-size:1.1rem;margin-top:26px">تعديلات مستنية الموافقة</h2>
     <div id="draftList"></div>
     <p class="note">اللوحة دي مش بتوري نصوص رسايل المستخدمين. الرسايل بتتفتح لطرفي المحادثة بس.</p>
@@ -159,6 +176,77 @@
       st.textContent = "مش عارفين نحفظ. جرّب تاني.";
       ok.disabled = false; no.disabled = false;
     });
+  }
+
+  /* ---- owner: admins ---- */
+  function renderAdmins(d){
+    var box = $("adminsList"); box.textContent = "";
+    (d.admins || []).forEach(function(a){
+      var row = el("div", "pcard-top");
+      row.appendChild(el("div", "pcard-name", a.username));
+      if(a.username === d.owner){
+        row.appendChild(el("span", "tag", "صاحب الدليل"));
+      } else {
+        var rm = el("button", "btn-ghost btn-sm", "شيله");
+        rm.type = "button";
+        rm.onclick = function(){
+          if(!window.confirm("تشيل " + a.username + " من الأدمن؟")) return;
+          rm.disabled = true;
+          ETGAPI.removeAdmin(a.username).then(function(){
+            $("adminNote").textContent = "اتشال.";
+            loadAdmins(); loadActions();
+          }).catch(function(){ rm.disabled = false; $("adminNote").textContent = "مش عارفين نشيله دلوقتي."; });
+        };
+        row.appendChild(rm);
+      }
+      box.appendChild(row);
+    });
+  }
+
+  function loadAdmins(){
+    ETGAPI.ownerAdmins().then(function(d){
+      $("adminsCard").hidden = false;
+      $("actionsCard").hidden = false;
+      renderAdmins(d);
+      loadActions();
+    }).catch(function(err){
+      /* Not the owner: the card stays hidden, and an admin still sees the log. */
+      $("adminsCard").hidden = true;
+      if(err && err.status === 403){ $("actionsCard").hidden = false; loadActions(); }
+    });
+  }
+
+  function loadActions(){
+    ETGAPI.adminActions().then(function(d){
+      var box = $("actionsList"); box.textContent = "";
+      var list = d.actions || [];
+      if(!list.length){ box.appendChild(el("div", "empty", "مفيش قرارات لسه.")); return; }
+      list.forEach(function(a){
+        var row = el("div", "pcard-top");
+        row.appendChild(el("div", "pcard-name", a.actor_username + " · " + a.action));
+        row.appendChild(el("span", "thread-meta", ETG.fmtShort(a.created_at)));
+        box.appendChild(row);
+      });
+    }).catch(function(){});
+  }
+
+  if($("addAdminBtn")){
+    $("addAdminBtn").onclick = function(){
+      var u = ($("adminUsername").value || "").trim();
+      if(!u) return;
+      $("addAdminBtn").disabled = true;
+      $("adminNote").textContent = "بندوّر على الاسم…";
+      ETGAPI.appointAdmin(u).then(function(d){
+        $("adminNote").textContent = "بقى أدمن: " + d.username;
+        $("adminUsername").value = "";
+        loadAdmins();
+      }).catch(function(err){
+        var code = err && err.data && err.data.error;
+        $("adminNote").textContent = code === "not_signed_in"
+          ? ("مفيش حد بالاسم ده دخل التطبيق لسه. خليه يدخل بحساب باي الأول، وبعدين ضيفه.")
+          : (code === "already_admin" ? "ده أدمن بالفعل." : "مش عارفين نضيفه دلوقتي.");
+      }).then(function(){ $("addAdminBtn").disabled = false; });
+    };
   }
 
   function load(){

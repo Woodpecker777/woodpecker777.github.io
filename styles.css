@@ -202,3 +202,9 @@ body:has(.bottomnav){padding-bottom:84px}
 .conv-who[href]{text-decoration:underline; text-underline-offset:3px}
 .thread-card{padding:0}
 .thread-card .thread-body{max-height:58vh; padding:12px}
+
+/* support row and tag */
+.support-row{border-style:dashed; background:#fdfcf8}
+.support-av{background:#f3ead6; color:#8a6a20; font-weight:800}
+.conv-tag{font-size:10.5px; font-weight:800; color:#8a6a20; background:#f3ead6; border-radius:999px; padding:2px 7px; margin-inline-end:6px}
+.conv-bar{position:relative; z-index:1; padding-top:2px}
