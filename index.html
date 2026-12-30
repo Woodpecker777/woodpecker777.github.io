@@ -3,1241 +3,383 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e3b2e">
-<meta name="description" content="دليل مصر للسفر: القاهرة، الأقصر، أسوان، الإسكندرية، سيناء، البحر الأحمر، سيوة. متى تزور، كيف تتنقل، ماذا ترى، ونصائح محلية.">
+<meta name="theme-color" content="#0F0C1A">
+<meta name="description" content="سوق خدمات السفر: مضيفون وأماكن محلية في كل بلد، يتواصل معاهم المسافرون داخل التطبيق.">
 <title>دليل مصر | Egypt Travel Guide</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e3b2e'/%3E%3Cpath d='M16 7l7 18H9z' fill='%23d9b46a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F0C1A'/%3E%3Cpath d='M16 7l7 18H9z' fill='%23F4AF47'/%3E%3C/svg%3E">
 <style>
 :root{
-  --sand:#f8f5ee; --card:#fff; --ink:#131a16; --ink2:#4d5852; --ink3:#78837c;
-  --green:#0e3b2e; --green2:#175743; --gold:#c2913f; --line:#e5ddcd; --line2:#efe9dc;
-  --r:16px; --r-lg:22px; --sh:0 1px 2px rgba(19,26,22,.05),0 8px 24px -12px rgba(19,26,22,.18);
-  --maxw:1080px;
+  --bg:#0F0C1A; --card:#191331; --card-2:#1B1530; --purple:#8A348E; --purple-soft:#B455B8;
+  --gold:#F4AF47; --text:#F5F2FA; --muted:#A9A1BF; --bar:#141021; --line:rgba(255,255,255,.07);
+  --r-lg:26px; --r-md:22px; --r-sm:18px;
+  --pad:20px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0; background:var(--sand); color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
-  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
-  overflow-wrap:break-word;
+  margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+  font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
 }
 img{max-width:100%; display:block}
-button{font:inherit; color:inherit; cursor:pointer}
-a{color:var(--green2); text-underline-offset:3px}
-h1,h2,h3{margin:0; line-height:1.25; font-weight:700; letter-spacing:-.01em}
-p{margin:0}
-.wrap{width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:18px}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; cursor:pointer; border:0; background:none}
+h1,h2,p{margin:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:absolute; inset-inline-start:-999px; top:8px; z-index:100; background:#fff; color:var(--ink); padding:10px 14px; border-radius:10px; box-shadow:var(--sh)}
-.skip:focus{inset-inline-start:8px}
-
-/* ---------- top bar ---------- */
-.topbar{position:sticky; top:0; z-index:40; background:rgba(248,245,238,.9); backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--line2)}
-.topbar-in{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:60px}
-.brand{display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink)}
-.brand-mark{color:var(--green); display:flex}
-.brand-txt{display:flex; flex-direction:column; line-height:1.1}
-.brand-txt strong{font-size:16px; letter-spacing:-.01em}
-.brand-txt small{font-size:11px; color:var(--ink3); font-weight:500; letter-spacing:.02em}
-.lang-switch{display:flex; gap:2px; padding:3px; background:#ece5d6; border-radius:999px}
-.lang-opt{
-  border:0; background:transparent; color:var(--ink2); font-size:13px; font-weight:700;
-  padding:7px 10px; border-radius:999px; min-height:34px; min-width:40px;
-  transition:background .15s,color .15s;
+/* purple glow at the top, as in the approved design */
+.glow{
+  position:fixed; inset-inline-start:-120px; top:-250px; width:600px; height:520px; z-index:0; pointer-events:none;
+  background:radial-gradient(circle at 62% 42%, rgba(138,52,142,.55) 0%, rgba(112,44,124,.28) 38%, rgba(15,12,26,0) 70%);
 }
-.lang-opt:hover{color:var(--ink)}
-.lang-opt[aria-pressed="true"]{background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(19,26,22,.16)}
-
-/* ---------- hero ---------- */
-.hero{position:relative; isolation:isolate; overflow:hidden; min-height:clamp(400px,62svh,540px); display:flex; align-items:flex-end}
-.hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:36% 74%; z-index:-2}
-.hero-shade{position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(to top,rgba(8,22,17,.94) 4%,rgba(8,22,17,.72) 34%,rgba(8,22,17,.22) 68%,rgba(8,22,17,.5) 100%)}
-.hero-in{padding-block:34px 26px; color:#fff; width:100%}
-.eyebrow{margin:0 0 10px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:#e7d7ae; font-weight:600}
-.hero h1{font-size:clamp(2.1rem,9vw,3.4rem); letter-spacing:-.02em}
-.hero-sub{margin:12px 0 0; max-width:38ch; font-size:15.5px; color:#e8efe9; line-height:1.6}
-.search{position:relative; display:flex; align-items:center; margin-top:22px; max-width:520px;
-  background:rgba(255,255,255,.97); border-radius:14px; box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
-.search-ico{position:absolute; inset-inline-start:14px; color:var(--ink3); pointer-events:none}
-.search input{
-  flex:1; min-width:0; border:0; background:transparent; padding:15px 46px 15px 44px;
-  font-size:16px; color:var(--ink); border-radius:14px; outline:none;
+main{position:relative; z-index:1}
+/* ---------- top: greeting + wordmark + account ---------- */
+.top{display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
+  padding:calc(18px + env(safe-area-inset-top)) var(--pad) 0}
+.greet{display:flex; flex-direction:column; gap:2px; padding-top:4px}
+.hi{font-size:14.5px; color:var(--muted); font-weight:500}
+.brand{font-size:30px; font-weight:800; letter-spacing:-.02em; line-height:1.15; color:var(--text)}
+.brand .dot{color:var(--gold)}
+.avatar{
+  flex:0 0 auto; width:48px; height:48px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(25,19,49,.9); border:1px solid var(--line); color:#CFC8DE;
 }
-.search input::placeholder{color:#8b948d}
-.search input:focus-visible{box-shadow:0 0 0 3px rgba(194,145,63,.55); border-radius:14px}
-.clear-btn{position:absolute; inset-inline-end:6px; width:34px; height:34px; display:grid; place-items:center;
-  border:0; background:#efeade; border-radius:50%; color:var(--ink2)}
-.clear-btn:hover{background:#e4dccb}
-
-/* ---------- sections ---------- */
-section{padding-block:38px}
-.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap}
-.sec-head h2{font-size:clamp(1.4rem,5vw,1.85rem)}
-.count{font-size:13px; color:var(--ink3); font-variant-numeric:tabular-nums}
-.lede{font-size:14.5px; color:var(--ink2); margin-top:6px; width:100%}
-
-/* chips */
-.chips{display:flex; flex-wrap:wrap; gap:8px; padding-bottom:4px; margin-bottom:16px}
-.chip{
-  flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink2);
-  padding:9px 15px; border-radius:999px; font-size:13.5px; font-weight:600; min-height:40px;
-  transition:background .15s,color .15s,border-color .15s;
+.avatar:active{background:#221A40}
+/* ---------- search pill ---------- */
+.pill{
+  display:flex; align-items:center; gap:10px; margin:18px var(--pad) 0;
+  background:var(--card-2); border:1px solid rgba(255,255,255,.06);
+  border-radius:999px; padding:7px 20px 7px 7px; min-height:58px;
 }
-.chip:hover{border-color:#cfc4ac}
-.chip[aria-selected="true"]{background:var(--green); border-color:var(--green); color:#fff}
-
-/* cards */
-.cards{display:grid; gap:16px}
-.card{
-  display:block; width:100%; text-align:start; padding:0; border:1px solid var(--line);
-  background:var(--card); border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--sh);
-  transition:transform .18s ease, box-shadow .18s ease, border-color .18s;
+.pill .mag{flex:0 0 auto; color:#C9C2D8; display:flex}
+.pill input{
+  flex:1 1 auto; min-width:0; border:0; background:transparent; color:var(--text);
+  font-size:15.5px; font-family:inherit; padding:6px 0; outline:none; text-align:start;
 }
-.card:hover{transform:translateY(-2px); border-color:#d8cdb4; box-shadow:0 2px 4px rgba(19,26,22,.05),0 18px 34px -18px rgba(19,26,22,.32)}
-.card:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
-.card-media{position:relative; aspect-ratio:16/10; background:#e8e2d5; overflow:hidden}
-.card-media img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease}
-.card:hover .card-media img{transform:scale(1.04)}
-.card-body{padding:15px 16px 17px}
-.card-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
-.card-title{font-size:19px; font-weight:700; letter-spacing:-.01em}
-.card-region{font-size:12px; color:var(--ink3); font-weight:600; text-align:end; margin-inline-start:auto}
-.card-line{margin-top:6px; font-size:14px; color:var(--ink2); line-height:1.55}
-.tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px}
-.tag{font-size:11.5px; font-weight:600; color:var(--green2); background:#eaf1ec; border-radius:999px; padding:4px 10px}
-
-/* empty */
-.empty{text-align:center; padding:44px 20px; border:1px dashed var(--line); border-radius:var(--r-lg); background:var(--card)}
-.empty p{font-weight:600; margin-bottom:14px}
-.btn-ghost{border:1px solid var(--line); background:#fff; padding:11px 18px; border-radius:999px; font-size:14px; font-weight:600; min-height:44px}
-.btn-ghost:hover{border-color:#cfc4ac}
-
-/* practical */
-.prac-grid{display:grid; gap:14px}
-.prac{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px 18px 20px}
-.prac h3{font-size:16.5px; display:flex; align-items:center; gap:9px; margin-bottom:8px}
-.prac-ico{width:30px; height:30px; flex:0 0 auto; border-radius:9px; display:grid; place-items:center; background:#eaf1ec; color:var(--green)}
-.prac p{font-size:14.5px; color:var(--ink2)}
-.prac ul{margin:8px 0 0; padding-inline-start:18px; font-size:14.5px; color:var(--ink2)}
-.prac li{margin-block:5px}
-
-/* pi card */
-.pi-sec{padding-block:10px 40px}
-.pi-card{background:linear-gradient(180deg,#fff,#fbf8f1); border:1px solid var(--line); border-radius:var(--r-lg); padding:20px; box-shadow:var(--sh)}
-.pi-head{display:flex; align-items:center; gap:10px; margin-bottom:8px}
-.pi-head h2{font-size:16px}
-.pi-dot{width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px rgba(194,145,63,.16); flex:0 0 auto}
-.pi-status{font-size:14.5px; color:var(--ink2); min-height:1.5em}
-.pi-user{font-size:14.5px; color:var(--green2); font-weight:600; margin-top:4px}
-.btn-pi{
-  margin-top:14px; width:100%; border:0; border-radius:12px; background:var(--green); color:#fff;
-  padding:14px 18px; font-size:15px; font-weight:700; min-height:50px;
-  transition:background .15s, opacity .15s;
+.pill input::placeholder{color:#BDB6CC}
+.pill .go{
+  flex:0 0 auto; width:44px; height:44px; border-radius:50%; background:var(--purple);
+  display:grid; place-items:center; color:#fff; margin-inline-start:2px;
 }
-.btn-pi:hover{background:var(--green2)}
-.btn-pi:disabled{opacity:.55; cursor:default}
-.pi-fine{margin-top:11px; font-size:12.5px; color:var(--ink3); line-height:1.5}
-
-/* footer */
-.foot{border-top:1px solid var(--line2); padding-block:26px 34px; background:#f3eee3}
-.foot-note{font-size:13px; color:var(--ink2)}
-.foot-links{margin-top:8px; font-size:13px}
-details.credits{margin-top:12px; font-size:12.5px; color:var(--ink2)}
-details.credits summary{cursor:pointer; font-weight:600; color:var(--green2); padding:6px 0; min-height:32px}
-details.credits ul{margin:8px 0 0; padding-inline-start:18px}
-details.credits li{margin-block:6px; line-height:1.5}
-
-/* sheet */
-.sheet{position:fixed; inset:0; z-index:90; display:flex; align-items:flex-end; justify-content:center}
-.sheet-backdrop{position:absolute; inset:0; background:rgba(9,17,13,.55); backdrop-filter:blur(2px); animation:fade .2s ease}
-.sheet-panel{
-  position:relative; width:100%; max-width:560px; max-height:92svh; overflow-y:auto; -webkit-overflow-scrolling:touch;
-  background:var(--sand); border-radius:22px 22px 0 0; box-shadow:0 -10px 40px rgba(0,0,0,.3);
-  animation:slide .26s cubic-bezier(.2,.7,.3,1);
+.pill .go:active{background:#7A2C7E}
+/* ---------- hero country card ---------- */
+.hero{display:block; position:relative; margin:16px var(--pad) 0; border-radius:var(--r-lg);
+  overflow:hidden; background:linear-gradient(135deg,#2A1740,#3B1C4B 55%,#20143A);
+  aspect-ratio:5/3; min-height:196px}
+.hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 42%; filter:saturate(1.22) contrast(1.06) brightness(1.04)}
+.hero .shade{position:absolute; inset:0; background:linear-gradient(to top,rgba(10,8,20,.62) 0%,rgba(10,8,20,.10) 45%,rgba(10,8,20,0) 70%)}
+.hero .hlabel{
+  position:absolute; inset-inline-start:14px; bottom:14px; text-align:start;
+  background:rgba(20,16,33,.82); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.06); border-radius:var(--r-sm); padding:12px 18px 13px; min-width:150px;
 }
-@keyframes slide{from{transform:translateY(14px); opacity:.6}to{transform:translateY(0); opacity:1}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.sheet-close{
-  position:absolute; inset-inline-end:12px; top:12px; z-index:2; width:38px; height:38px; display:grid; place-items:center;
-  border:0; border-radius:50%; background:rgba(12,22,18,.62); color:#fff; backdrop-filter:blur(6px);
+.hero .hname{font-size:21px; font-weight:800; line-height:1.25; color:#fff}
+.hero .hmeta{font-size:13.5px; color:var(--muted); margin-top:3px}
+.hero .hero-empty{position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:15px}
+/* ---------- section head ---------- */
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  padding:26px var(--pad) 12px}
+.sec-head h2{font-size:22px; font-weight:800; letter-spacing:-.01em}
+.sec-head a{color:var(--purple-soft); font-size:14.5px; font-weight:600}
+/* ---------- host rows ---------- */
+.rows{display:flex; flex-direction:column; gap:14px; padding:0 var(--pad)}
+.row{
+  display:flex; align-items:center; gap:14px; padding:14px; border-radius:var(--r-lg);
+  background:var(--card); border:1px solid rgba(255,255,255,.04);
 }
-.sheet-media{aspect-ratio:16/10; background:#e8e2d5}
-.sheet-media img{width:100%; height:100%; object-fit:cover}
-.sheet-body{padding:18px 20px 34px}
-.sheet-region{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold)}
-.sheet-body h2{font-size:1.55rem; margin-top:4px}
-.sheet-intro{margin-top:10px; font-size:15px; color:var(--ink2); line-height:1.7}
-.sheet-block{margin-top:18px}
-.sheet-block h3{font-size:14px; text-transform:none; color:var(--green); letter-spacing:0; margin-bottom:6px}
-.sheet-block p{font-size:14.5px; color:var(--ink2)}
-ul.hl{margin:0; padding:0; list-style:none; display:grid; gap:8px}
-ul.hl li{position:relative; padding-inline-start:20px; font-size:14.5px; color:var(--ink2)}
-ul.hl li::before{content:""; position:absolute; inset-inline-start:2px; top:.62em; width:7px; height:7px; border-radius:2px; background:var(--gold)}
-
-body.lock{overflow:hidden}
-
-/* ---------- responsive ---------- */
-@media (min-width:600px){
-  .wrap{padding-inline:24px}
-  .cards{grid-template-columns:repeat(2,1fr); gap:18px}
-  .prac-grid{grid-template-columns:repeat(2,1fr)}
-  .sheet{align-items:center}
-  .sheet-panel{border-radius:22px; max-height:88svh}
-  .btn-pi{width:auto; min-width:260px}
-  .hero-in{padding-block:44px 34px}
+.row:active{background:#1E1740}
+.row .rtxt{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:2px}
+.row .rname{font-size:19px; font-weight:800; line-height:1.3; color:var(--text);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%}
+.row .rmeta{font-size:13.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%}
+.row .rprice{margin-top:6px; width:100%; text-align:start; font-size:15px; font-weight:700; color:var(--gold)}
+.row .rprice .unit{color:var(--gold); opacity:.85; font-weight:600}
+.row .rphoto{flex:0 0 auto; width:78px; height:84px; border-radius:20px; overflow:hidden; background:#241A44;
+  display:grid; place-items:center; color:#C9A7E0; font-size:26px; font-weight:800}
+.row .rphoto img{width:100%; height:100%; object-fit:cover; filter:saturate(1.18) contrast(1.05) brightness(1.03)}
+.skel{background:linear-gradient(90deg,#191331,#221A40,#191331); background-size:200% 100%; animation:sh 1.2s linear infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.row.skeleton{height:112px}
+.empty{padding:18px var(--pad) 6px; color:var(--muted); font-size:14.5px; line-height:1.7}
+.empty a{color:var(--purple-soft); font-weight:600}
+/* ---------- small footer line ---------- */
+.footline{padding:24px var(--pad) 8px; color:#7E7796; font-size:12.5px; line-height:1.7}
+.footline a{color:#9F97B8}
+/* ---------- bottom tab bar ---------- */
+.tabbar{
+  position:fixed; inset-inline:0; bottom:0; z-index:20; background:var(--bar);
+  border-top:1px solid var(--line); display:flex; justify-content:space-around; align-items:stretch;
+  padding-bottom:env(safe-area-inset-bottom);
 }
-@media (min-width:900px){
-  .cards{grid-template-columns:repeat(3,1fr)}
-  .hero-img{object-position:50% 62%}
-  .sheet-panel{max-width:620px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
-}
-[hidden]{display:none !important}
-
-/* ---- bottom navigation bar ---- */
-body:has(.bottomnav){padding-bottom:84px}
-.bottomnav{position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; justify-content:space-around;
-  align-items:stretch; gap:2px; padding:6px 8px calc(6px + env(safe-area-inset-bottom));
-  background:rgba(255,255,255,.97); -webkit-backdrop-filter:saturate(180%) blur(12px); backdrop-filter:saturate(180%) blur(12px);
-  border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(19,26,22,.07)}
-.bottomnav .bn{flex:1 1 0; max-width:150px; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:3px; min-height:54px; border-radius:14px; text-decoration:none; color:var(--ink3);
-  font-size:11.5px; font-weight:600; line-height:1.1; transition:color .15s ease, background .15s ease}
-.bottomnav .bn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-.bottomnav .bn.on{color:var(--green); background:rgba(14,59,46,.08)}
-.bottomnav .bn:active{background:rgba(14,59,46,.14)}
-@media (min-width:820px){
-  .bottomnav{left:50%; right:auto; transform:translateX(-50%); width:min(640px,100%); border:1px solid var(--line);
-    border-bottom:0; border-radius:18px 18px 0 0; box-shadow:0 -10px 30px rgba(19,26,22,.08)}
-}
-</style>
-<style>
-/* service registration call-to-action */
-.svc-sec{padding-block:10px 40px}
-.svc-card{background:linear-gradient(180deg,#fff,#fbf8f1); border:1px solid var(--line); border-radius:var(--r-lg); padding:22px; box-shadow:var(--sh)}
-.svc-kicker{margin:0 0 8px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700}
-.svc-card h2{font-size:clamp(1.2rem,4.6vw,1.5rem)}
-.svc-lede{margin:8px 0 0; font-size:14.5px; color:var(--ink2); max-width:46ch}
-.btn-svc{display:inline-flex; align-items:center; justify-content:center; margin-top:16px; width:100%; border-radius:12px; background:var(--green); color:#fff; text-decoration:none; padding:14px 18px; font-size:15px; font-weight:700; min-height:50px}
-.btn-svc:hover{background:var(--green2)}
-.svc-fine{margin-top:11px; font-size:12.5px; color:var(--ink3)}
-.btn-svc-ghost{display:inline-flex; align-items:center; justify-content:center; margin-top:10px; width:100%; border-radius:12px; background:#fff; border:1px solid var(--line); color:var(--ink); text-decoration:none; padding:13px 18px; font-size:15px; font-weight:700; min-height:48px}
-.btn-svc-ghost:hover{border-color:#cfc4ac}
+.tab{flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  padding:10px 2px 12px; color:var(--muted); font-size:11.5px; font-weight:600; position:relative}
+.tab svg{width:23px; height:23px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.tab.on{color:var(--purple-soft)}
+.tab.on::before{content:""; position:absolute; inset:6px 8px; border-radius:16px; background:rgba(138,52,142,.16)}
+.tab span{position:relative}
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
 
-<a class="skip" href="#explore" data-i18n="skip">تخطَّ إلى المحتوى</a>
-
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top" aria-label="Egypt Travel Guide">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 4l9 24H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 20h10" stroke="currentColor" stroke-width="2.2"/></svg>
-      </span>
-      <span class="brand-txt"><strong data-i18n="brand">دليل مصر</strong><small data-i18n="brandSub">Egypt Travel Guide</small></span>
+<main>
+  <header class="top">
+    <div class="greet">
+      <p class="hi">أهلاً بك</p>
+      <h1 class="brand">دليل مصر<span class="dot">.</span></h1>
+    </div>
+    <a class="avatar" href="my.html" aria-label="حسابي">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="8.5" r="3.6"/><path d="M5.2 19.6c1.7-3.5 4.1-5.1 6.8-5.1s5.1 1.6 6.8 5.1"/>
+      </svg>
     </a>
-    <div class="lang-switch" role="group" aria-label="Language / اللغة / Langue">
-      <button type="button" class="lang-opt" data-lang="ar" lang="ar">عربي</button>
-      <button type="button" class="lang-opt" data-lang="en" lang="en">EN</button>
-      <button type="button" class="lang-opt" data-lang="fr" lang="fr">FR</button>
+  </header>
+
+  <form class="pill" id="searchForm" action="market.html" method="get" role="search">
+    <svg class="mag" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/>
+    </svg>
+    <input id="q" type="search" autocomplete="off" placeholder="إلى أين نسافر؟" aria-label="ابحث عن مضيف أو مكان أو مدينة">
+    <button class="go" type="submit" aria-label="افتح السوق">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12h15"/><path d="M13 6l6 6-6 6"/>
+      </svg>
+    </button>
+  </form>
+
+  <a class="hero" id="hero" href="market.html" aria-label="الدولة الأولى في السوق">
+    <img id="heroImg" alt="" hidden>
+    <span class="shade" aria-hidden="true"></span>
+    <div class="hlabel">
+      <div class="hname" id="heroName">…</div>
+      <div class="hmeta" id="heroMeta">بنحمّل السوق…</div>
     </div>
+  </a>
+
+  <div class="sec-head">
+    <h2>مضيفون وأماكن</h2>
+    <a href="market.html">عرض الكل</a>
   </div>
-</header>
 
-<main id="top">
+  <div class="rows" id="rows" aria-live="polite">
+    <div class="row skeleton skel" aria-hidden="true"></div>
+    <div class="row skeleton skel" aria-hidden="true"></div>
+  </div>
+  <p class="empty" id="empty" hidden></p>
 
-  <section class="hero" aria-labelledby="heroTitle">
-    <img class="hero-img" id="heroImg" alt="" aria-hidden="true" fetchpriority="high">
-    <div class="hero-shade"></div>
-    <div class="wrap hero-in">
-      <p class="eyebrow" data-i18n="heroKicker">سبع وجهات، بلد واحد</p>
-      <h1 id="heroTitle" data-i18n="heroTitle">اكتشف مصر</h1>
-      <p class="hero-sub" data-i18n="heroSub">من أهرامات الجيزة إلى واحة سيوة: دليل عملي للوجهات الكبرى، متى تزورها وكيف تتنقل فيها.</p>
-      <form class="search" role="search" id="searchForm" autocomplete="off">
-        <label class="sr-only" for="q" data-i18n="searchLabel">ابحث عن وجهة أو معلم</label>
-        <svg class="search-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="q" name="q" type="search" placeholder="ابحث: الأقصر، غطس، صحراء…" data-i18n-ph="searchPh" aria-describedby="searchHint">
-        <button type="button" id="clearBtn" class="clear-btn" hidden aria-label="Clear search / مسح البحث">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </form>
-      <p id="searchHint" class="sr-only" data-i18n="searchHint">تُحدَّث النتائج أثناء الكتابة</p>
-    </div>
-  </section>
-
-  <section class="explore" id="explore" aria-labelledby="exploreTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="exploreTitle" data-i18n="exploreTitle">الوجهات</h2>
-        <p class="count" id="resultCount" aria-live="polite"></p>
-      </div>
-      <div class="chips" role="tablist" aria-label="Categories / الفئات" id="chips"></div>
-      <div class="cards" id="cards"></div>
-      <div class="empty" id="empty" hidden>
-        <p data-i18n="emptyTitle">لا توجد نتائج مطابقة</p>
-        <button type="button" class="btn-ghost" id="resetBtn" data-i18n="emptyBtn">إظهار كل الوجهات</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="practical" id="practical" aria-labelledby="practicalTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="practicalTitle" data-i18n="practicalTitle">قبل السفر</h2>
-        <p class="lede" data-i18n="practicalLede">أربعة أشياء تُغني عن كثير من البحث.</p>
-      </div>
-      <div class="prac-grid" id="pracGrid"></div>
-    </div>
-  </section>
-
-  <section class="svc-sec" id="svc" aria-labelledby="svcTitle">
-    <div class="wrap">
-      <div class="svc-card">
-        <p class="svc-kicker" data-i18n="svcKicker">للمرشدين وأصحاب الخدمات</p>
-        <h2 id="svcTitle" data-i18n="svcTitle">خلّي المسافرين يوصلوا لك</h2>
-        <p class="svc-lede" data-i18n="svcLede">مرشد، سواق، بيت ضيافة، مطعم أو قرية؟ سجّل خدمتك، وإحنا نراجعها قبل ما تظهر في الدليل.</p>
-        <a class="btn-svc" href="my.html" data-i18n="svcCta">سجّل خدمتك</a>
-        <a class="btn-svc-ghost" href="market.html" data-i18n="svcMarket">تصفح السوق</a>
-        <p class="svc-fine" data-i18n="svcFine">التسجيل مجاني، وبيانات التواصل بتوصل لصاحب الدليل بس.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="pi-sec" id="piSec" aria-labelledby="piTitle">
-    <div class="wrap">
-      <div class="pi-card">
-        <div class="pi-head">
-          <span class="pi-dot" aria-hidden="true"></span>
-          <h2 id="piTitle" data-i18n="piTitle">حساب Pi</h2>
-        </div>
-        <p class="pi-status" id="piStatus" data-i18n="piChecking">جارٍ التحقق من بيئة Pi…</p>
-        <p class="pi-user" id="piUser" hidden></p>
-        <button type="button" class="btn-pi" id="piSignin" hidden data-i18n="piSignin">تسجيل الدخول بحساب Pi</button>
-        <p class="pi-fine" data-i18n="piFine">نطلب اسم المستخدم فقط، ولا نحتفظ بأي بيانات على خادم.</p>
-      </div>
-    </div>
-  </section>
-
+  <p class="footline">
+    التواصل مع المضيفين جوه التطبيق، ومفيش حجوزات ولا مدفوعات من هنا.
+    <a href="guide.html">دليل الوجهات ومصادر الصور ›</a>
+  </p>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <p class="foot-note" data-i18n="footNote">دليل مستقل غير ربحي، بلا حجوزات ولا أسعار. الصور من ويكيميديا كومنز برخص حرة.</p>
-    <p class="foot-links"><a href="dashboard.html" rel="nofollow" data-i18n="footInbox">لوحة الإدارة</a></p>
-    <details class="credits">
-      <summary data-i18n="creditsSum">مصادر الصور والرخص</summary>
-      <ul id="creditsList"></ul>
-      <p style="margin-top:10px" data-i18n="creditsNote">كل صورة من ويكيميديا كومنز، منشورة تحت الرخصة المذكورة بجوارها. أسماء المصورين كما وردت في صفحة الملف.</p>
-    </details>
-  </div>
-</footer>
-
-<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="sheet-backdrop" data-close></div>
-  <div class="sheet-panel" role="document">
-    <button class="sheet-close" type="button" data-close aria-label="Close / إغلاق">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <div class="sheet-media"><img id="sheetImg" alt=""></div>
-    <div class="sheet-body">
-      <p class="sheet-region" id="sheetRegion"></p>
-      <h2 id="sheetTitle"></h2>
-      <p class="sheet-intro" id="sheetIntro"></p>
-      <div class="sheet-block">
-        <h3 data-i18n="sHighlights">أهم ما تراه</h3>
-        <ul class="hl" id="sheetHl"></ul>
-      </div>
-      <div class="sheet-block">
-        <h3 data-i18n="sWhen">متى تزور</h3>
-        <p id="sheetWhen"></p>
-      </div>
-      <div class="sheet-block">
-        <h3 data-i18n="sMove">كيف تتنقل</h3>
-        <p id="sheetMove"></p>
-      </div>
-      <div class="sheet-block">
-        <h3 data-i18n="sTips">نصائح محلية</h3>
-        <p id="sheetTips"></p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<noscript>
-  <div class="wrap"><p style="padding:16px 0">هذا الموقع يحتاج JavaScript لعرض الوجهات والبحث. / This site needs JavaScript to show destinations and search.</p></div>
-</noscript>
-
-<script>
-/* دليل مصر — static single file. No build step, no backend, no tracking. */
-var W="https://upload.wikimedia.org/wikipedia/commons/thumb/";
-var IMG={
- hero:W+"c/c0/Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg/1280px-Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg",
- cairo:W+"c/c2/Khan_el-Khalili_2019.jpg/1280px-Khan_el-Khalili_2019.jpg",
- luxor:W+"b/ba/Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_146.jpg/1280px-Templo_de_Karnak%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_146.jpg",
- aswan:W+"8/8d/Philae_Temple_R05.jpg/1280px-Philae_Temple_R05.jpg",
- alexandria:W+"0/0d/Citadel_of_Qaitbay_014.JPG/1280px-Citadel_of_Qaitbay_014.JPG",
- sinai:W+"6/6b/Katharinenkloster_Sinai_BW_2.jpg/1280px-Katharinenkloster_Sinai_BW_2.jpg",
- redsea:W+"9/91/Coral_%28Galaxea_fascicularis%29%2C_mar_Rojo%2C_Egipto%2C_2023-04-18%2C_DD_128.jpg/1280px-Coral_%28Galaxea_fascicularis%29%2C_mar_Rojo%2C_Egipto%2C_2023-04-18%2C_DD_128.jpg",
- siwa:W+"4/44/Siwa_Oasis%2C_Aftans_Lake.jpg/1280px-Siwa_Oasis%2C_Aftans_Lake.jpg"
-};
-var CREDITS=[
- ["Sphinx and the Great Pyramid of Giza panorama","kallerna","CC BY-SA 3.0"],
- ["Khan el-Khalili, Cairo","Mohammed Moussa","CC BY-SA 4.0"],
- ["Templo de Karnak, Luxor","Diego Delso","CC BY-SA 4.0"],
- ["Philae Temple, Aswan","Marc Ryckaert","CC BY 3.0"],
- ["Citadel of Qaitbay, Alexandria","لا روسا","CC BY-SA 3.0"],
- ["Katharinenkloster Sinai","Berthold Werner","CC BY-SA 3.0"],
- ["Coral, Red Sea, Egypt","Diego Delso","CC BY-SA 4.0"],
- ["Siwa Oasis, Aftans Lake","Maaly Saeed","CC BY-SA 4.0"]
-];
-var CATS=[
- {id:"all",ar:"كل الوجهات",en:"All",fr:"Toutes"},
- {id:"history",ar:"آثار وتاريخ",en:"History",fr:"Histoire"},
- {id:"city",ar:"مدن",en:"Cities",fr:"Villes"},
- {id:"sea",ar:"بحر وغطس",en:"Sea & diving",fr:"Mer et plongée"},
- {id:"desert",ar:"صحراء وواحات",en:"Desert",fr:"Désert"},
- {id:"nature",ar:"طبيعة",en:"Nature",fr:"Nature"}
-];
-var S={
- ar:{skip:"تخطَّ إلى المحتوى",brand:"دليل مصر",brandSub:"Egypt Travel Guide",langBtn:"English",
-  heroKicker:"سبع وجهات، بلد واحد",heroTitle:"اكتشف مصر",
-  heroSub:"من أهرامات الجيزة إلى واحة سيوة: دليل عملي للوجهات الكبرى، متى تزورها وكيف تتنقل فيها.",
-  searchLabel:"ابحث عن وجهة أو معلم",searchPh:"ابحث: الأقصر، غطس، صحراء…",searchHint:"تُحدَّث النتائج أثناء الكتابة",
-  exploreTitle:"الوجهات",emptyTitle:"لا توجد نتائج مطابقة",emptyBtn:"إظهار كل الوجهات",
-  practicalTitle:"قبل السفر",practicalLede:"أربعة أشياء تُغني عن كثير من البحث.",
-  piTitle:"حساب Pi",piSignin:"تسجيل الدخول بحساب Pi",piChecking:"جارٍ التحقق من بيئة Pi…",
-  piFine:"نطلب اسم المستخدم فقط، ولا نحتفظ بأي بيانات على خادم.",
-  footNote:"دليل مستقل غير ربحي، بلا حجوزات ولا أسعار. الصور من ويكيميديا كومنز برخص حرة.",svcKicker:"للمرشدين وأصحاب الخدمات",svcTitle:"خلّي المسافرين يوصلوا لك",svcLede:"مرشد، سواق، بيت ضيافة، مطعم أو قرية؟ ادخل بحساب باي، اعمل ملفك، وإحنا نراجعه قبل ما يظهر في السوق.",svcCta:"اعمل ملفي",svcMarket:"تصفح السوق",footMarket:"السوق",svcFine:"التسجيل مجاني، وبيانات التواصل بتوصل لصاحب الدليل بس.",footReg:"اعمل ملفي",footInbox:"لوحة الإدارة",
-  creditsSum:"مصادر الصور والرخص",creditsNote:"كل صورة من ويكيميديا كومنز تحت الرخصة المذكورة بجوارها.",
-  sHighlights:"أهم ما تراه",sWhen:"متى تزور",sMove:"كيف تتنقل",sTips:"نصائح محلية",
-  countOne:"وجهة واحدة",countMany:"وجهات",close:"إغلاق"},
- en:{skip:"Skip to content",brand:"Egypt",brandSub:"Travel Guide",langBtn:"العربية",
-  heroKicker:"Seven destinations, one country",heroTitle:"Discover Egypt",
-  heroSub:"From the Giza pyramids to Siwa oasis: a practical guide to the main destinations, when to go and how to get around.",
-  searchLabel:"Search a destination or sight",searchPh:"Search: Luxor, diving, desert…",searchHint:"Results update as you type",
-  exploreTitle:"Destinations",emptyTitle:"No matching destinations",emptyBtn:"Show all destinations",
-  practicalTitle:"Before you go",practicalLede:"Four things that save a lot of searching.",
-  piTitle:"Pi account",piSignin:"Sign in with Pi",piChecking:"Checking for the Pi environment…",
-  piFine:"We ask for your username only and store nothing on a server.",
-  footNote:"An independent, non-commercial guide. No bookings, no prices. Photos from Wikimedia Commons under free licences.",svcKicker:"For guides and service providers",svcTitle:"Let travellers find you",svcLede:"A guide, a driver, a guesthouse, a restaurant or a village? Sign in with Pi, create your profile, and we review it before it appears in the marketplace.",svcCta:"Create my profile",svcMarket:"Browse the marketplace",footMarket:"Marketplace",svcFine:"Registration is free. Contact details go to the guide’s owner only.",footReg:"My profile",footInbox:"Admin",
-  creditsSum:"Photo credits and licences",creditsNote:"Every photo is from Wikimedia Commons under the licence named beside it.",
-  sHighlights:"What to see",sWhen:"When to go",sMove:"Getting around",sTips:"Local tips",
-  countOne:"destination",countMany:"destinations",close:"Close"}
-};
-var DATA=[
-{id:"cairo",img:IMG.cairo,tags:["city","history"],
- kw:["giza","pyramids","sphinx","اهرام","أهرامات","جيزة","الجيزة","متحف","museum","khan","خان","قلعة","citadel","فسطاط","معز","cairo","قاهرة"],
- ar:{name:"القاهرة",region:"القاهرة الكبرى",line:"الأهرامات والمتحف المصري الكبير وخان الخليلي في مدينة واحدة.",
-  intro:"القاهرة أكبر مدينة في العالم العربي، وفيها من الآثار ما يكفي لأسبوع. أهرامات الجيزة وأبو الهول على هامش المدينة، والمتحف المصري الكبير بجوارها، ثم القلب التاريخي بقلعته ومساجده وأسواقه.",
-  hl:["أهرامات الجيزة وأبو الهول","المتحف المصري الكبير","قلعة صلاح الدين ومسجد محمد علي","خان الخليلي وشارع المعز","المتحف المصري بالتحرير"],
-  when:"من أكتوبر إلى أبريل الطقس معتدل وهو أفضل وقت للمشي في المدينة. يوليو وأغسطس حار ورطب، فاجعل الجولات في الصباح الباكر أو بعد الغروب.",
-  move:"المترو أنسب وسيلة لتجنب الزحام، وتطبيقات النقل مثل أوبر وكريم متاحة على نطاق واسع. إلى الجيزة والأهرامات خُذ سيارة، فالمسافات داخل المدينة طويلة.",
-  tips:"احتفظ بفكة صغيرة للبقشيش. المساومة في الأسواق عُرف لا إساءة فيه. تغطية الكتفين والركبتين مطلوبة في المساجد. اشرب مياهاً معبأة."},
- en:{name:"Cairo",region:"Greater Cairo",line:"Pyramids, the Grand Egyptian Museum and Khan el-Khalili in one city.",
-  intro:"Cairo is the largest city in the Arab world, with enough monuments to fill a week. The Giza pyramids and Sphinx sit on the city's edge, the Grand Egyptian Museum stands beside them, and the historic heart holds the citadel, its mosques and its bazaars.",
-  hl:["Giza pyramids and the Sphinx","Grand Egyptian Museum","Citadel of Saladin and the Muhammad Ali Mosque","Khan el-Khalili and Al-Muizz street","Egyptian Museum in Tahrir"],
-  when:"October to April is mild and the best time to walk the city. July and August are hot and humid, so keep sightseeing to early morning or after sunset.",
-  move:"The metro is the easiest way to skip traffic, and ride apps such as Uber and Careem are widely available. Take a car to Giza and the pyramids, since distances inside the city are long.",
-  tips:"Keep small notes for tips. Haggling in the bazaars is expected, not rude. Shoulders and knees should be covered in mosques. Drink bottled water."}},
-{id:"luxor",img:IMG.luxor,tags:["history"],
- kw:["thebes","karnak","valley of the kings","طيبة","الكرنك","وادي الملوك","حتشبسوت","هابو","balloon","بالون","اقصر","أقصر","luxor"],
- ar:{name:"الأقصر",region:"صعيد مصر",line:"أكبر متحف مفتوح في العالم على ضفتي النيل.",
-  intro:"الأقصر مدينة على موقع طيبة القديمة، ويقال إن فيها ثلث آثار العالم. الضفة الشرقية فيها معبدا الكرنك والأقصر، والغربية فيها وادي الملوك والمعابد الجنائزية.",
-  hl:["معبد الكرنك","وادي الملوك","معبد حتشبسوت في الدير البحري","معبد الأقصر ليلاً","تمثالا ممنون"],
-  when:"من نوفمبر إلى فبراير الأجواء لطيفة نهاراً وباردة نسبياً ليلاً. مارس وأكتوبر مقبولان. الصيف شديد الحرارة، والزيارة تبدأ عند فتح المواقع صباحاً.",
-  move:"الطيران الداخلي من القاهرة نحو ساعة، والقطار متاح أيضاً. داخل المدينة توك توك وسيارات، والعبّارة أو الفلوكة للعبور إلى الضفة الغربية.",
-  tips:"اشترِ التذاكر من الشبابيك الرسمية لا من الباعة في الخارج. البالون الطائر ينطلق قبل الفجر ويحتاج حجزاً مسبقاً. احمل ماءً وقبعة، فالمشي في المقابر والمعابد طويل تحت الشمس."},
- en:{name:"Luxor",region:"Upper Egypt",line:"The world's largest open-air museum, on both banks of the Nile.",
-  intro:"Luxor stands on the site of ancient Thebes and holds a large share of Egypt's monuments. The east bank has Karnak and Luxor temples; the west bank has the Valley of the Kings and the mortuary temples.",
-  hl:["Karnak Temple","Valley of the Kings","Hatshepsut Temple at Deir el-Bahari","Luxor Temple at night","Colossi of Memnon"],
-  when:"November to February is mild by day and cool at night. March and October are workable. Summer is very hot, so start at opening time in the morning.",
-  move:"A one-hour domestic flight from Cairo, or the train. Inside the city, tuk-tuks and cars; the ferry or a felucca crosses to the west bank.",
-  tips:"Buy tickets at official windows, not from touts outside. The balloon flight leaves before dawn and needs advance booking. Carry water and a hat, since walking the tombs and temples is long and exposed."}}
-,{id:"aswan",img:IMG.aswan,tags:["history","nature"],
- kw:["nubian","abu simbel","philae","felucca","نوبي","أبو سمبل","فيلة","فلوكة","السد العالي","كوم أمبو","إدفو","اسوان","أسوان","aswan"],
- ar:{name:"أسوان",region:"أقصى الجنوب",line:"النيل أوسع، واللون نوبي، والهدوء أجمل ما فيها.",
-  intro:"أسوان أهدأ مدن مصر وأدفؤها شتاءً. منها تنطلق رحلات أبو سمبل، وفيها معبد فيلة على جزيرته، والقرى النوبية بقبابها الملونة على ضفة النيل.",
-  hl:["معبد فيلة","أبو سمبل، رحلة يوم من أسوان","القرية النوبية في جزيرة هيسا","الفلوكة عند الغروب","معبدا كوم أمبو وإدفو في الطريق إلى الأقصر"],
-  when:"من نوفمبر إلى مارس أفضل وقت: نهار مشمس بلا رطوبة وليل بارد. الصيف حار جداً وقد تقترب الحرارة من أربعين درجة.",
-  move:"طيران من القاهرة أو الأقصر، أو قطار، أو رحلة نيلية بين الأقصر وأسوان. إلى أبو سمبل طيران قصير أو سيارة ضمن رحلة منظمة بتصريح مسبق.",
-  tips:"الرحلة إلى أبو سمبل تبدأ فجراً. اتفق على سعر الفلوكة قبل الركوب. في القرى النوبية اسأل قبل تصوير الناس. وادي النيل هنا ضيق، فالمسافات قصيرة لكن الطرق مزدحمة بالعربات."},
- en:{name:"Aswan",region:"Deep south",line:"A wider Nile, Nubian colour, and the calmest pace in Egypt.",
-  intro:"Aswan is Egypt's calmest city and its warmest in winter. Day trips to Abu Simbel leave from here, and Philae temple sits on its own island, with Nubian villages and their painted domes along the river.",
-  hl:["Philae Temple","Abu Simbel, a day trip from Aswan","Nubian village on Hessa Island","A felucca at sunset","Kom Ombo and Edfu temples on the way to Luxor"],
-  when:"November to March is best: sunny days with no humidity and cool nights. Summer is very hot, close to forty degrees.",
-  move:"Fly from Cairo or Luxor, take the train, or sail a Nile cruise between Luxor and Aswan. Abu Simbel is a short flight or a car on an organised trip with a prior permit.",
-  tips:"The Abu Simbel trip leaves at dawn. Agree the felucca price before boarding. In Nubian villages, ask before photographing people. The Nile valley is narrow here, so distances are short but roads are busy."}},
-{id:"alexandria",img:IMG.alexandria,tags:["city","sea"],
- kw:["bibliotheca","qaitbay","corniche","متوسط","مكتبة","قايتباي","كورنيش","منتزه","كوم الشقافة","بحر","اسكندرية","إسكندرية","alexandria"],
- ar:{name:"الإسكندرية",region:"الساحل الشمالي",line:"مدينة المتوسط: مكتبة وكورنيش ومأكولات بحرية.",
-  intro:"أسسها الإسكندر الأكبر وبقيت عاصمة مصر لقرون. اليوم هي المدينة الثانية: كورنيش طويل، ومكتبة الإسكندرية الحديثة، وقلعة قايتباي على موقع فنار الإسكندرية القديم.",
-  hl:["مكتبة الإسكندرية","قلعة قايتباي","مقابر كوم الشقافة","عمود السواري","الكورنيش ومنتزه قصر المنتزه"],
-  when:"من مايو إلى أكتوبر هو الموسم، فنسيم البحر يجعل الصيف محتملاً. الشتاء ممطر وبارد نسبياً والبحر هائج.",
-  move:"قطار من القاهرة في نحو ساعتين ونصف، أو طريق سريع بالسيارة. داخل المدينة الترام والسيارات وتطبيقات النقل.",
-  tips:"المأكولات البحرية هي الوجهة الأولى، وأسعارها تُحسب بالوزن فاسأل عن السعر قبل الطلب. المكتبة مغلقة أيام الجمعة. المنتزه يحتاج نصف يوم."},
- en:{name:"Alexandria",region:"North coast",line:"A Mediterranean city: library, corniche and seafood.",
-  intro:"Founded by Alexander the Great and Egypt's capital for centuries, Alexandria is the country's second city: a long corniche, the modern Bibliotheca Alexandrina, and Qaitbay Citadel on the site of the ancient lighthouse.",
-  hl:["Bibliotheca Alexandrina","Qaitbay Citadel","Catacombs of Kom el-Shoqafa","Pompey's Pillar","The corniche and Montazah palace gardens"],
-  when:"May to October is the season, when the sea breeze makes summer bearable. Winter is rainy, cooler, and the sea is rough.",
-  move:"A train from Cairo takes about two and a half hours, or drive the desert highway. Inside the city: tram, cars and ride apps.",
-  tips:"Seafood is the main draw, and it is priced by weight, so ask the price before ordering. The library closes on Fridays. Montazah needs half a day."}}
-,{id:"sinai",img:IMG.sinai,tags:["nature","history","sea"],
- kw:["sharm","dahab","blue hole","saint catherine","moses","شرم","دهب","البلوهول","سانت كاترين","موسى","رأس محمد","نويبع","sinai","سيناء"],
- ar:{name:"سيناء",region:"شرم الشيخ، دهب، سانت كاترين",line:"شعاب مرجانية وجبال مقدسة في شبه جزيرة واحدة.",
-  intro:"جنوب سيناء ثلاثة عوالم: شرم الشيخ بمنتجعاتها وشعابها، ودهب الهادئة بموقع البلوهول، ودير سانت كاترين وجبل موسى في قلب الجبال.",
-  hl:["دير سانت كاترين وجبل موسى","البلوهول في دهب","محمية رأس محمد","الشعاب المرجانية في شرم الشيخ","الغطس الحر في دهب"],
-  when:"من مارس إلى مايو ومن سبتمبر إلى نوفمبر أفضل أوقات الغطس: ماء دافئ ورؤية واضحة. الشتاء معتدل نهاراً وبارد ليلاً، والصيف حار لكن البحر منعش.",
-  move:"مطار شرم الشيخ الدولي، ومنه سيارات أو أوتوبيسات إلى دهب ونويبع. للدير وجبل موسى رحلات ليلية منظمة من دهب وشرم. داخل المدن: سيارات وتاكسي.",
-  tips:"تحقق من نصائح السفر الحالية لشمال سيناء قبل التخطيط، فالوضع هناك يختلف عن الجنوب. صعود جبل موسى يبدأ ليلاً للوصول قبل الشروق ويحتاج حذاءً وطبقة دافئة. احترم قواعد المحمية عند الغطس."},
- en:{name:"Sinai",region:"Sharm el-Sheikh, Dahab, St Catherine",line:"Reefs and holy mountains on one peninsula.",
-  intro:"South Sinai is three worlds: Sharm el-Sheikh with its resorts and reefs, quieter Dahab with the Blue Hole, and St Catherine's Monastery with Mount Sinai in the high mountains.",
-  hl:["St Catherine's Monastery and Mount Sinai","The Blue Hole in Dahab","Ras Mohammed National Park","Reefs off Sharm el-Sheikh","Free diving in Dahab"],
-  when:"March to May and September to November are the best diving months: warm water and clear visibility. Winter is mild by day and cold at night; summer is hot but the sea is refreshing.",
-  move:"Sharm el-Sheikh international airport, then cars or coaches to Dahab and Nuweiba. Overnight trips to the monastery and Mount Sinai run from Dahab and Sharm. Inside towns: cars and taxis.",
-  tips:"Check current travel advice for North Sinai before planning; the situation there differs from the south. The Mount Sinai climb starts at night to reach the summit by sunrise, and needs proper shoes and a warm layer. Follow the park rules when diving."}},
-{id:"redsea",img:IMG.redsea,tags:["sea","nature"],
- kw:["hurghada","marsa alam","diving","snorkel","dolphin","الغردقة","مرسى علم","غطس","دلافين","شعاب","يخت","red sea","بحر الأحمر","الجونة"],
- ar:{name:"البحر الأحمر",region:"الغردقة، مرسى علم، الجونة",line:"شعاب ودلافين ومياه صافية على طول الساحل.",
-  intro:"الساحل المصري للبحر الأحمر من أشهر مناطق الغطس في العالم: مياه دافئة طوال السنة، وشعاب قريبة من الشاطئ، وشعاب أعمق لمن يحمل رخصة غطس. الغردقة ومرسى علم والجونة قواعد مناسبة للانطلاق.",
-  hl:["الغطس في الشعاب المرجانية","رحلات اليخت والغطس السطحي","مشاهدة الدلافين في مرسى علم","الغطس الحر والغطس بالرخصة","رحلات الصحراء من الغردقة"],
-  when:"الغطس ممكن طوال السنة. أفضل الرؤية من مارس إلى مايو ومن سبتمبر إلى نوفمبر. يوليو وأغسطس حار جداً على البر لكن الماء منعش.",
-  move:"مطار الغردقة أو مرسى علم، ومنه نقل إلى الفنادق والمراسي. داخل المدن تاكسي وسيارات، وبينها أوتوبيسات وشركات نقل.",
-  tips:"لا تلمس الشعاب ولا تقف عليها. اختر مركز غطس معتمداً واطلب رؤية الرخصة. واقي الشمس يضر بالشعاب، فاستخدم نوعاً reef-safe أو غطاءً بدنياً. اشرب ماءً أكثر مما تعتقد أنك تحتاجه."},
- en:{name:"Red Sea",region:"Hurghada, Marsa Alam, El Gouna",line:"Reefs, dolphins and clear water along the coast.",
-  intro:"Egypt's Red Sea coast is one of the world's best-known diving regions: warm water all year, reefs close to shore, and deeper sites for licensed divers. Hurghada, Marsa Alam and El Gouna make good bases.",
-  hl:["Diving the coral reefs","Boat and snorkelling trips","Dolphins off Marsa Alam","Free diving and licensed diving","Desert trips from Hurghada"],
-  when:"Diving works all year. Visibility is best from March to May and September to November. July and August are very hot on land but the water is refreshing.",
-  move:"Hurghada or Marsa Alam airport, then transfers to hotels and marinas. Inside towns, taxis and cars; between them, coaches and transfer companies.",
-  tips:"Do not touch or stand on the reef. Choose a certified dive centre and ask to see the licence. Sunscreen damages coral, so use a reef-safe product or a rash guard. Drink more water than you think you need."}},
-{id:"siwa",img:IMG.siwa,tags:["desert","nature"],
- kw:["siwa","oasis","sand","dunes","سيوة","واحة","صحراء","رمال","شالي","أمون","امون","salt","ملح","berber","أمازيغ"],
- ar:{name:"سيوة",region:"مطروح، غرب الصحراء",line:"واحة معزولة بين بحيرات ملح وكثبان رملية.",
-  intro:"سيوة واحة في عمق الصحراء الغربية، قريبة من الحدود الليبية، وبقيت معزولة قروناً فاحتفظت بلغتها الأمازيغية وعمارتها الطينية. فيها معبد أمون الذي قصده الإسكندر، وقلعة شالي القديمة، وبحيرات ملح ورمال للانزلاق.",
-  hl:["قلعة شالي القديمة","معبد أمون ومنطقة أغورمي","بحيرات الملح وعين كليوباترا","كثبان الرمال الغربية والانزلاق عليها","جزيرة فطناس عند الغروب"],
-  when:"من أكتوبر إلى أبريل هو الموسم، فالنهار دافئ والليل بارد. الصيف حار جداً. الرحلات إلى الواحة تحتاج ترتيباً مسبقاً لأن الطريق طويل.",
-  move:"سيارة أو أوتوبيس من مرسى مطروح، والطريق نحو ثلاث إلى أربع ساعات. الطيران إلى مطروح ثم مواصلة بالبر. داخل الواحة دراجات وسيارات صغيرة وتُحجز جولات محلياً.",
-  tips:"الواحة محافظة على تقاليدها، فاحترم اللباس المحلي واسأل قبل التصوير. احمل نقوداً كاش، فالشبكة المصرفية محدودة. أفضل وقت للبحيرات والرمال هو الصباح الباكر أو قبل الغروب."},
- en:{name:"Siwa",region:"Matrouh, western desert",line:"An isolated oasis of salt lakes and sand dunes.",
-  intro:"Siwa lies deep in the Western Desert near the Libyan border and stayed isolated for centuries, keeping its Amazigh language and mud-brick architecture. It holds the Oracle of Amun that Alexander visited, the old Shali fortress, salt lakes and dunes to slide down.",
-  hl:["The old Shali fortress","Temple of the Oracle at Aghurmi","Salt lakes and Cleopatra's Spring","The great dunes and sandboarding","Fatnas Island at sunset"],
-  when:"October to April is the season, with warm days and cold nights. Summer is extremely hot. Trips to the oasis need arranging in advance because the road is long.",
-  move:"A car or coach from Marsa Matrouh, about three to four hours. Fly to Matrouh then continue by road. Inside the oasis: bicycles, small cars, and locally booked tours.",
-  tips:"The oasis keeps its traditions, so dress modestly and ask before photographing people. Carry cash, since banking is limited. The lakes and dunes are best early morning or just before sunset."}}
-];
-
-var PRAC=[
-{ico:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>',
- ar:{h:"متى تزور مصر",b:"<ul><li>من أكتوبر إلى أبريل أطيب الأجواء في القاهرة والصعيد والبحر.</li><li>من مايو إلى سبتمبر حار جداً في الأقصر وأسوان، مقبول على الساحل.</li><li>رمضان والأعياد تغيّر مواعيد العمل والمطاعم، فتحقق قبل الحجز.</li><li>معظم الزوار يحتاجون تأشيرة مسبقة عبر البوابة الرسمية، فتحقق من قواعد جنسيتك.</li></ul>"},
- en:{h:"When to go",b:"<ul><li>October to April is the most comfortable weather in Cairo, Upper Egypt and the coast.</li><li>May to September is very hot in Luxor and Aswan, bearable on the coast.</li><li>Ramadan and public holidays change opening hours and restaurant times, so check before booking.</li><li>Most visitors need a visa in advance through the official portal; check the rules for your nationality.</li></ul>"}},
-{ico:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h16M6 17V9l6-5 6 5v8"/><path d="M10 17v-4h4v4"/></svg>',
- ar:{h:"التنقل بين المدن",b:"<ul><li>الطيران الداخلي أسرع وسيلة بين القاهرة والأقصر وأسوان وشرم والغردقة.</li><li>القطار مريح واقتصادي بين القاهرة والإسكندرية، وبين القاهرة والصعيد.</li><li>الرحلات النيلية بين الأقصر وأسوان تمتد أياماً وتحجز مسبقاً في الموسم.</li><li>داخل المدن: مترو القاهرة، وتطبيقات النقل، والتاكسي. اتفق على السعر قبل الركوب.</li></ul>"},
- en:{h:"Getting between cities",b:"<ul><li>Domestic flights are fastest between Cairo, Luxor, Aswan, Sharm and Hurghada.</li><li>The train is comfortable and cheap between Cairo and Alexandria, and Cairo and Upper Egypt.</li><li>Nile cruises between Luxor and Aswan run for several days and book up in season.</li><li>Inside cities: the Cairo metro, ride apps, and taxis. Agree the fare before you get in.</li></ul>"}},
-{ico:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
- ar:{h:"كيف ترتّب رحلتك",b:"<ul><li>أسبوع أول: ثلاث ليالٍ في القاهرة، ليلتان في الأقصر، ليلتان في أسوان.</li><li>أسبوع بحر: الغردقة أو شرم مع رحلات غطس ويوم في الصحراء.</li><li>أسبوع هادئ: القاهرة وسيوة، أو القاهرة وسيناء.</li><li>هذه مقترحات للترتيب فقط، بلا حجوزات ولا أسعار.</li></ul>"},
- en:{h:"How to shape a trip",b:"<ul><li>First week: three nights in Cairo, two in Luxor, two in Aswan.</li><li>Sea week: Hurghada or Sharm with dive trips and a desert day.</li><li>Quiet week: Cairo and Siwa, or Cairo and Sinai.</li><li>These are ordering suggestions only, with no bookings and no prices.</li></ul>"}},
-{ico:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>',
- ar:{h:"نصائح محلية",b:"<ul><li>البقشيش عُرف يومي، وفكة صغيرة تكفي في أغلب الحالات.</li><li>المساومة متوقعة في الأسواق الشعبية، وليست في المتاجر ذات السعر المكتوب.</li><li>غطِّ الكتفين والركبتين في المساجد، واخلع الحذاء قبل الدخول.</li><li>اشرب مياهاً معبأة، وفي الصيف أكثر مما تعتقد أنك تحتاجه.</li></ul>"},
- en:{h:"Local tips",b:"<ul><li>Tipping is a daily custom, and small notes cover most situations.</li><li>Haggling is expected in popular bazaars, not in shops with marked prices.</li><li>Cover shoulders and knees in mosques, and take your shoes off before entering.</li><li>Drink bottled water, and in summer more than you think you need.</li></ul>"}}
-];
-
-var state={lang:"ar",cat:"all",q:""};
-
-function $(s,r){return (r||document).querySelector(s);}
-function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
-function t(k){return (S[state.lang]&&S[state.lang][k])||S.ar[k]||k;}
-function txt(el,v){if(el)el.textContent=v;}
-
-function norm(s){
-  return (s||"").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/[\u064B-\u0652\u0670]/g,"")
-    .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
-    .replace(/\s+/g," ").trim();
-}
-function haystack(d){
-  var parts=[d.id].concat(d.kw||[]);
-  ["ar","en","fr"].forEach(function(L){
-    var o=d[L]; parts.push(o.name,o.region,o.line,o.intro,o.when,o.move,o.tips);
-    (o.hl||[]).forEach(function(h){parts.push(h);});
-  });
-  return norm(parts.join(" | "));
-}
-
-S.fr={skip:"Aller au contenu",brand:"Égypte",brandSub:"Guide de voyage",
- heroKicker:"Sept destinations, un seul pays",heroTitle:"Découvrez l'Égypte",
- heroSub:"Des pyramides de Gizeh à l'oasis de Siwa : un guide pratique des grandes destinations, quand partir et comment se déplacer.",
- searchLabel:"Rechercher une destination ou un site",searchPh:"Rechercher : Louxor, désert…",searchHint:"Les résultats se mettent à jour pendant la saisie",
- exploreTitle:"Destinations",emptyTitle:"Aucune destination ne correspond",emptyBtn:"Afficher toutes les destinations",
- practicalTitle:"Avant de partir",practicalLede:"Quatre points qui épargnent beaucoup de recherches.",
- piTitle:"Compte Pi",piSignin:"Se connecter avec Pi",piChecking:"Vérification de l'environnement Pi…",
- piFine:"Nous demandons uniquement votre nom d'utilisateur et ne stockons rien sur un serveur.",
- footNote:"Un guide indépendant et non commercial. Sans réservations ni prix. Photos de Wikimedia Commons sous licences libres.",svcKicker:"Guides et prestataires",svcTitle:"Faites-vous trouver",svcLede:"Guide, chauffeur, maison d’hôtes, restaurant ou village ? Connectez-vous avec Pi, créez votre profil, et nous le vérifions avant publication.",svcCta:"Créer mon profil",svcMarket:"Parcourir le marché",footMarket:"Marché",svcFine:"L’inscription est gratuite. Les coordonnées ne vont qu’au propriétaire du guide.",footReg:"Mon profil",footInbox:"Administration",
- creditsSum:"Crédits et licences des photos",creditsNote:"Chaque photo provient de Wikimedia Commons sous la licence indiquée à côté.",
- sHighlights:"À voir",sWhen:"Quand partir",sMove:"Se déplacer",sTips:"Conseils locaux",
- countOne:"destination",countMany:"destinations",close:"Fermer"};
-var FRDEST={
-cairo:{name:"Le Caire",region:"Grand Caire",line:"Pyramides, Grand Musée égyptien et Khan el-Khalili dans une seule ville.",
- intro:"Le Caire est la plus grande ville du monde arabe, avec assez de monuments pour une semaine. Les pyramides de Gizeh et le Sphinx se dressent en bordure de la ville, le Grand Musée égyptien juste à côté, et le cœur historique réunit la citadelle, ses mosquées et ses souks.",
- hl:["Les pyramides de Gizeh et le Sphinx","Le Grand Musée égyptien","La citadelle de Saladin et la mosquée Mohammed-Ali","Khan el-Khalili et la rue Al-Muizz","Le musée égyptien de Tahrir"],
- when:"D'octobre à avril, le temps est doux et c'est la meilleure période pour marcher en ville. Juillet et août sont chauds et humides : gardez les visites pour le petit matin ou après le coucher du soleil.",
- move:"Le métro est le moyen le plus simple d'éviter les embouteillages, et les applications comme Uber et Careem sont largement disponibles. Prenez une voiture pour Gizeh et les pyramides, les distances en ville sont longues.",
- tips:"Gardez de petites coupures pour les pourboires. Marchander dans les souks est d'usage, ce n'est pas impoli. Épaules et genoux couverts dans les mosquées. Buvez de l'eau en bouteille."},
-luxor:{name:"Louxor",region:"Haute-Égypte",line:"Le plus grand musée à ciel ouvert du monde, sur les deux rives du Nil.",
- intro:"Louxor occupe le site de l'ancienne Thèbes et concentre une large part des monuments d'Égypte. La rive est réunit les temples de Karnak et de Louxor ; la rive ouest, la Vallée des Rois et les temples funéraires.",
- hl:["Le temple de Karnak","La Vallée des Rois","Le temple d'Hatchepsout à Deir el-Bahari","Le temple de Louxor le soir","Les colosses de Memnon"],
- when:"De novembre à février, les journées sont douces et les nuits fraîches. Mars et octobre restent possibles. L'été est très chaud : commencez à l'ouverture des sites.",
- move:"Un vol intérieur d'une heure depuis Le Caire, ou le train. En ville, touks-touks et voitures ; le bac ou une felouque permet de traverser vers la rive ouest.",
- tips:"Achetez les billets aux guichets officiels, pas aux rabatteurs. Le vol en ballon part avant l'aube et se réserve à l'avance. Emportez de l'eau et un chapeau : la marche dans les tombes et les temples est longue et exposée."},
-aswan:{name:"Assouan",region:"Extrême sud",line:"Un Nil plus large, des couleurs nubiennes et le rythme le plus calme d'Égypte.",
- intro:"Assouan est la ville la plus paisible d'Égypte et la plus douce en hiver. Les excursions vers Abou Simbel partent d'ici, le temple de Philae occupe sa propre île, et les villages nubiens aux coupoles peintes bordent le fleuve.",
- hl:["Le temple de Philae","Abou Simbel, excursion à la journée depuis Assouan","Le village nubien de l'île de Hessa","Une felouque au coucher du soleil","Les temples de Kom Ombo et d'Edfou sur la route de Louxor"],
- when:"De novembre à mars, c'est le meilleur moment : journées ensoleillées sans humidité et nuits fraîches. L'été est très chaud, proche de quarante degrés.",
- move:"Vol depuis Le Caire ou Louxor, train, ou croisière sur le Nil entre Louxor et Assouan. Abou Simbel se rejoint par un vol court ou en voiture, lors d'une excursion organisée avec permis préalable.",
- tips:"L'excursion d'Abou Simbel part à l'aube. Fixez le prix de la felouque avant de monter. Dans les villages nubiens, demandez avant de photographier les habitants. La vallée est étroite ici : distances courtes, routes chargées."},
-alexandria:{name:"Alexandrie",region:"Côte méditerranéenne",line:"Une ville méditerranéenne : bibliothèque, corniche et fruits de mer.",
- intro:"Fondée par Alexandre le Grand et capitale de l'Égypte pendant des siècles, Alexandrie est la deuxième ville du pays : une longue corniche, la Bibliotheca Alexandrina moderne et le fort de Qaitbay, bâti sur le site de l'ancien phare.",
- hl:["La Bibliotheca Alexandrina","Le fort de Qaitbay","Les catacombes de Kom el-Choqafa","La colonne de Pompée","La corniche et les jardins du palais de Montazah"],
- when:"De mai à octobre, c'est la saison : la brise marine rend l'été supportable. L'hiver est pluvieux, plus frais, et la mer agitée.",
- move:"Le train depuis Le Caire prend environ deux heures et demie, ou l'autoroute en voiture. En ville : tramway, voitures et applications de VTC.",
- tips:"Les fruits de mer sont l'attraction principale, vendus au poids : demandez le prix avant de commander. La bibliothèque ferme le vendredi. Montazah demande une demi-journée."}
-};
-Object.assign(FRDEST,{
-sinai:{name:"Sinaï",region:"Charm el-Cheikh, Dahab, Sainte-Catherine",line:"Récifs coralliens et montagnes saintes sur une même péninsule.",
- intro:"Le sud du Sinaï, ce sont trois mondes : Charm el-Cheikh et ses complexes et récifs, Dahab plus tranquille et son Blue Hole, et le monastère Sainte-Catherine avec le mont Sinaï au cœur des hautes montagnes.",
- hl:["Le monastère Sainte-Catherine et le mont Sinaï","Le Blue Hole à Dahab","La réserve de Ras Mohammed","Les récifs au large de Charm el-Cheikh","La plongée libre à Dahab"],
- when:"De mars à mai et de septembre à novembre, ce sont les meilleurs mois pour plonger : eau chaude et bonne visibilité. L'hiver est doux le jour et froid la nuit ; l'été est chaud mais la mer rafraîchit.",
- move:"Aéroport international de Charm el-Cheikh, puis voitures ou autocars vers Dahab et Nouweiba. Des excursions de nuit vers le monastère et le mont Sinaï partent de Dahab et de Charm. En ville : voitures et taxis.",
- tips:"Vérifiez les conseils aux voyageurs en vigueur pour le nord du Sinaï avant de planifier : la situation y diffère du sud. L'ascension du mont Sinaï commence la nuit pour arriver au sommet au lever du soleil ; il faut de bonnes chaussures et une couche chaude. Respectez les règles de la réserve en plongée."},
-redsea:{name:"Mer Rouge",region:"Hurghada, Marsa Alam, El Gouna",line:"Récifs, dauphins et eau limpide tout au long de la côte.",
- intro:"La côte égyptienne de la mer Rouge est l'une des régions de plongée les plus connues au monde : eau chaude toute l'année, récifs proches du rivage et sites plus profonds pour les plongeurs certifiés. Hurghada, Marsa Alam et El Gouna sont de bonnes bases.",
- hl:["La plongée sur les récifs coralliens","Sorties en bateau et masque et tuba","Les dauphins au large de Marsa Alam","La plongée libre et la plongée certifiée","Les excursions dans le désert depuis Hurghada"],
- when:"On peut plonger toute l'année. La visibilité est meilleure de mars à mai et de septembre à novembre. Juillet et août sont très chauds à terre, mais l'eau est rafraîchissante.",
- move:"Aéroport de Hurghada ou de Marsa Alam, puis transferts vers les hôtels et les marinas. En ville, taxis et voitures ; entre les villes, autocars et sociétés de transfert.",
- tips:"Ne touchez pas le récif et ne marchez pas dessus. Choisissez un centre de plongée certifié et demandez à voir la licence. La crème solaire abîme le corail : utilisez un produit adapté ou une combinaison. Buvez plus d'eau que vous ne le pensez."},
-siwa:{name:"Siwa",region:"Matrouh, désert occidental",line:"Une oasis isolée entre lacs salés et dunes de sable.",
- intro:"Siwa se trouve au cœur du désert occidental, près de la frontière libyenne, et est restée isolée pendant des siècles, conservant sa langue amazighe et son architecture de terre. On y trouve l'oracle d'Amon consulté par Alexandre, l'ancienne forteresse de Chali, des lacs salés et des dunes pour la glisse.",
- hl:["L'ancienne forteresse de Chali","Le temple de l'oracle à Aghourmi","Les lacs salés et la source de Cléopâtre","Les grandes dunes et la glisse sur sable","L'île de Fatnas au coucher du soleil"],
- when:"D'octobre à avril, c'est la saison : journées chaudes et nuits froides. L'été est extrêmement chaud. Le trajet vers l'oasis demande une organisation préalable, la route est longue.",
- move:"Voiture ou autocar depuis Marsa Matrouh, environ trois à quatre heures. Vol jusqu'à Matrouh puis route. Dans l'oasis : vélos, petites voitures et excursions réservées sur place.",
- tips:"L'oasis tient à ses traditions : habillez-vous avec pudeur et demandez avant de photographier les habitants. Emportez du liquide, les services bancaires sont limités. Les lacs et les dunes se visitent tôt le matin ou juste avant le coucher du soleil."}
-});
-var FRPRAC=[
- {h:"Quand partir",b:"<ul><li>D'octobre à avril, le temps est le plus agréable au Caire, en Haute-Égypte et sur la côte.</li><li>De mai à septembre, il fait très chaud à Louxor et Assouan, supportable sur la côte.</li><li>Le ramadan et les jours fériés modifient les horaires et les restaurants : vérifiez avant de réserver.</li><li>La plupart des visiteurs ont besoin d'un visa à l'avance via le portail officiel ; vérifiez les règles de votre nationalité.</li></ul>"},
- {h:"Se déplacer entre les villes",b:"<ul><li>L'avion intérieur est le plus rapide entre Le Caire, Louxor, Assouan, Charm el-Cheikh et Hurghada.</li><li>Le train est confortable et bon marché entre Le Caire et Alexandrie, et vers la Haute-Égypte.</li><li>Les croisières sur le Nil entre Louxor et Assouan durent plusieurs jours et se réservent en saison.</li><li>En ville : le métro du Caire, les applications de VTC et les taxis. Fixez le prix avant de monter.</li></ul>"},
- {h:"Comment organiser un séjour",b:"<ul><li>Première semaine : trois nuits au Caire, deux à Louxor, deux à Assouan.</li><li>Semaine de mer : Hurghada ou Charm avec sorties de plongée et une journée dans le désert.</li><li>Semaine tranquille : Le Caire et Siwa, ou Le Caire et le Sinaï.</li><li>Ce ne sont que des suggestions d'ordre, sans réservations ni prix.</li></ul>"},
- {h:"Conseils locaux",b:"<ul><li>Le pourboire est un usage quotidien, quelques petites coupures suffisent.</li><li>Marchander est attendu dans les souks, pas dans les magasins à prix affichés.</li><li>Couvrez épaules et genoux dans les mosquées, et retirez vos chaussures avant d'entrer.</li><li>Buvez de l'eau en bouteille, et en été plus que vous ne le pensez.</li></ul>"}
-];
-/* ---- extra sections: museums, monuments, marine and nature reserves ---- */
-Object.assign(IMG,{
- gem:W+"0/04/Grand_Egyptian_Museum_2025.jpg/1280px-Grand_Egyptian_Museum_2025.jpg",
- tahrir:W+"d/d1/Facade_of_the_Egyptian_Museum%2C_Tahrir_Square%2C_Cairo%2C_Egypt1.jpg/1280px-Facade_of_the_Egyptian_Museum%2C_Tahrir_Square%2C_Cairo%2C_Egypt1.jpg",
- nubianmuseum:W+"7/77/Aswan_Nubian_Museum_entrance.jpg/1280px-Aswan_Nubian_Museum_entrance.jpg",
- abusimbel:W+"5/54/Templo_de_Rams%C3%A9s_II%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_03.jpg/1280px-Templo_de_Rams%C3%A9s_II%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_03.jpg",
- saqqara:W+"4/4f/Saqqara%2C_Pyramid_of_Djoser%2C_Ancient_Egypt.jpg/1280px-Saqqara%2C_Pyramid_of_Djoser%2C_Ancient_Egypt.jpg",
- hatshepsut:W+"7/74/Templo_funerario_de_Hatshepsut%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_13.jpg/1280px-Templo_funerario_de_Hatshepsut%2C_Luxor%2C_Egipto%2C_2022-04-03%2C_DD_13.jpg",
- rasmohamed:"https://upload.wikimedia.org/wikipedia/commons/2/2f/Coral_reef_in_Ras_Muhammad_nature_park.JPG",
- nabq:W+"d/d9/Avicennia_marina_-_Nabq_by_Hatem_Moushir_15.JPG/1280px-Avicennia_marina_-_Nabq_by_Hatem_Moushir_15.JPG",
- hitan:W+"3/37/The_whales_fossils_at_Wadi_El-Hitan%2C_Egypt_2017.jpg/1280px-The_whales_fossils_at_Wadi_El-Hitan%2C_Egypt_2017.jpg",
- rayan:W+"6/62/Wadi_El-Rayyan%2C_Fayoum%2C_Egypt_%283%29.jpg/1280px-Wadi_El-Rayyan%2C_Fayoum%2C_Egypt_%283%29.jpg",
- whitedesert:W+"0/0e/White_Desert%2C_Rock_formations%2C_Egypt.jpg/1280px-White_Desert%2C_Rock_formations%2C_Egypt.jpg"
-});
-IMG.hero=W+"c/c0/Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg/1920px-Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg";
-CREDITS.push(
- ["Grand Egyptian Museum","Amr F.Nagy","Public domain"],
- ["Facade of the Egyptian Museum, Tahrir","Diego Delso","CC BY-SA 3.0"],
- ["Nubian Museum, Aswan","Marc Ryckaert","CC BY 3.0"],
- ["Temple of Ramses II, Abu Simbel","Diego Delso","CC BY-SA 4.0"],
- ["Pyramid of Djoser, Saqqara","Vyacheslav Argenberg","CC BY 4.0"],
- ["Temple of Hatshepsut, Luxor","Diego Delso","CC BY-SA 4.0"],
- ["Coral reef, Ras Muhammad","Ssr","Public domain"],
- ["Mangroves, Nabq","Hatem Moushir","CC BY-SA 3.0"],
- ["Whale fossils, Wadi El Hitan","AhmedMosaad","CC BY-SA 4.0"],
- ["Wadi El Rayyan, Fayoum","Mohamed Ouda","CC BY-SA 4.0"],
- ["White Desert rock formations","Vyacheslav Argenberg","CC BY 4.0"]
-);
-CATS.push(
- {id:"museum",ar:"متاحف",en:"Museums",fr:"Musées"},
- {id:"monument",ar:"مزارات ومعالم",en:"Sights",fr:"Sites"},
- {id:"marine",ar:"محميات بحرية",en:"Marine reserves",fr:"Réserves marines"},
- {id:"reserve",ar:"محميات طبيعية",en:"Nature reserves",fr:"Réserves naturelles"}
-);
-Object.assign(S.ar,{bnHome:"الرئيسية",bnMarket:"السوق",bnProfile:"ملفي",bnMessages:"رسايلي",
- exploreTitle:"الوجهات والمعالم",countOne:"مكان واحد",countMany:"أماكن"});
-Object.assign(S.en,{bnHome:"Home",bnMarket:"Market",bnProfile:"Profile",bnMessages:"Messages",
- exploreTitle:"Destinations and sights",countOne:"place",countMany:"places"});
-S.fr=Object.assign(S.fr||{},{skip:"Aller au contenu",brand:"Égypte",brandSub:"Guide de voyage",langBtn:"العربية",
- heroKicker:"Sept destinations, un seul pays",heroTitle:"Découvrez l'Égypte",
- heroSub:"Des pyramides de Gizeh à l'oasis de Siwa : un guide pratique des grandes destinations, quand partir et comment se déplacer.",
- searchLabel:"Chercher une destination ou un site",searchPh:"Chercher : Louxor, plongée, désert…",searchHint:"Les résultats se mettent à jour pendant la saisie",
- exploreTitle:"Destinations et sites",emptyTitle:"Aucun résultat",emptyBtn:"Afficher tout",
- practicalTitle:"Avant de partir",practicalLede:"Quatre choses qui évitent beaucoup de recherches.",
- piTitle:"Compte Pi",piSignin:"Se connecter avec Pi",piChecking:"Vérification de l'environnement Pi…",
- piFine:"Nous demandons seulement le nom d'utilisateur et ne stockons rien sur un serveur.",
- footNote:"Un guide indépendant et non commercial. Sans réservations ni prix. Photos de Wikimedia Commons sous licences libres.",
- svcKicker:"Guides et prestataires",svcTitle:"Faites-vous trouver",svcLede:"Guide, chauffeur, maison d'hôtes, restaurant ou village ? Connectez-vous avec Pi, créez votre profil, et nous le vérifions avant publication.",
- svcCta:"Créer mon profil",svcMarket:"Parcourir le marché",footMarket:"Marché",svcFine:"L'inscription est gratuite. Les coordonnées ne vont qu'au propriétaire du guide.",
- footReg:"Mon profil",footInbox:"Administration",
- creditsSum:"Crédits et licences des photos",creditsNote:"Chaque photo provient de Wikimedia Commons sous la licence indiquée à côté.",
- sHighlights:"À voir",sWhen:"Quand partir",sMove:"Se déplacer",sTips:"Conseils locaux",
- countOne:"lieu",countMany:"lieux",close:"Fermer",
- bnHome:"Accueil",bnMarket:"Marché",bnProfile:"Profil",bnMessages:"Messages"});
-DATA.push(
-{id:"gem",img:IMG.gem,tags:["museum","history"],
- kw:["gem","grand egyptian museum","tutankhamun","ramses","متحف","المتحف المصري الكبير","المتحف الكبير","توت عنخ آمون","رمسيس","الهرم","giza","جيزة"],
- ar:{name:"المتحف المصري الكبير",region:"الجيزة، بجوار الأهرامات",line:"أكبر متحف في العالم لآثار حضارة واحدة، ويستقبلك تمثال رمسيس الثاني في البهو.",
-  intro:"المتحف المصري الكبير على هضبة الجيزة، على بعد نحو كيلومترين من الأهرامات. يضم مجموعة توت عنخ آمون كاملة في مكان واحد لأول مرة، وأكثر من مئة ألف قطعة. المدخل الرئيسي يفتح على بهو واسع فيه تمثال رمسيس الثاني، ثم السلالم العظيمة التي تطل على الأهرامات.",
-  hl:["قاعات توت عنخ آمون","تمثال رمسيس الثاني في البهو","السلالم العظيمة وإطلالتها على الأهرامات","قاعة المراكب الشمسية"],
-  when:"احجز التذكرة أونلاين قبل الزيارة، والمتحف مفتوح طول العام. الصباح الباكر أهدأ، وزيارة الأهرامات في نفس اليوم تحتاج بداية مبكرة.",
-  move:"من وسط القاهرة نحو 45 دقيقة بالسيارة أو تطبيق نقل. المتحف على طريق الإسكندرية الصحراوي بجوار الأهرامات، فيمكن الجمع بينهما في يوم واحد.",
-  tips:"التصوير بدون فلاش في أغلب القاعات. خصص ثلاث ساعات على الأقل. ممنوع الأكل والشرب داخل القاعات، وفيه كافيتيريا في الخارج."},
- en:{name:"Grand Egyptian Museum",region:"Giza, beside the pyramids",line:"The largest museum in the world for a single civilisation, with Ramses II in its atrium.",
-  intro:"The Grand Egyptian Museum sits on the Giza plateau about two kilometres from the pyramids. It holds the complete Tutankhamun collection together for the first time, and more than a hundred thousand objects. The main entrance opens into a wide hall with the colossus of Ramses II, then the grand staircase facing the pyramids.",
-  hl:["The Tutankhamun galleries","The Ramses II colossus in the atrium","The grand staircase and its pyramid view","The solar boats hall"],
-  when:"Book the ticket online before you go; it is open all year. Early morning is quietest, and adding the pyramids the same day means starting early.",
-  move:"About 45 minutes by car or ride app from central Cairo. It sits on the Alexandria desert road next to the pyramids, so the two fit in one day.",
-  tips:"No flash photography in most galleries. Allow at least three hours. No food or drink inside the galleries; there is a café outside."},
- fr:{name:"Grand Musée égyptien",region:"Gizeh, à côté des pyramides",line:"Le plus grand musée du monde consacré à une seule civilisation, avec Ramsès II dans son atrium.",
-  intro:"Le Grand Musée égyptien occupe le plateau de Gizeh, à deux kilomètres des pyramides. Il réunit pour la première fois l'ensemble de la collection de Toutânkhamon et plus de cent mille objets. L'entrée principale donne sur une vaste salle avec le colosse de Ramsès II, puis le grand escalier face aux pyramides.",
-  hl:["Les salles de Toutânkhamon","Le colosse de Ramsès II dans l'atrium","Le grand escalier et sa vue sur les pyramides","La salle des barques solaires"],
-  when:"Réservez le billet en ligne avant la visite ; le musée est ouvert toute l'année. Le matin est le plus calme, et ajouter les pyramides le même jour impose de commencer tôt.",
-  move:"Environ 45 minutes en voiture ou en VTC depuis le centre du Caire. Il est sur la route du désert d'Alexandrie, à côté des pyramides : les deux se combinent en une journée.",
-  tips:"Pas de flash dans la plupart des salles. Comptez au moins trois heures. Ni nourriture ni boisson dans les salles ; un café se trouve dehors."}},
-{id:"tahrir",img:IMG.tahrir,tags:["museum","history","city"],
- kw:["egyptian museum","tahrir","متحف","التحرير","المتحف المصري","ميدان التحرير","توت عنخ آمون","cairo","قاهرة","متحف قديم"],
- ar:{name:"المتحف المصري بالتحرير",region:"وسط القاهرة، ميدان التحرير",line:"المتحف التاريخي في قلب القاهرة، بمبنى وردي وحديقة تماثيل أمامه.",
-  intro:"المتحف المصري بالتحرير أقدم متحف أثري في الشرق الأوسط، افتتح سنة 1902، ومازال يعرض مجموعاته الكلاسيكية: آثار الدولة القديمة والوسطى والحديثة، وكنوز توت عنخ آمون التي انتقل جزء كبير منها إلى المتحف الكبير. المبنى نفسه قطعة أثرية، وميدان التحرير حوله قلب المدينة.",
-  hl:["ما تبقى من مجموعة توت عنخ آمون","قاعات الدولة القديمة في الدور الأرضي","حديقة التماثيل خارج المبنى","قربه من وسط البلد وخان الخليلي"],
-  when:"طول العام. الصباح أهدأ من بعد الظهر، وأيام الأسبوع أقل زحاماً.",
-  move:"محطة مترو التحرير على بعد دقائق سيراً، وهو أسهل وصولاً من الجيزة. من خان الخليلي نحو 20 دقيقة بالسيارة.",
-  tips:"بعض القاعات تُعاد ترتيبها بين فترة وأخرى، فتأكد من المعروض قبل الزيارة. التصوير العادي مسموح بدون فلاش."},
- en:{name:"Egyptian Museum, Tahrir",region:"Downtown Cairo, Tahrir Square",line:"The historic museum in the heart of Cairo, in a pink building with a garden of statues.",
-  intro:"The Egyptian Museum on Tahrir is the oldest archaeological museum in the Middle East, opened in 1902, and still shows its classic collections: Old, Middle and New Kingdom pieces and the Tutankhamun treasures whose larger part has moved to the Grand Egyptian Museum. The building itself is a monument, and Tahrir Square around it is the centre of the city.",
-  hl:["The Tutankhamun material still held here","The Old Kingdom galleries on the ground floor","The garden of statues outside","Its position beside downtown and Khan el-Khalili"],
-  when:"Open all year. Mornings are quieter than afternoons, and weekdays are less crowded.",
-  move:"Tahrir metro station is a few minutes' walk away, which makes it easier to reach than Giza. About 20 minutes by car from Khan el-Khalili.",
-  tips:"Some galleries are rearranged from time to time, so check what is on show before you go. Ordinary photography is allowed, without flash."},
- fr:{name:"Musée égyptien du Caire (Tahrir)",region:"Centre-ville, place Tahrir",line:"Le musée historique au cœur du Caire, dans un bâtiment rose et un jardin de statues.",
-  intro:"Le musée égyptien de Tahrir est le plus ancien musée archéologique du Moyen-Orient, ouvert en 1902. Il présente toujours ses collections classiques : Ancien, Moyen et Nouvel Empire, ainsi que les pièces de Toutânkhamon dont la plus grande partie a rejoint le Grand Musée égyptien. Le bâtiment est lui-même un monument, et la place Tahrir qui l'entoure est le centre de la ville.",
-  hl:["Les pièces de Toutânkhamon restées ici","Les salles de l'Ancien Empire au rez-de-chaussée","Le jardin de statues à l'extérieur","Sa proximité du centre et de Khan el-Khalili"],
-  when:"Ouvert toute l'année. Le matin est plus calme que l'après-midi, et les jours de semaine sont moins fréquentés.",
-  move:"La station de métro Tahrir est à quelques minutes à pied, plus simple d'accès que Gizeh. Environ 20 minutes en voiture depuis Khan el-Khalili.",
-  tips:"Certaines salles sont réaménagées de temps à autre : vérifiez ce qui est exposé avant de venir. Photos autorisées, sans flash."}},
-{id:"nubianmuseum",img:IMG.nubianmuseum,tags:["museum","history"],
- kw:["nubian museum","nubia","متحف النوبة","النوبة","أسوان","aswan","نوبي","متحف"],
- ar:{name:"متحف النوبة",region:"أسوان",line:"تاريخ النوبة ولغتها وحياتها قبل التهجير وبعده.",
-  intro:"متحف النوبة في أسوان مخصص لثقافة النوبة: الآثار التي أنقذتها اليونسكو من الغرق بعد بناء السد العالي، والبيوت النوبية، والموسيقى، واللغة. مبناه محاط بحديقة صخرية على شكل قرى نوبية، وهو مدخل جيد لفهم ما تراه في القرى حول أسوان.",
-  hl:["قطع من معابد نوبية غارقة","قسم الحياة النوبية والبيوت","الحديقة الصخرية حول المتحف","قربه من الشلال وقرية نوبية"],
-  when:"طول العام، ويغلق جزئياً في بعض الأعياد. ساعتان تكفيان.",
-  move:"في أسوان على طريق الشلال، نحو عشر دقائق من الكورنيش بالسيارة أو التوك توك.",
-  tips:"ادخل المتحف قبل جولة القرى النوبية، فالمعروض يشرح ما ستراه بعدها. التصوير بدون فلاش."},
- en:{name:"Nubian Museum",region:"Aswan",line:"Nubian history, language and daily life before and after the resettlement.",
-  intro:"The Nubian Museum in Aswan is devoted to Nubian culture: the monuments UNESCO saved from the rising water after the High Dam, Nubian houses, music and language. Its building sits in a rocky garden laid out like Nubian villages, and it is the best introduction to what you see in the villages around Aswan.",
-  hl:["Pieces from drowned Nubian temples","The Nubian life and house section","The rock garden around the museum","Its position near the cataract and a Nubian village"],
-  when:"Open all year, partly closed around some holidays. Two hours is enough.",
-  move:"In Aswan on the Cataract road, about ten minutes from the corniche by car or tuk-tuk.",
-  tips:"Go through the museum before touring the Nubian villages; the exhibits explain what you will see afterwards. No flash."},
- fr:{name:"Musée nubien",region:"Assouan",line:"L'histoire, la langue et la vie nubiennes avant et après le déplacement des villages.",
-  intro:"Le musée nubien d'Assouan est consacré à la culture nubienne : les monuments sauvés par l'UNESCO après la montée des eaux du haut barrage, les maisons nubiennes, la musique et la langue. Le bâtiment est entouré d'un jardin rocheux dessiné comme des villages nubiens ; c'est la meilleure introduction à ce que l'on voit dans les villages autour d'Assouan.",
-  hl:["Des pièces de temples nubiens engloutis","La section sur la vie et la maison nubiennes","Le jardin rocheux autour du musée","Sa proximité de la cataracte et d'un village nubien"],
-  when:"Ouvert toute l'année, partiellement fermé autour de certaines fêtes. Deux heures suffisent.",
-  move:"À Assouan, sur la route de la cataracte, à une dizaine de minutes de la corniche en voiture ou en touk-touk.",
-  tips:"Visitez le musée avant de parcourir les villages nubiens : les collections expliquent ce que vous verrez ensuite. Sans flash."}},
-{id:"abusimbel",img:IMG.abusimbel,tags:["monument","history"],
- kw:["abu simbel","ramses","nefertari","أبو سمبل","ابو سمبل","رمسيس","نفرتاري","أسوان","معبد","temple","sun alignment"],
- ar:{name:"أبو سمبل",region:"أسوان، قرب الحدود السودانية",line:"معبدان نُحتا في الصخر، وأربعة تماثيل لرمسيس الثاني تحرس المدخل.",
-  intro:"أبو سمبل معبدان حُفرا في الجبل في عهد رمسيس الثاني قبل أكثر من ثلاثة آلاف سنة: المعبد الكبير بأربعة تماثيل ضخمة، ومعبد صغير للإلهة حتحور وزوجته نفرتاري. نُقلا حجراً حجراً في الستينيات لإنقاذهما من مياه بحيرة ناصر.",
-  hl:["المعبد الكبير وتماثيل رمسيس الأربعة","معبد نفرتاري","تعامد الشمس مرتين في السنة","البحيرة حول المعبدين"],
-  when:"من أكتوبر إلى مارس أفضل. تعامد الشمس في 22 فبراير و22 أكتوبر حدث مزدحم يحتاج حجزاً مبكراً. الصيف حار جداً.",
-  move:"من أسوان رحلة يوم واحد: طيران نحو 45 دقيقة أو سيارة نحو ثلاث ساعات ونصف في قافلة تبدأ قبل الفجر.",
-  tips:"الزيارة في الصباح الباكر أفضل للضوء والزحام. خذ ماءً وقبعة، فالممر بين المعبدين مكشوف تماماً."},
- en:{name:"Abu Simbel",region:"Aswan, near the Sudanese border",line:"Two temples cut into the rock, with four colossi of Ramses II guarding the entrance.",
-  intro:"Abu Simbel is two temples carved into the mountain under Ramses II more than three thousand years ago: the Great Temple with four colossal statues, and the smaller temple of Hathor and his wife Nefertari. Both were moved block by block in the 1960s to save them from Lake Nasser.",
-  hl:["The Great Temple and the four colossi","The temple of Nefertari","The twice-yearly sun alignment","The lake around the temples"],
-  when:"October to March is best. The sun alignment on 22 February and 22 October is crowded and needs early booking. Summer is very hot.",
-  move:"A day trip from Aswan: about 45 minutes by air, or three and a half hours by car in a convoy that leaves before dawn.",
-  tips:"Go early for the light and the space. Take water and a hat; the walk between the two temples is fully exposed."},
- fr:{name:"Abou Simbel",region:"Assouan, près de la frontière soudanaise",line:"Deux temples taillés dans la roche, gardés par quatre colosses de Ramsès II.",
-  intro:"Abou Simbel, ce sont deux temples creusés dans la montagne sous Ramsès II il y a plus de trois mille ans : le grand temple aux quatre colosses, et le petit temple d'Hathor et de Néfertari, son épouse. Les deux ont été déplacés bloc par bloc dans les années 1960 pour les sauver du lac Nasser.",
-  hl:["Le grand temple et les quatre colosses","Le temple de Néfertari","L'alignement solaire deux fois par an","Le lac autour des temples"],
-  when:"D'octobre à mars, c'est le mieux. L'alignement du 22 février et du 22 octobre attire beaucoup de monde et se réserve tôt. L'été est très chaud.",
-  move:"Une excursion à la journée depuis Assouan : environ 45 minutes en avion, ou trois heures et demie en voiture en convoi qui part avant l'aube.",
-  tips:"Partez tôt pour la lumière et l'espace. Emportez de l'eau et un chapeau : le trajet entre les deux temples est totalement exposé."}},
-{id:"saqqara",img:IMG.saqqara,tags:["monument","history"],
- kw:["saqqara","djoser","step pyramid","سقارة","زوسر","هرم مدرج","الهرم المدرج","منف","memphis","imhotep"],
- ar:{name:"سقارة وهرم زوسر",region:"الجيزة، جنوب الأهرامات",line:"أقدم هرم في العالم، وأول بناء حجري ضخم في التاريخ.",
-  intro:"سقارة جبانة منف القديمة، وفيها هرم زوسر المدرج، أول هرم بناه المصريون وأول مبنى ضخم من الحجر، صممه إمحوتب نحو 2650 قبل الميلاد. حوله مقابر الدولة القديمة، ومنها مقبرة مري روكا، وأهرامات صغيرة وسرابيوم الأبقار المقدسة.",
-  hl:["هرم زوسر المدرج","مقبرة مري روكا ونقوشها","دهاليز السرابيوم","بانوراما الصحراء في اتجاه الجيزة"],
-  when:"من أكتوبر إلى أبريل. الصباح الباكر أفضل، والموقع مكشوف تماماً للشمس.",
-  move:"نحو 30 دقيقة بالسيارة من الجيزة أو 45 من وسط القاهرة. يزار في نفس يوم الأهرامات أو منف.",
-  tips:"تذكرة المنطقة تشمل أكثر من موقع فاحتفظ بها. بعض المقابر تفتح بالتناوب. لا تصعد على الهرم."},
- en:{name:"Saqqara and Djoser's pyramid",region:"Giza, south of the pyramids",line:"The oldest pyramid in the world, and the first great stone building in history.",
-  intro:"Saqqara is the necropolis of ancient Memphis. It holds the Step Pyramid of Djoser, the first pyramid the Egyptians built and the first large stone structure, designed by Imhotep around 2650 BC. Around it lie Old Kingdom tombs, including that of Mereruka, smaller pyramids and the Serapeum of the sacred bulls.",
-  hl:["The Step Pyramid of Djoser","The tomb of Mereruka and its reliefs","The Serapeum galleries","The desert view back towards Giza"],
-  when:"October to April. Early morning is best, and the site is completely open to the sun.",
-  move:"About 30 minutes by car from Giza, 45 from central Cairo. Easy to combine with the pyramids or with Memphis.",
-  tips:"One ticket covers several monuments, so keep it. Some tombs open on rotation. Do not climb the pyramid."},
- fr:{name:"Saqqarah et la pyramide de Djéser",region:"Gizeh, au sud des pyramides",line:"La plus ancienne pyramide du monde et le premier grand bâtiment en pierre de l'histoire.",
-  intro:"Saqqarah est la nécropole de l'ancienne Memphis. On y trouve la pyramide à degrés de Djéser, la première pyramide construite par les Égyptiens et le premier grand édifice en pierre, conçu par Imhotep vers 2650 av. J.-C. Autour s'étendent des tombes de l'Ancien Empire, dont celle de Mérérouka, des pyramides plus petites et le Sérapéum des taureaux sacrés.",
-  hl:["La pyramide à degrés de Djéser","La tombe de Mérérouka et ses reliefs","Les galeries du Sérapéum","La vue sur le désert vers Gizeh"],
-  when:"D'octobre à avril. Le petit matin est le meilleur moment, et le site est totalement exposé au soleil.",
-  move:"Environ 30 minutes en voiture depuis Gizeh, 45 depuis le centre du Caire. Facile à combiner avec les pyramides ou Memphis.",
-  tips:"Un seul billet couvre plusieurs monuments : gardez-le. Certaines tombes ouvrent en rotation. Ne montez pas sur la pyramide."}},
-{id:"hatshepsut",img:IMG.hatshepsut,tags:["monument","history"],
- kw:["hatshepsut","deir el-bahari","حتشبسوت","الدير البحري","الأقصر","luxor","معبد","temple","punt"],
- ar:{name:"معبد حتشبسوت",region:"الأقصر، البر الغربي",line:"ثلاثة مدرجات محفورة في الجبل، تحرسها الأعمدة وتطل على النيل.",
-  intro:"معبد حتشبسوت في الدير البحري من أجمل معابد مصر: ثلاثة مدرجات متتابعة على محور واحد مع الجرف الصخري خلفها، وفيها نقوش لرحلتها إلى بلاد بونت. بنته الملكة التي حكمت مصر نحو عشرين سنة في القرن الخامس عشر قبل الميلاد.",
-  hl:["المدرجات الثلاثة والأعمدة","نقوش رحلة بونت","جرف الدير البحري خلف المعبد","قربه من وادي الملوك"],
-  when:"من نوفمبر إلى فبراير. الزيارة في الصباح لأن الشمس تضرب الواجهة بعد الظهر.",
-  move:"على الضفة الغربية للأقصر، نحو 20 دقيقة بالسيارة من العبارة. يزار مع وادي الملوك في نفس الصباح.",
-  tips:"فيه ترام صغير من البوابة إلى المعبد. التصوير داخل المقابر الملحقة قد يحتاج تذكرة إضافية."},
- en:{name:"Hatshepsut's temple",region:"Luxor, west bank",line:"Three terraces cut against the cliff, held by colonnades and facing the Nile.",
-  intro:"Hatshepsut's temple at Deir el-Bahari is one of Egypt's most beautiful: three terraces on a single axis with the rock cliff rising behind, and reliefs of her expedition to the land of Punt. It was built by the queen who ruled Egypt for about twenty years in the fifteenth century BC.",
-  hl:["The three terraces and their colonnades","The Punt expedition reliefs","The Deir el-Bahari cliff behind the temple","Its closeness to the Valley of the Kings"],
-  when:"November to February. Go in the morning, since the facade takes the sun after midday.",
-  move:"On the west bank of Luxor, about 20 minutes by car from the ferry. Usually paired with the Valley of the Kings in the same morning.",
-  tips:"A small tram runs from the gate to the temple. Photography in the attached tombs may need an extra ticket."},
- fr:{name:"Temple d'Hatchepsout",region:"Louxor, rive ouest",line:"Un temple à trois terrasses adossé à la falaise, tenu par des colonnades et face au Nil.",
-  intro:"Le temple d'Hatchepsout à Deir el-Bahari est l'un des plus beaux d'Égypte : trois terrasses sur un même axe, avec la falaise qui monte derrière, et des reliefs de son expédition au pays de Pount. Il fut bâti par la reine qui gouverna l'Égypte pendant une vingtaine d'années au XVe siècle av. J.-C.",
-  hl:["Les trois terrasses et leurs colonnades","Les reliefs de l'expédition au pays de Pount","La falaise de Deir el-Bahari derrière le temple","Sa proximité de la Vallée des Rois"],
-  when:"De novembre à février. Venez le matin : la façade prend le soleil après midi.",
-  move:"Sur la rive ouest de Louxor, à environ 20 minutes en voiture du bac. Se combine avec la Vallée des Rois dans la même matinée.",
-  tips:"Un petit tram relie l'entrée au temple. Les photos dans les tombes attenantes peuvent demander un billet supplémentaire."}},
-{id:"rasmohamed",img:IMG.rasmohamed,tags:["marine","sea","nature"],
- kw:["ras mohammed","ras muhammad","رأس محمد","محمد","شعاب","غطس","سنوركل","diving","sharm","شرم الشيخ","reef","محمية"],
- ar:{name:"محمية رأس محمد",region:"جنوب سيناء، عند مدخل خليج العقبة",line:"شعاب مرجانية تبدأ من الشاطئ، وأشهر موقع غطس في مصر.",
-  intro:"رأس محمد أول محمية طبيعية في مصر، أُعلنت سنة 1983، وأشهر موقع غطس في البحر الأحمر: شعاب تبدأ من الشاطئ مباشرة، وحائط مرجاني شهير، وقناة مانجروف داخلية. فوق الماء صخور وخلجان، وتحتها شعاب وأسماك بلا رحلة قارب طويلة.",
-  hl:["الشعاب القريبة من الشاطئ","قناة المانجروف","حائط الشعاب الشهير","غروب الشمس على الخليج"],
-  when:"من مارس إلى نوفمبر للغطس والسنوركل. الماء دافئ طول العام تقريباً، والصباح أفضل للضوء والزحام.",
-  move:"نحو 20 دقيقة بالسيارة من شرم الشيخ. الدخول بتذكرة محمية، والرحلات المنظمة تشمل النقل والسنوركل.",
-  tips:"ممنوع لمس الشعاب أو الوقوف عليها، وممنوع أخذ أي شيء من الماء. استخدم واقي شمس مقاوم للماء أو قميصاً واقياً."},
- en:{name:"Ras Muhammad reserve",region:"South Sinai, at the mouth of the Gulf of Aqaba",line:"Coral reefs right off the shore, and Egypt's best-known dive site.",
-  intro:"Ras Muhammad was Egypt's first protected area, declared in 1983, and is the country's most famous dive site: reefs that start at the beach, a celebrated coral wall, and an inland mangrove channel. Above the water there are cliffs and bays; below it, reef and fish without a long boat ride.",
-  hl:["The reef close to the beach","The mangrove channel","The famous reef wall","Sunset over the gulf"],
-  when:"March to November for diving and snorkelling. The water is warm most of the year, and mornings are best for light and space.",
-  move:"About 20 minutes by car from Sharm el-Sheikh. Entry is by reserve ticket; organised trips include transport and snorkelling.",
-  tips:"Do not touch or stand on the coral, and take nothing from the water. Use reef-safe sunscreen or a rash vest."},
- fr:{name:"Réserve de Ras Mohammed",region:"Sinaï du Sud, à l'entrée du golfe d'Aqaba",line:"Des récifs coralliens dès la rive, et le site de plongée le plus connu d'Égypte.",
-  intro:"Ras Mohammed est la première aire protégée d'Égypte, créée en 1983, et le site de plongée le plus célèbre du pays : des récifs qui commencent au bord de la plage, une paroi corallienne réputée et un chenal de mangroves à l'intérieur. Au-dessus de l'eau, falaises et criques ; en dessous, récifs et poissons sans long trajet en bateau.",
-  hl:["Le récif près de la plage","Le chenal de mangroves","La paroi corallienne réputée","Le coucher de soleil sur le golfe"],
-  when:"De mars à novembre pour la plongée et le masque et tuba. L'eau est chaude presque toute l'année, et le matin est le meilleur moment.",
-  move:"Environ 20 minutes en voiture depuis Charm el-Cheikh. L'entrée se fait avec un billet de réserve ; les sorties organisées incluent transport et masque et tuba.",
-  tips:"Ne touchez pas le corail et ne marchez pas dessus ; ne prenez rien dans l'eau. Utilisez une crème solaire compatible avec les récifs ou un lycra."}},
-{id:"nabq",img:IMG.nabq,tags:["marine","nature"],
- kw:["nabq","مانجروف","نبق","محمية نبق","دهب","dahab","شرم الشيخ","mangrove","طيور","birds"],
- ar:{name:"محمية نبق",region:"جنوب سيناء، بين شرم الشيخ ودهب",line:"أكبر تجمع مانجروف على خليج العقبة، وكثبان رملية وشعاب.",
-  intro:"محمية نبق أطول محمية ساحلية على خليج العقبة، وفيها أجمل غابات المانجروف في مصر: أشجار تنمو في ماء مالح وتحتضن أسماكاً صغيرة وطيوراً. خلف الساحل كثبان رملية وجبال، والبدو يعيشون فيها على الرعي والزراعة المحدودة.",
-  hl:["غابة المانجروف","الكثبان الرملية","الطيور المهاجرة في الخريف والربيع","شعاب قريبة من الشاطئ"],
-  when:"من أكتوبر إلى أبريل للطيور والطقس المعتدل. الصيف حار والسنوركل أفضل في الصباح.",
-  move:"نحو 35 دقيقة بالسيارة من شرم الشيخ على طريق دهب. الدخول بتذكرة محمية.",
-  tips:"امشِ على الممرات الخشبية فقط، فجذور المانجروف حساسة. خذ ماءً، فالمحمية بلا خدمات كثيرة."},
- en:{name:"Nabq reserve",region:"South Sinai, between Sharm el-Sheikh and Dahab",line:"The largest mangrove stand on the Gulf of Aqaba, with dunes and reefs.",
-  intro:"Nabq is the longest coastal reserve on the Gulf of Aqaba, with Egypt's finest mangrove forest: trees growing in salt water that shelter small fish and birds. Behind the shore lie sand dunes and mountains, and Bedouin families still live there on grazing and small-scale farming.",
-  hl:["The mangrove forest","The sand dunes","Migrating birds in autumn and spring","The reef close to the shore"],
-  when:"October to April for the birds and the milder weather. Summer is hot, and snorkelling is better in the morning.",
-  move:"About 35 minutes by car from Sharm el-Sheikh on the Dahab road. Entry is by reserve ticket.",
-  tips:"Stay on the wooden walkways; the mangrove roots are fragile. Take water, since the reserve has few facilities."},
- fr:{name:"Réserve de Nabq",region:"Sinaï du Sud, entre Charm el-Cheikh et Dahab",line:"La plus grande mangrove du golfe d'Aqaba, avec dunes et récifs.",
-  intro:"Nabq est la plus longue réserve côtière du golfe d'Aqaba, avec la plus belle mangrove d'Égypte : des arbres qui poussent dans l'eau salée et abritent de petits poissons et des oiseaux. Derrière la côte s'étendent des dunes et des montagnes, et des familles bédouines y vivent encore de l'élevage et d'une agriculture limitée.",
-  hl:["La forêt de mangrove","Les dunes de sable","Les oiseaux migrateurs en automne et au printemps","Le récif près de la rive"],
-  when:"D'octobre à avril pour les oiseaux et un temps plus doux. L'été est chaud et le masque et tuba se pratique mieux le matin.",
-  move:"Environ 35 minutes en voiture depuis Charm el-Cheikh sur la route de Dahab. Entrée avec un billet de réserve.",
-  tips:"Restez sur les passerelles en bois : les racines de mangrove sont fragiles. Emportez de l'eau, la réserve a peu de services."}},
-{id:"hitan",img:IMG.hitan,tags:["reserve","nature","desert"],
- kw:["wadi el hitan","wadi al-hitan","وادي الحيتان","الحيتان","الفيوم","fayoum","يونسكو","unesco","حفريات","fossils","whales"],
- ar:{name:"وادي الحيتان",region:"الفيوم، الصحراء الغربية",line:"هياكل حيتان عمرها 40 مليون سنة في قلب الصحراء، وموقع تراث عالمي.",
-  intro:"وادي الحيتان داخل محمية وادي الريان موقع تراث عالمي لليونسكو: هياكل عظمية كاملة لحيتان عاشت هنا عندما كان المكان بحراً قبل نحو 40 مليون سنة. الهياكل ممددة على الرمل كما سقطت، وبعضها بأطراف خلفية تشرح كيف تحولت الحيتان من البر إلى البحر.",
-  hl:["هياكل الحيتان على الرمل","جبل الريان والبحيرات القريبة","تكوينات صخرية وقواقع بحرية","سماء صافية للمراقبة الفلكية"],
-  when:"من أكتوبر إلى أبريل، فالصيف حار جداً في الصحراء. الزيارة نهاراً في رحلة منظمة.",
-  move:"نحو ساعتين بالسيارة من القاهرة إلى الفيوم ثم داخل المحمية. آخر الطريق ترابي، والسيارة العادية تكفي بحذر.",
-  tips:"لا تلمس الهياكل ولا تصعد عليها. خذ ماءً وطعاماً، فالمكان بلا خدمات. الظل قليل جداً."},
- en:{name:"Wadi El Hitan",region:"Fayoum, Western Desert",line:"Forty-million-year-old whale skeletons in the open desert, a World Heritage site.",
-  intro:"Wadi El Hitan in the Wadi El Rayan reserve is a UNESCO World Heritage site: complete whale skeletons of animals that lived here when this was sea, about 40 million years ago. The skeletons lie on the sand as they fell, some with hind limbs that show how whales moved from land back to water.",
-  hl:["The whale skeletons on the sand","Gebel Rayan and the nearby lakes","Rock formations and sea shells","Clear skies for stargazing"],
-  when:"October to April; summer in the desert is extremely hot. Visit by day on an organised trip.",
-  move:"About two hours by car from Cairo to Fayoum and on into the reserve. The last stretch is a dirt track, fine in an ordinary car with care.",
-  tips:"Do not touch or climb on the skeletons. Take water and food; there are no services. Shade is very limited."},
- fr:{name:"Wadi El-Hitan",region:"Fayoum, désert occidental",line:"Des squelettes de baleines vieux de 40 millions d'années en plein désert, patrimoine mondial.",
-  intro:"Wadi El-Hitan, dans la réserve de Wadi El-Rayyan, est inscrit au patrimoine mondial de l'UNESCO : des squelettes complets de baleines qui vivaient ici quand la région était une mer, il y a environ 40 millions d'années. Les squelettes reposent sur le sable tels qu'ils sont tombés, certains avec des membres postérieurs qui montrent le retour des baleines à l'eau.",
-  hl:["Les squelettes de baleines sur le sable","Le Gebel Rayyan et les lacs voisins","Formations rocheuses et coquillages marins","Un ciel limpide pour observer les étoiles"],
-  when:"D'octobre à avril ; l'été est très chaud dans le désert. Visite de jour, en excursion organisée.",
-  move:"Environ deux heures en voiture du Caire jusqu'à Fayoum puis dans la réserve. Le dernier tronçon est une piste, praticable en voiture ordinaire avec prudence.",
-  tips:"Ne touchez pas les squelettes et ne montez pas dessus. Emportez eau et nourriture : aucun service sur place. L'ombre est rare."}},
-{id:"rayan",img:IMG.rayan,tags:["reserve","nature","desert"],
- kw:["wadi el rayan","wadi al-rayyan","وادي الريان","الفيوم","fayoum","بحيرات","شلالات","waterfalls","lakes"],
- ar:{name:"وادي الريان",region:"الفيوم",line:"بحيرات في وسط الصحراء وشلالات صغيرة بين الكثبان.",
-  intro:"محمية وادي الريان محمية طبيعية في الفيوم، فيها بحيرتان كبيرتان تكونتا من مياه زائدة عن حاجة الزراعة، وشلالات تصب من العليا إلى السفلى. حول البحيرات كثبان رملية وعيون كبريتية، وقريب منها الصحراء السوداء وجبل الريان.",
-  hl:["البحيرات والشلالات","الكثبان الرملية حول البحيرات","العيون الكبريتية","الصحراء السوداء القريبة"],
-  when:"من أكتوبر إلى أبريل. الصيف حار لكن البحيرة تخفف الحرارة في الصباح.",
-  move:"نحو ساعة ونصف من القاهرة إلى الفيوم ثم 30 دقيقة إلى البحيرات. السيارة أسهل من المواصلات العامة.",
-  tips:"الشلالات صغيرة في مواسم الجفاف. المكان مناسب للعائلات، ويحتاج ماءً وطعاماً معك."},
- en:{name:"Wadi El Rayan",region:"Fayoum",line:"Lakes in the middle of the desert and small waterfalls between the dunes.",
-  intro:"Wadi El Rayan is a nature reserve in Fayoum with two large lakes formed from agricultural drainage water, and waterfalls running from the upper lake to the lower one. Around the water lie sand dunes and sulphur springs, with the Black Desert and Gebel Rayan nearby.",
-  hl:["The lakes and the waterfalls","The dunes around the lakes","The sulphur springs","The nearby Black Desert"],
-  when:"October to April. Summer is hot, though the lake softens it in the morning.",
-  move:"About an hour and a half from Cairo to Fayoum, then 30 minutes to the lakes. A car is much easier than public transport.",
-  tips:"The waterfalls are small in dry seasons. Good for families; bring water and food."},
- fr:{name:"Wadi El-Rayyan",region:"Fayoum",line:"Des lacs au milieu du désert et de petites cascades entre les dunes.",
-  intro:"Wadi El-Rayyan est une réserve naturelle du Fayoum, avec deux grands lacs formés par les eaux de drainage agricole et des cascades qui passent du lac supérieur au lac inférieur. Autour de l'eau, des dunes et des sources sulfureuses, avec le Désert Noir et le Gebel Rayyan à proximité.",
-  hl:["Les lacs et les cascades","Les dunes autour des lacs","Les sources sulfureuses","Le Désert Noir tout proche"],
-  when:"D'octobre à avril. L'été est chaud, même si le lac l'adoucit le matin.",
-  move:"Environ une heure et demie du Caire à Fayoum, puis 30 minutes jusqu'aux lacs. La voiture est bien plus simple que les transports en commun.",
-  tips:"Les cascades sont petites en saison sèche. Idéal en famille ; emportez eau et nourriture."}},
-{id:"whitedesert",img:IMG.whitedesert,tags:["reserve","nature","desert"],
- kw:["white desert","الصحراء البيضاء","الفرافرة","farafra","الوادي الجديد","تخييم","camping","chalk"],
- ar:{name:"الصحراء البيضاء",region:"الوادي الجديد، قرب الفرافرة",line:"تكوينات طباشيرية بيضاء بشكل فطر وخيام، تتحول ذهباً عند الغروب.",
-  intro:"الصحراء البيضاء محمية طبيعية غرب مصر، على بعد نحو 45 كيلومتراً من الفرافرة. الرياح نحتت الطباشير الأبيض إلى أشكال تشبه الفطر والخيام، وبينها تكوينات جيرية وقشرة صحراوية. المبيت في خيام بين التكوينات تجربة مختلفة، والسماء فيها من أصفى ما في مصر.",
-  hl:["تكوينات الفطر والخيمة","غروب الشمس على الطباشير","المبيت في مخيم صحراوي","الصحراء السوداء في الطريق"],
-  when:"من أكتوبر إلى أبريل. ليالي الشتاء باردة جداً، والصيف نهاره حارق.",
-  move:"نحو أربع ساعات ونصف بالسيارة من القاهرة عبر الفرافرة، وآخر الطريق صحراوي. الرحلات المنظمة هي الوسيلة العملية.",
-  tips:"لا تذهب وحدك بسيارة عادية، فالاتجاهات صعبة. خذ طبقات دافئة للّيل، وماءً أكثر مما تظن."},
- en:{name:"White Desert",region:"New Valley, near Farafra",line:"White chalk formations shaped like mushrooms and tents, turning gold at sunset.",
-  intro:"The White Desert is a national park in western Egypt, about 45 kilometres from Farafra. Wind has carved the white chalk into shapes that look like mushrooms and tents, with limestone and desert crust between them. Camping among the formations is an experience of its own, and the night sky is among the clearest in Egypt.",
-  hl:["The mushroom and tent formations","Sunset on the chalk","A night in a desert camp","The Black Desert on the way"],
-  when:"October to April. Winter nights are very cold, and summer days are scorching.",
-  move:"About four and a half hours by car from Cairo through Farafra, with the last stretch on desert tracks. Organised trips are the practical way.",
-  tips:"Do not go alone in an ordinary car; navigation is hard. Take warm layers for the night and more water than you think."},
- fr:{name:"Désert Blanc",region:"Vallée Nouvelle, près de Farafra",line:"Des formations de craie blanche en forme de champignons et de tentes, dorées au coucher du soleil.",
-  intro:"Le Désert Blanc est un parc national de l'ouest de l'Égypte, à environ 45 kilomètres de Farafra. Le vent a sculpté la craie blanche en formes de champignons et de tentes, entre lesquelles alternent calcaire et croûte désertique. Dormir sous tente parmi les formations est une expérience à part, et le ciel nocturne est parmi les plus purs d'Égypte.",
-  hl:["Les formations en champignons et en tentes","Le coucher de soleil sur la craie","Une nuit dans un camp du désert","Le Désert Noir sur la route"],
-  when:"D'octobre à avril. Les nuits d'hiver sont très froides et les journées d'été brûlantes.",
-  move:"Environ quatre heures et demie en voiture du Caire via Farafra, le dernier tronçon sur piste. Les excursions organisées sont la solution pratique.",
-  tips:"N'y allez pas seul en voiture ordinaire : l'orientation est difficile. Prenez des couches chaudes pour la nuit et plus d'eau que prévu."}}
-);
-
-DATA.forEach(function(d){ if(FRDEST[d.id]) d.fr=FRDEST[d.id]; });
-PRAC.forEach(function(p,i){ if(FRPRAC[i]) p.fr=FRPRAC[i]; });
-var HAY={};
-DATA.forEach(function(d){HAY[d.id]=haystack(d);});
-
-function visible(){
-  var q=norm(state.q);
-  var terms=q?q.split(" ").filter(Boolean):[];
-  return DATA.filter(function(d){
-    if(state.cat!=="all" && d.tags.indexOf(state.cat)<0) return false;
-    if(!terms.length) return true;
-    var h=HAY[d.id];
-    return terms.every(function(w){return h.indexOf(w)>=0;});
-  });
-}
-
-function renderChips(){
-  var box=$("#chips"); if(!box) return;
-  box.innerHTML="";
-  CATS.forEach(function(c){
-    var b=document.createElement("button");
-    b.type="button"; b.className="chip"; b.setAttribute("role","tab");
-    b.setAttribute("aria-selected", c.id===state.cat?"true":"false");
-    b.textContent = c[state.lang]||c.en;
-    b.addEventListener("click",function(){ state.cat=c.id; renderChips(); renderCards(); });
-    box.appendChild(b);
-  });
-}
-
-function renderCards(){
-  var box=$("#cards"); if(!box) return;
-  var list=visible();
-  box.innerHTML="";
-  list.forEach(function(d){
-    var o=d[state.lang];
-    var b=document.createElement("button");
-    b.type="button"; b.className="card"; b.setAttribute("data-id",d.id);
-    b.setAttribute("aria-label", o.name+" — "+o.line);
-    b.innerHTML=
-      '<div class="card-media"><img src="'+d.img+'" alt="" loading="lazy" decoding="async" width="1280" height="800"></div>'+
-      '<div class="card-body">'+
-        '<div class="card-top"><span class="card-title">'+esc(o.name)+'</span><span class="card-region">'+esc(o.region)+'</span></div>'+
-        '<p class="card-line">'+esc(o.line)+'</p>'+
-        '<div class="tags">'+d.tags.map(function(tg){
-            var c=CATS.filter(function(x){return x.id===tg;})[0];
-            return c?'<span class="tag">'+esc(c[state.lang]||c.en)+'</span>':'';
-          }).join("")+'</div>'+
-      '</div>';
-    b.addEventListener("click",function(){ openSheet(d.id); });
-    box.appendChild(b);
-  });
-  var n=list.length, label="";
-  if(n>0){
-    label = n===1 ? t("countOne") : (n+" "+t("countMany"));
-  }
-  txt($("#resultCount"), label);
-  $("#empty").hidden = n>0;
-  $("#cards").hidden = n===0;
-  $("#clearBtn").hidden = !state.q;
-}
-
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-
-function renderPractical(){
-  var box=$("#pracGrid"); if(!box) return;
-  box.innerHTML="";
-  PRAC.forEach(function(p){
-    var o=p[state.lang];
-    var d=document.createElement("div");
-    d.className="prac";
-    d.innerHTML='<h3><span class="prac-ico" aria-hidden="true">'+p.ico+'</span>'+esc(o.h)+'</h3><div class="prac-body">'+o.b+'</div>';
-    box.appendChild(d);
-  });
-}
-
-function renderCredits(){
-  var ul=$("#creditsList"); if(!ul) return;
-  ul.innerHTML=CREDITS.map(function(c){
-    return '<li>'+esc(c[0])+' — '+esc(c[1])+' — '+esc(c[2])+'</li>';
-  }).join("");
-}
-
-var lastFocus=null;
-function openSheet(id){
-  var d=DATA.filter(function(x){return x.id===id;})[0]; if(!d) return;
-  var o=d[state.lang];
-  lastFocus=document.activeElement;
-  $("#sheetImg").src=d.img; $("#sheetImg").alt=o.name;
-  txt($("#sheetRegion"),o.region); txt($("#sheetTitle"),o.name);
-  txt($("#sheetIntro"),o.intro); txt($("#sheetWhen"),o.when);
-  txt($("#sheetMove"),o.move); txt($("#sheetTips"),o.tips);
-  $("#sheetHl").innerHTML=o.hl.map(function(h){return "<li>"+esc(h)+"</li>";}).join("");
-  $("#sheet").hidden=false; document.body.classList.add("lock");
-  $(".sheet-panel").scrollTop=0;
-  $(".sheet-close").focus();
-}
-function closeSheet(){
-  $("#sheet").hidden=true; document.body.classList.remove("lock");
-  if(lastFocus&&lastFocus.focus) lastFocus.focus();
-  /* Leaving a destination is a break between content: the one place
-     Pi's Ads guide puts an interstitial. See the Pi Ads block below. */
-  if(window.__piAds) window.__piAds.transition();
-}
-
-function applyLang(){
-  var L=state.lang;
-  document.documentElement.lang=L;
-  document.documentElement.dir = L==="ar"?"rtl":"ltr";
-  $$("[data-i18n]").forEach(function(el){ var k=el.getAttribute("data-i18n"); if(S[L][k]) el.textContent=S[L][k]; });
-  $$("[data-i18n-ph]").forEach(function(el){ var k=el.getAttribute("data-i18n-ph"); if(S[L][k]) el.placeholder=S[L][k]; });
-  $$(".lang-opt").forEach(function(b){
-    b.setAttribute("aria-pressed", b.getAttribute("data-lang")===L ? "true":"false");
-  });
-  document.title = L==="ar" ? "دليل مصر | Egypt Travel Guide"
-    : (L==="en" ? "Egypt Travel Guide | Discover Egypt"
-                : "Guide de voyage en Égypte | Découvrez l'Égypte");
-  $("#q").value=state.q;
-  renderChips(); renderCards(); renderPractical(); renderCredits();
-  if(window.__piRelabel) window.__piRelabel();
-}
-
-function boot(){
-  var hero=$("#heroImg"); if(hero) hero.src=IMG.hero;
-  try{ var saved=localStorage.getItem("eg-lang"); if(saved==="ar"||saved==="en"||saved==="fr") state.lang=saved; }catch(e){}
-  $$(".lang-opt").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      state.lang = btn.getAttribute("data-lang");
-      try{ localStorage.setItem("eg-lang",state.lang); }catch(e){}
-      applyLang();
-    });
-  });
-  var q=$("#q");
-  q.addEventListener("input",function(){ state.q=q.value; renderCards(); });
-  $("#searchForm").addEventListener("submit",function(e){ e.preventDefault(); q.blur(); });
-  $("#clearBtn").addEventListener("click",function(){ state.q=""; q.value=""; renderCards(); q.focus(); });
-  $("#resetBtn").addEventListener("click",function(){ state.q=""; q.value=""; state.cat="all"; renderChips(); renderCards(); });
-  $$("[data-close]").forEach(function(el){ el.addEventListener("click",closeSheet); });
-  document.addEventListener("keydown",function(e){
-    if(e.key==="Escape" && !$("#sheet").hidden) closeSheet();
-  });
-  applyLang();
-}
-if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
-</script>
-<script>
-/* ------------------------------------------------------------
-   Pi Ads — interstitial only.
-
-   Follows Pi's Ads guide (developers.minepi.com/docs/setup-ads/Ads)
-   and the Ads module in the Pi SDK reference.
-
-   Ad type: "interstitial" only.
-   - Banner: Pi's guide states banner ads are NOT supported through the
-     SDK; they are switched on with "Enable Loading Banner Ads" in the
-     Developer Portal (Dev Ad Network > Settings). Nothing to do here.
-   - Rewarded: meant for granting an in-app reward. This guide gives no
-     reward, so a rewarded ad has nothing to pay for.
-
-   Placement: one interstitial when a destination panel is closed, which
-   is the "natural transition point or break between content" the guide
-   describes. It is never shown over content being read, and it is not
-   requested on page load, so nothing renders into the page and the
-   layout never shifts. Throttled to 1 per 3 closes and 90s apart.
-
-   Availability: isAdReady() -> requestAd() -> showAd(), the guide's
-   "Interstitial Ads Advanced Usage" flow. Support is read once from
-   nativeFeaturesList() ("ad_network"), as the guide's "Support for Ad
-   Network on user's Pi Browser" section says.
-
-   No other ad network is loaded anywhere in this page.
-   ------------------------------------------------------------ */
-(function(){
-  var AD_TYPE = "interstitial";
-  var CLOSES_PER_AD = 3;
-  var MIN_GAP_MS = 90000;
-
-  var PiApi = null;
-  var supported = null;      /* null = not known yet, then true / false */
-  var closes = 0;
-  var lastShown = 0;
-  var busy = false;
-
-  /* The sign-in script calls this once Pi.init() has resolved, which is
-     when the SDK's modules become usable. */
-  window.__piAdsReady = function(Pi){
-    PiApi = Pi;
-    try{
-      if(Pi && typeof Pi.nativeFeaturesList === "function"){
-        Pi.nativeFeaturesList().then(function(list){
-          supported = Array.isArray(list) && list.indexOf("ad_network") !== -1;
-        }, function(){ supported = null; });
-      }
-    }catch(e){ supported = null; }
-  };
-
-  function showInterstitial(){
-    if(busy) return;
-    if(supported === false) return;
-    if(!PiApi || !PiApi.Ads || typeof PiApi.Ads.showAd !== "function") return;
-    busy = true;
-    function done(){ busy = false; }
-
-    Promise.resolve()
-      .then(function(){ return PiApi.Ads.isAdReady(AD_TYPE); })
-      .then(function(res){
-        if(res && res.ready === true){
-          lastShown = Date.now();
-          return PiApi.Ads.showAd(AD_TYPE).then(function(out){
-            if(out && out.result === "ADS_NOT_SUPPORTED") supported = false;
-          });
-        }
-        /* No ad loaded yet: ask for the next one instead of blocking
-           the reader. A later transition may have one ready. */
-        return PiApi.Ads.requestAd(AD_TYPE).then(function(req){
-          if(req && req.result === "ADS_NOT_SUPPORTED") supported = false;
-        });
-      })
-      .catch(function(){ /* ads must never break the guide */ })
-      .then(done, done);
-  }
-
-  window.__piAds = {
-    transition: function(){
-      closes++;
-      if(closes % CLOSES_PER_AD !== 0) return;
-      if(Date.now() - lastShown < MIN_GAP_MS) return;
-      showInterstitial();
-    }
-  };
-})();
-</script>
-<script src="api.js?v=12"></script>
-<script>
-/* ------------------------------------------------------------
-   Pi SDK — sign-in with the username scope only.
-   The SDK is loaded and initialised by api.js (sandbox:false, the value for
-   the registered app URL), so this page does not carry its own copy.
-   ------------------------------------------------------------ */
-(function(){
-  /* Phase Two: this page uses the one Pi SDK loader in api.js, so the home page
-     cannot drift from the API client again. The UI states below are unchanged. */
-  var statusEl = document.getElementById("piStatus");
-  var btn = document.getElementById("piSignin");
-  var userEl = document.getElementById("piUser");
-  if(!statusEl || !btn) return;
-
-  var L = {
-    ar:{outside:"هذا التطبيق يعمل داخل Pi Browser. افتحه من هناك لتسجيل الدخول بحساب Pi.",
-        ready:"يمكنك تسجيل الدخول باسم مستخدم Pi.",
-        slow:"لم يستجب Pi SDK في الوقت المتوقع. أعد تحميل الصفحة داخل Pi Browser.",
-        signing:"جارٍ تسجيل الدخول…",
-        hello:"مرحباً، ",
-        failed:"لم يكتمل تسجيل الدخول. حاول مرة أخرى."},
-    en:{outside:"This app runs inside the Pi Browser. Open it there to sign in with your Pi account.",
-        ready:"You can sign in with your Pi username.",
-        slow:"The Pi SDK did not respond in time. Reload the page inside the Pi Browser.",
-        signing:"Signing in…",
-        hello:"Hello, ",
-        failed:"Sign-in did not complete. Please try again."},
-    fr:{outside:"Cette application fonctionne dans le navigateur Pi. Ouvrez-la depuis là pour vous connecter avec votre compte Pi.",
-        ready:"Vous pouvez vous connecter avec votre nom d'utilisateur Pi.",
-        slow:"Le SDK Pi n'a pas répondu à temps. Rechargez la page dans le navigateur Pi.",
-        signing:"Connexion en cours…",
-        hello:"Bonjour, ",
-        failed:"La connexion n'a pas abouti. Veuillez réessayer."}
-  };
-  function lang(){ var l=document.documentElement.lang; return (l==="en"||l==="fr")?l:"ar"; }
-  function say(key){ statusEl.textContent = L[lang()][key]; }
-
-  var phase = "checking";   /* checking | outside | ready | slow | signing | signed */
-  var username = "";
-
-  function paint(){
-    if(phase==="outside"){ say("outside"); btn.hidden=true; }
-    else if(phase==="ready"){ say("ready"); btn.hidden=false; btn.disabled=false; }
-    else if(phase==="slow"){ say("slow"); btn.hidden=true; }
-    else if(phase==="signing"){ say("signing"); btn.hidden=false; btn.disabled=true; }
-    else if(phase==="signed"){
-      btn.hidden=true;
-      userEl.hidden=false;
-      userEl.textContent = L[lang()].hello + username;
-      statusEl.textContent = "";
-    }
-  }
-  window.__piRelabel = function(){ if(phase==="checking"){ statusEl.textContent = (window.S && S[lang()].piChecking) || statusEl.textContent; } else { paint(); } };
-
-  function start(){
-    /* No user-agent guessing: try the real SDK and let it decide. */
-    phase="checking"; paint();
-    ETGAPI.initPi()
-      .then(function(Pi){
-        phase="ready"; paint();
-        /* Ads can only be used after Pi.init() resolves. */
-        if(window.__piAdsReady) window.__piAdsReady(Pi);
-        /* A session already in this browser is shown only while the server still
-           accepts it; api.js clears it on a 401. */
-        if(ETGAPI.session()){
-          ETGAPI.me().then(function(out){
-            if(out && out.user && out.user.username){ username=out.user.username; phase="signed"; paint(); }
-          }).catch(function(){});
-        }
-      })
-      .catch(function(){ phase="outside"; paint(); });
-  }
-
-  /* Sign-in now really signs in: api.js asks Pi for an access token, the Worker
-     verifies it with Pi, and the session it returns is the one the other pages use. */
-  btn.addEventListener("click", function(){
-    if(phase!=="ready") return;
-    phase="signing"; paint();
-    ETGAPI.login().then(function(out){
-      username = (out && out.user && out.user.username) || "";
-      if(!username) throw new Error("no username");
-      phase="signed"; paint();
-    }).catch(function(e){
-      phase="failed";
-      var code = (e && e.message) || "";
-      statusEl.textContent = (code==="auth-timeout"||code==="sdk-timeout"||code==="init-timeout") ? L[lang()].slow : L[lang()].failed;
-      btn.hidden=false; btn.disabled=false;
-    });
-  });
-
-  start();
-})();
-</script>
-<nav class="bottomnav" aria-label="التنقل">
-  <a class="bn on" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg><span data-i18n="bnHome">الرئيسية</span></a>
-  <a class="bn" href="market.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg><span data-i18n="bnMarket">السوق</span></a>
-  <a class="bn" href="my.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.6-3.6 4-5.2 7-5.2s5.4 1.6 7 5.2"/></svg><span data-i18n="bnProfile">ملفي</span></a>
-  <a class="bn" href="messages.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v9h-9l-4 3.5v-3.5h-2z"/></svg><span data-i18n="bnMessages">رسايلي</span></a>
+<nav class="tabbar" aria-label="التنقل">
+  <a class="tab on" href="./" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg>
+    <span>الرئيسية</span>
+  </a>
+  <a class="tab" href="guide.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2 2 0 0 1 7 3.5h11v17H7a2 2 0 0 0-2 2z"/><path d="M5 18.5h13"/></svg>
+    <span>الدليل</span>
+  </a>
+  <a class="tab" href="market.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/></svg>
+    <span>استكشف</span>
+  </a>
+  <a class="tab" href="messages.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v9h-9l-4 3.5v-3.5h-2z"/></svg>
+    <span>الرسائل</span>
+  </a>
+  <a class="tab" href="my.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.6-3.6 4-5.2 7-5.2s5.4 1.6 7 5.2"/></svg>
+    <span>حسابي</span>
+  </a>
 </nav>
+
+<script src="api.js?v=13"></script>
+<script src="countries.js?v=2"></script>
+<script>
+/* Homepage: the country with the most approved hosts becomes the hero, and the
+   rows are the newest approved providers from the API. Nothing is hard-coded
+   except the hero photo, which is keyed by country code and simply skipped when
+   there is none. */
+(function () {
+  "use strict";
+  var C = window.ETGCOUNTRIES;
+  var HERO_IMG = {
+    EG: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg/1280px-Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg"
+  };
+  var MAX_ROWS = 6;
+
+  function $(id) { return document.getElementById(id); }
+  function num(n) {
+    try { return new Intl.NumberFormat("ar-EG").format(n); } catch (e) { return String(n); }
+  }
+  function citiesLabel(n) {
+    if (!n) return "مفيش مدن لسه";
+    if (n === 1) return "مدينة واحدة";
+    if (n === 2) return "مدينتان";
+    if (n <= 10) return num(n) + " مدن";
+    return num(n) + " مدينة";
+  }
+  function hostsLabel(n) {
+    if (!n) return "مفيش مضيفين لسه";
+    if (n === 1) return "مضيف واحد";
+    if (n === 2) return "مضيفان";
+    if (n <= 10) return num(n) + " مضيفين";
+    return num(n) + " مضيف";
+  }
+  function countryOf(p) { return C.normalise(p.country || C.DEFAULT_COUNTRY); }
+  function countryName(p) { return C.name(countryOf(p)); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function priceText(v) {
+    if (v == null || v === "") return "";
+    var n = Number(v);
+    return (isFinite(n) ? num(n) : String(v)) + " π";
+  }
+
+  var ALL = [];
+
+  function renderHero(countries, providers) {
+    var list = countries.slice();
+    if (!list.length && providers.length) {
+      var seen = {};
+      providers.forEach(function (p) {
+        var c = countryOf(p);
+        if (!seen[c]) { seen[c] = { code: c, providers: 0, cities: [] }; list.push(seen[c]); }
+        seen[c].providers += 1;
+        if (p.city && seen[c].cities.indexOf(p.city) === -1) seen[c].cities.push(p.city);
+      });
+    }
+    var nameEl = $("heroName"), metaEl = $("heroMeta"), hero = $("hero"), img = $("heroImg");
+    if (!list.length) {
+      nameEl.textContent = "السوق";
+      metaEl.textContent = "اختار بلد وشوف مضيفينها";
+      hero.href = "market.html";
+      return;
+    }
+    list.sort(function (a, b) {
+      return (b.providers || 0) - (a.providers || 0);
+    });
+    var top = list[0];
+    var code = C.normalise(top.code);
+    nameEl.textContent = C.name(code);
+    metaEl.textContent = citiesLabel((top.cities || []).length) + " · " + hostsLabel(top.providers || 0);
+    hero.href = "country.html?c=" + encodeURIComponent(code);
+    hero.setAttribute("aria-label", C.name(code));
+    if (HERO_IMG[code]) {
+      img.src = HERO_IMG[code];
+      img.alt = C.name(code);
+      img.hidden = false;
+    } else {
+      img.hidden = true;
+      img.removeAttribute("src");
+    }
+  }
+
+  function providerRow(p) {
+    var a = el("a", "row");
+    a.href = "p.html?id=" + encodeURIComponent(p.username);
+
+    var photo = el("div", "rphoto");
+    var first = (p.photos && p.photos.length) ? p.photos[0] : null;
+    if (first) {
+      var im = el("img");
+      im.loading = "lazy";
+      im.alt = "";
+      im.src = ETGAPI.imgUrl(first.key, "published");
+      photo.appendChild(im);
+    } else {
+      photo.textContent = (p.name || "؟").trim().charAt(0);
+      photo.setAttribute("aria-hidden", "true");
+    }
+
+    var txt = el("div", "rtxt");
+    txt.appendChild(el("p", "rname", p.name || "مضيف"));
+    var bits = [];
+    if (p.type) bits.push(p.type);
+    if (p.city) bits.push(p.city);
+    if (bits.length === 0 && p.description) bits.push(p.description);
+    if (bits.length) txt.appendChild(el("p", "rmeta", bits.join(" · ")));
+    var price = priceText(p.price_pi);
+    if (price) txt.appendChild(el("p", "rprice", price));
+
+    a.appendChild(photo);
+    a.appendChild(txt);
+    return a;
+  }
+
+  function renderRows(providers) {
+    var box = $("rows");
+    var emptyEl = $("empty");
+    box.textContent = "";
+    var list = providers.slice().sort(function (a, b) {
+      return String(b.updated_at || "").localeCompare(String(a.updated_at || ""));
+    }).slice(0, MAX_ROWS);
+    if (!list.length) {
+      emptyEl.hidden = false;
+      emptyEl.innerHTML = 'لسه مفيش مضيفين منشورين. أول ما صاحب الدليل يوافق على حد، هتلاقيه هنا. ' +
+        '<a href="my.html">اعمل ملفك وابدأ</a>';
+      return;
+    }
+    emptyEl.hidden = true;
+    list.forEach(function (p) { box.appendChild(providerRow(p)); });
+  }
+
+  function wireSearch() {
+    var q = $("q");
+    if (!q) return;
+    q.addEventListener("input", function () {
+      var term = q.value.trim().toLowerCase();
+      if (!term) { renderRows(ALL); return; }
+      var hit = ALL.filter(function (p) {
+        var hay = [p.name, p.city, p.type, p.description, countryName(p)].join(" ").toLowerCase();
+        return hay.indexOf(term) !== -1;
+      });
+      renderRows(hit);
+      var emptyEl = $("empty");
+      if (!hit.length) {
+        emptyEl.hidden = false;
+        emptyEl.innerHTML = 'مفيش نتايج مطابقة. <a href="market.html">شوف كل السوق</a>';
+      }
+    });
+  }
+
+  function fail(msg) {
+    $("rows").textContent = "";
+    $("heroMeta").textContent = "مش قادرين نحمّل السوق دلوقتي";
+    var emptyEl = $("empty");
+    emptyEl.hidden = false;
+    emptyEl.innerHTML = msg + ' <a href="market.html">افتح صفحة السوق</a>';
+  }
+
+  function load() {
+    var countriesP = window.ETGAPI ? ETGAPI.countries() : Promise.reject(new Error("no-api"));
+    var providersP = window.ETGAPI ? ETGAPI.providers() : Promise.reject(new Error("no-api"));
+    Promise.all([
+      countriesP.then(function (r) { return (r && r.countries) || []; }).catch(function () { return []; }),
+      providersP.then(function (r) { return (r && r.providers) || []; })
+    ]).then(function (res) {
+      ALL = res[1];
+      renderHero(res[0], ALL);
+      renderRows(ALL);
+      wireSearch();
+    }).catch(function () {
+      fail("مش قادرين نحمّل السوق دلوقتي.");
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", load);
+  } else {
+    load();
+  }
+})();
+</script>
 </body>
 </html>
