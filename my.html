@@ -88,6 +88,14 @@
         <p class="err" id="typeErr">اختار نوع الخدمة.</p>
       </div>
       <div class="field">
+        <label for="country">الدولة <span style="color:var(--err)">*</span></label>
+        <select id="country">
+          <option value="">اختار الدولة</option>
+        </select>
+        <p class="hint">اختار دولتك. السوق بيتعرض دولة دولة، والسوق اللي بدأنا فيه هو مصر.</p>
+        <p class="err" id="countryErr">اختار الدولة.</p>
+      </div>
+      <div class="field">
         <label for="city">المدينة أو المنطقة <span style="color:var(--err)">*</span></label>
         <input type="text" id="city" maxlength="60" placeholder="مثال: الأقصر، سيوة، الهرم">
         <p class="err" id="cityErr">اكتب المدينة أو المنطقة.</p>
@@ -114,7 +122,7 @@
         <label for="phone">رقم الهاتف <span style="color:var(--err)">*</span></label>
         <input type="tel" id="phone" maxlength="20" inputmode="tel" dir="ltr" placeholder="01012345678 أو +201012345678">
         <p class="hint">مش بيظهر في السوق. بيوصل لصاحب الدليل بس عشان يراجع ملفك.</p>
-        <p class="err" id="phoneErr">اكتب رقم موبايل مصري صحيح (01xxxxxxxxx أو +201xxxxxxxxx).</p>
+        <p class="err" id="phoneErr">اكتب رقم الموبايل بكود الدولة (مثال 01012345678 أو +201012345678).</p>
       </div>
       <button class="btn" type="submit" id="saveBtn">احفظ وأبعت للمراجعة</button>
       <p class="note" id="saveStatus"></p>
@@ -131,12 +139,26 @@
 
 <script src="api.js?v=12"></script>
 <script src="app.js?v=12"></script>
+<script src="brand.js?v=1"></script>
+<script src="countries.js?v=1"></script>
 <script>
 (function(){
   "use strict";
   var $ = ETG.$;
   ETG.mountHeader();
   var me = null, mode = "create";
+
+  /* The country list comes from countries.js, so a provider anywhere can pick
+     their country. Egypt is preselected because that is where the app started. */
+  (function fillCountries(){
+    var sel = $("country");
+    ETGCOUNTRIES.all().forEach(function(c){
+      var o = document.createElement("option");
+      o.value = c.code; o.textContent = c.name;
+      sel.appendChild(o);
+    });
+    sel.value = ETGCOUNTRIES.DEFAULT_COUNTRY;
+  })();
 
   function setStatus(p){
     var badge = $("statusBadge"), text = $("statusText"), actions = $("statusActions"), link = $("viewLink");
@@ -167,6 +189,7 @@
   function fill(p){
     $("name").value = p.name || "";
     $("type").value = p.type || "";
+    $("country").value = ETGCOUNTRIES.normalise(p.country || ETGCOUNTRIES.DEFAULT_COUNTRY);
     $("city").value = p.city || "";
     $("desc").value = p.description || "";
     $("pricePi").value = p.price_pi || "";
@@ -258,6 +281,7 @@
     var f = {
       name: $("name").value.trim(),
       type: $("type").value,
+      country: $("country").value,
       city: $("city").value.trim(),
       description: $("desc").value.trim(),
       price_pi: $("pricePi").value.trim(),
@@ -267,11 +291,15 @@
     var ok = true;
     if(f.name.length < 2){ fail("nameErr", true); ok = false; } else fail("nameErr", false);
     if(!f.type){ fail("typeErr", true); ok = false; } else fail("typeErr", false);
+    if(!ETGCOUNTRIES.has(f.country)){ fail("countryErr", true); ok = false; } else fail("countryErr", false);
     if(f.city.length < 2){ fail("cityErr", true); ok = false; } else fail("cityErr", false);
     if(f.description.length > 800){ fail("descErr", true); ok = false; } else fail("descErr", false);
     if(f.price_pi && !/^\d{1,7}(\.\d{1,2})?$/.test(f.price_pi)){ fail("priceErr", true); ok = false; } else fail("priceErr", false);
     if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(f.email)){ fail("emailErr", true); ok = false; } else fail("emailErr", false);
-    if(!/^(\+20|0020|0)1\d{9}$/.test(f.phone)){ fail("phoneErr", true); ok = false; } else fail("phoneErr", false);
+    /* Egypt as before, plus any other country's number written with its code. */
+    var egPhone = /^(\+20|0020|0)1\d{9}$/.test(f.phone);
+    var intlPhone = /^(\+|00)[1-9]\d{6,14}$/.test(f.phone);
+    if(!egPhone && !intlPhone){ fail("phoneErr", true); ok = false; } else fail("phoneErr", false);
     if(!ok) return;
 
     $("saveBtn").disabled = true;

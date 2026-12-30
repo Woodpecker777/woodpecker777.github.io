@@ -222,7 +222,12 @@ window.ETGAPI = (function () {
     refresh: refresh, ensureFresh: ensureFresh, revokeAll: revokeAll,
     session: session, sessionAge: sessionAge,
     me: function () { return api("/api/me"); },
-    providers: function () { return api("/api/providers"); },
+    providers: function (country) {
+      /* One country at a time; no argument keeps the whole market. */
+      var q = country ? ("?country=" + encodeURIComponent(country)) : "";
+      return api("/api/providers" + q);
+    },
+    countries: function () { return api("/api/countries"); },
     provider: function (username) { return api("/api/providers/" + encodeURIComponent(username)); },
     saveProvider: function (fields) {
       return api("/api/providers", { method: "POST", body: fields });

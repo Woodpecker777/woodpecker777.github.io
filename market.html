@@ -36,7 +36,12 @@
     <p>مرشدين وسواقين وبيوت ضيافة ومطاعم وقرى. كل واحد هنا اتوافق عليه من صاحب الدليل، والتواصل معاه جوه التطبيق.</p>
   </div>
 
-  <div style="display:grid;gap:10px;grid-template-columns:1fr;margin-top:14px" class="searchrow">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px">
+    <select id="country" aria-label="الدولة" style="flex:1 1 180px"></select>
+    <a class="btn-ghost btn-sm" id="countryLink" href="country.html?c=EG" hidden>صفحة الدولة ›</a>
+  </div>
+
+  <div style="display:grid;gap:10px;grid-template-columns:1fr;margin-top:10px" class="searchrow">
     <input type="search" id="q" placeholder="دوّر بالاسم أو المدينة" aria-label="بحث">
     <select id="city" aria-label="المدينة"><option value="">كل المدن</option></select>
   </div>
@@ -63,89 +68,25 @@
 
 <script src="api.js?v=12"></script>
 <script src="app.js?v=12"></script>
+<script src="brand.js?v=1"></script>
+<script src="countries.js?v=1"></script>
+<script src="market.js?v=1"></script>
 <script>
 (function(){
   "use strict";
-  var $ = ETG.$;
-  var all = [], type = "all", city = "", q = "";
   ETG.mountHeader();
-
-  function render(){
-    var box = $("cards"); box.textContent = "";
-    var items = all.filter(function(p){
-      if(type !== "all" && p.type !== type) return false;
-      if(city && p.city !== city) return false;
-      if(q){
-        var hay = [p.name, p.city, p.description, p.type].join(" ").toLowerCase();
-        if(hay.indexOf(q) === -1) return false;
-      }
-      return true;
-    });
-    $("count").textContent = items.length === 0 ? "" : (items.length === 1 ? "مزود واحد" : items.length + " مزودين");
-    $("empty").hidden = items.length !== 0;
-    if(items.length === 0 && all.length > 0) $("empty").textContent = "مفيش نتايج مطابقة للفلتر أو البحث.";
-
-    items.forEach(function(p){
-      var a = document.createElement("a");
-      a.className = "pcard";
-      a.href = "p.html?id=" + encodeURIComponent(p.username);
-      if(p.photos && p.photos.length){
-        var ph = document.createElement("img");
-        ph.className = "pcard-photo"; ph.loading = "lazy"; ph.alt = "";
-        ph.src = ETGAPI.imgUrl(p.photos[0].key, "published");
-        a.appendChild(ph);
-      }
-      var top = document.createElement("div"); top.className = "pcard-top";
-      var nm = document.createElement("div"); nm.className = "pcard-name"; nm.textContent = p.name || "مزود خدمة";
-      top.appendChild(nm);
-      if(p.type){ var t = document.createElement("span"); t.className = "tag"; t.textContent = p.type; top.appendChild(t); }
-      a.appendChild(top);
-      var meta = document.createElement("div"); meta.className = "pcard-meta";
-      var bits = []; if(p.city) bits.push(p.city); if(p.price_pi) bits.push(p.price_pi + " π");
-      meta.textContent = bits.join(" · ");
-      a.appendChild(meta);
-      if(p.description){ var d = document.createElement("p"); d.className = "pcard-desc"; d.textContent = p.description; a.appendChild(d); }
-      var f = document.createElement("div"); f.className = "pcard-foot"; f.textContent = "التفاصيل ›"; a.appendChild(f);
-      box.appendChild(a);
-    });
-  }
-
-  function chips(){
-    var box = $("chips"); box.textContent = "";
-    var seen = [];
-    all.forEach(function(p){ if(p.type && seen.indexOf(p.type) === -1) seen.push(p.type); });
-    ["all"].concat(seen).forEach(function(t){
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "chip";
-      b.textContent = t === "all" ? "الكل" : t;
-      b.setAttribute("aria-pressed", type === t ? "true" : "false");
-      b.onclick = function(){ type = t; chips(); render(); };
-      box.appendChild(b);
-    });
-  }
-
-  function cities(){
-    var sel = $("city"), seen = {};
-    all.forEach(function(p){ if(p.city) seen[p.city] = 1; });
-    Object.keys(seen).sort().forEach(function(c){
-      var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
-    });
-    sel.onchange = function(){ city = sel.value; render(); };
-  }
-
-  function load(){
-    ETGAPI.providers().then(function(d){
-      all = (d.providers || []).slice();
-      all.sort(function(a,b){ return String(b.updated_at||"").localeCompare(String(a.updated_at||"")); });
-      $("loading").hidden = true;
-      cities(); chips(); render();
-    }).catch(function(){
-      $("loading").textContent = "مش عارفين نحمّل السوق دلوقتي. حاول تحدّث الصفحة.";
-    });
-  }
-
-  $("q").oninput = function(){ q = $("q").value.trim().toLowerCase(); render(); };
-  load();
+  ETGMARKET.mount({
+    showCountry: true,
+    countrySelectId: "country",
+    countryLinkId: "countryLink",
+    qId: "q",
+    cityId: "city",
+    chipsId: "chips",
+    cardsId: "cards",
+    countId: "count",
+    emptyId: "empty",
+    loadingId: "loading"
+  });
 })();
 </script>
 <nav class="bottomnav" aria-label="التنقل">

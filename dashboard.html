@@ -98,8 +98,11 @@
 
     <section class="state" id="st-msgs">
       <p class="kicker" id="msgCount">—</p>
-      <div id="msgList"></div>
-      <p class="note"><a href="messages.html">افتح رسائلي</a> — الرسايل بتتفتح لطرفي المحادثة بس.</p>
+      <section class="card">
+        <h2>الرسايل في مكان واحد</h2>
+        <p>كل المحادثات بتتقرا وتتبعت من صفحة رسايلي، ومفيش نسخة تانية للرسايل هنا.</p>
+        <div class="btn-row"><a class="btn" href="messages.html">افتح رسايلي</a></div>
+      </section>
     </section>
 
     <section class="state" id="st-admins">
@@ -138,6 +141,8 @@
 
 <script src="api.js?v=12"></script>
 <script src="app.js?v=12"></script>
+<script src="brand.js?v=1"></script>
+<script src="countries.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -186,7 +191,7 @@
     top.appendChild(el("div","pcard-name", o.name || "بدون اسم"));
     top.appendChild(el("span","tag", o.username || ""));
     card.appendChild(top);
-    card.appendChild(el("div","pcard-meta", [o.type, o.city, o.price_pi ? (o.price_pi + " π") : ""].filter(Boolean).join(" · ")));
+    card.appendChild(el("div","pcard-meta", [o.type, ETGCOUNTRIES.name(o.country || ETGCOUNTRIES.DEFAULT_COUNTRY), o.city, o.price_pi ? (o.price_pi + " π") : ""].filter(Boolean).join(" · ")));
     if(kind === "draft") card.appendChild(el("p","note","تعديل على ملف موجود."));
     if(o.email){ var em = el("p","note","الإيميل: " + o.email); em.dir = "ltr"; card.appendChild(em); }
     if(o.phone){ var ph = el("p","note","الهاتف: " + o.phone); ph.dir = "ltr"; card.appendChild(ph); }
@@ -296,7 +301,7 @@
       a.href = "p.html?id=" + encodeURIComponent(p.username || "");
       var g = el("div","grow");
       g.appendChild(el("div","nm", p.name || p.username || "بدون اسم"));
-      g.appendChild(el("div","sub", [p.type, p.city, p.price_pi ? (p.price_pi + " π") : "", (p.photos && p.photos.length) ? (p.photos.length + " صورة") : ""].filter(Boolean).join(" · ")));
+      g.appendChild(el("div","sub", [p.type, ETGCOUNTRIES.name(p.country || ETGCOUNTRIES.DEFAULT_COUNTRY), p.city, p.price_pi ? (p.price_pi + " π") : "", (p.photos && p.photos.length) ? (p.photos.length + " صورة") : ""].filter(Boolean).join(" · ")));
       a.appendChild(g);
       a.appendChild(el("span","thread-meta", "‹"));
       card.appendChild(a);
@@ -305,27 +310,13 @@
   }
 
   /* ---------- messages ---------- */
+  /* Counts only. Reading and replying happens on the messages page and nowhere
+     else, so this section never becomes a second inbox. */
   function renderMsgs(){
-    var box = $("msgList"); clear(box);
-    var list = (data.threads || []).slice().sort(function(a,b){ return (b.unread || 0) - (a.unread || 0); });
+    var list = data.threads || [];
     var unread = list.reduce(function(n,t){ return n + (t.unread || 0); }, 0);
     $("kMsgs").textContent = String(unread);
     $("msgCount").textContent = list.length ? (list.length + " محادثة · " + unread + " مش مقروء") : "مفيش رسايل لسه.";
-    if(!list.length){ box.appendChild(el("div","empty","مفيش رسايل لسه.")); return; }
-    var card = el("section","card");
-    list.forEach(function(t){
-      var a = el("a","qrow");
-      a.href = "messages.html#t=" + t.id;
-      var g = el("div","grow");
-      var nm = el("div","nm", t.name || "بدون اسم");
-      if(t.support){ nm.appendChild(document.createTextNode(" ")); nm.appendChild(el("span","tag","الدعم")); }
-      g.appendChild(nm);
-      g.appendChild(el("div","sub", t.preview || ""));
-      a.appendChild(g);
-      if(t.unread) a.appendChild(el("span","badge", String(t.unread)));
-      card.appendChild(a);
-    });
-    box.appendChild(card);
   }
 
   /* ---------- admins + log ---------- */

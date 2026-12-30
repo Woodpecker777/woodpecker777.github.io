@@ -80,6 +80,7 @@
 
 <script src="api.js?v=12"></script>
 <script src="app.js?v=12"></script>
+<script src="brand.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -215,6 +216,30 @@
     else showList();
   }
 
+  /* A provider page sends people here with ?to=<username>. This page is the one
+     place messages live, so it opens (or starts) that conversation and then
+     becomes an ordinary thread view. */
+  function routeOrStart(){
+    var m = /[?&]to=([^&]*)/.exec(location.search);
+    var to = m ? decodeURIComponent(m[1]) : "";
+    if(!to){ route(); return; }
+    $("loading").textContent = "بنفتح المحادثة…";
+    ETGAPI.openThread(to).then(function(d){
+      return loadList().then(function(){
+        $("loading").hidden = true;
+        location.hash = "#t=" + d.thread.id;
+      });
+    }).catch(function(err){
+      $("loading").hidden = true;
+      var code = err && err.data && err.data.error;
+      var n = $("sendNote");
+      if(n) n.textContent = code === "cannot_message_self"
+        ? "دي صفحتك، مش محتاج تبعت لنفسك رسالة."
+        : "مش عارفين نفتح محادثة مع المزود ده دلوقتي.";
+      route();
+    });
+  }
+
   window.addEventListener("hashchange", route);
 
   $("replyForm").onsubmit = function(ev){
@@ -238,7 +263,7 @@
     });
   };
 
-  ETG.requireLogin(function(){ route(); });
+  ETG.requireLogin(function(){ routeOrStart(); });
 })();
 </script>
 <nav class="bottomnav" aria-label="التنقل">

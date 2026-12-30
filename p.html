@@ -39,6 +39,10 @@
     <p id="pDesc" style="margin-top:6px;font-size:15.5px;color:var(--ink);white-space:pre-wrap"></p>
     <div style="margin-top:18px;border-top:1px solid var(--line2);padding-top:14px">
       <div style="display:flex;justify-content:space-between;gap:14px;padding-block:8px">
+        <span style="color:var(--ink3);font-size:14.5px">الدولة</span>
+        <strong id="pCountry">—</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:14px;padding-block:8px">
         <span style="color:var(--ink3);font-size:14.5px">المدينة أو المنطقة</span>
         <strong id="pCity">—</strong>
       </div>
@@ -50,30 +54,14 @@
     <p class="note">التعامل جوه التطبيق. مفيش مدفوعات على الموقع، ومفيش أي تواصل بره التطبيق.</p>
   </section>
 
-  <!-- messaging -->
+  <!-- Messages live in one place only: the messages page. This is the way in. -->
   <section class="card" id="msgBox" hidden>
-    <h2 id="msgTitle">ابعت رسالة</h2>
-    <p id="msgIntro">اكتب رسالتك، والمزود يرد عليك هنا. كل الكلام بيفضل جوه التطبيق.</p>
-
-    <div id="loginPrompt" hidden>
-      <button class="btn" type="button" id="loginBtn">سجّل دخول بحساب باي</button>
-      <p class="note" id="loginNote">الدخول بيتم بحساب باي، وبنطلب اسم المستخدم بس.</p>
+    <h2>كلّم المزود</h2>
+    <p>الرسايل كلها في صفحة رسايلي، وكل الكلام بيفضل جوه التطبيق.</p>
+    <div class="btn-row">
+      <a class="btn" id="msgBtn" href="messages.html">ابعت رسالة</a>
     </div>
-
-    <div id="threadBox" hidden>
-      <div class="thread" style="margin-top:14px">
-        <div class="thread-head">
-          <span class="thread-name">المحادثة</span>
-          <span class="thread-meta" id="threadCount"></span>
-        </div>
-        <div class="thread-body" id="threadBody"></div>
-        <form class="reply" id="replyForm">
-          <input type="text" id="replyInput" placeholder="اكتب رسالتك…" maxlength="800" autocomplete="off">
-          <button class="btn" type="submit" id="sendBtn">ابعت</button>
-        </form>
-      </div>
-      <p class="note" id="msgStatus"></p>
-    </div>
+    <p class="note">لو مش داخل بحساب باي، صفحة الرسايل هتطلب منك تدخل الأول.</p>
   </section>
 
   <section class="card" id="mine" hidden>
@@ -98,6 +86,8 @@
 
 <script src="api.js?v=12"></script>
 <script src="app.js?v=12"></script>
+<script src="brand.js?v=1"></script>
+<script src="countries.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -108,105 +98,37 @@
   function show(id){ ["loading","profile","gone"].forEach(function(s){ $(s).hidden = (s !== id); }); }
 
   var uname = param("id");
-  var provider = null, threadId = null;
+  var provider = null;
 
-  function bubbles(list){
-    var body = $("threadBody"); body.textContent = "";
-    if(!list.length){
-      var e = document.createElement("div");
-      e.className = "thread-meta";
-      e.textContent = "لسه مفيش رسايل. اكتب أول رسالة.";
-      body.appendChild(e);
-      return;
-    }
-    list.forEach(function(m){
-      var el = document.createElement("div");
-      el.className = "bubble " + (m.mine ? "me" : "them");
-      el.textContent = m.body || "";
-      var t = document.createElement("span"); t.className = "t"; t.textContent = ETG.fmtDate(m.at);
-      el.appendChild(t);
-      body.appendChild(el);
-    });
-    body.scrollTop = body.scrollHeight;
-  }
-
-  function loadThread(){
-    if(!threadId) return;
-    ETGAPI.messages(threadId).then(function(d){ bubbles(d.messages || []); })
-      .catch(function(){ $("msgStatus").textContent = "مش عارفين نحمّل الرسايل دلوقتي."; });
-  }
-
-  function startThread(){
-    $("threadBox").hidden = false;
-    ETGAPI.openThread(provider.username).then(function(t){
-      threadId = t.thread.id;
-      loadThread();
-    }).catch(function(){ $("msgStatus").textContent = "مش عارفين نفتح المحادثة دلوقتي."; });
-  }
-
-  function showLoginPrompt(){
-    $("loginPrompt").hidden = false;
-    $("loginBtn").onclick = function(){
-      var self = this, n = $("loginNote");
-      self.disabled = true;
-      n.className = "note";
-      n.textContent = "بنسجّل دخول… / Signing in…";
-      ETG.login().then(function(){ location.reload(); })
-        .catch(function(e){
-          self.disabled = false;
-          n.className = "note alert-text";
-          n.textContent = ETG.loginError(e);
-        });
-    };
-    $("loginNote").textContent = "بنطلب اسم المستخدم بس، ومفيش باسورد.";
-  }
-
-  function mountMessaging(){
+  function showMessageWay(){
     if(!provider) return;
     $("msgBox").hidden = false;
-    /* Verified with the server, never with localStorage alone: a token left in the
-       browser after it was revoked must not unlock the message box. */
+    $("msgBtn").href = "messages.html?to=" + encodeURIComponent(provider.username);
+  }
+
+  /* A provider looking at their own page gets the pointer to their profile
+     instead of a message button that would talk to themselves. */
+  function decideMessaging(){
+    if(!provider) return;
+    if(!ETG.hasSession()){ showMessageWay(); return; }
     ETG.verifySession().then(function(me){
       if(me && me.user && me.user.username === provider.username){ $("mine").hidden = false; return; }
-      startThread();
-    }, function(err){
-      var dead = err && (err.status === 401 || err.status === 409 || err.code === "session-rotated");
-      if(dead){ showLoginPrompt(); return; }
-      /* The server could not answer: keep the token and offer a retry rather than
-         pretending the visitor is signed out. */
-      $("loginPrompt").hidden = false;
-      $("loginNote").className = "note alert-text";
-      $("loginNote").textContent = "مش قادرين نتأكد من الجلسة دلوقتي. جرّب تاني.\nCould not check your session just now. Try again.";
-      $("loginBtn").textContent = "إعادة المحاولة / Retry";
-      $("loginBtn").onclick = function(){ $("loginPrompt").hidden = true; mountMessaging(); };
+      showMessageWay();
+    }, function(){
+      /* The server could not answer: offer the way in rather than hiding it. */
+      showMessageWay();
     });
-
-    $("replyForm").onsubmit = function(ev){
-      ev.preventDefault();
-      var text = $("replyInput").value.trim();
-      if(!text || !threadId) return;
-      $("sendBtn").disabled = true;
-      $("msgStatus").textContent = "بنبعت…";
-      ETGAPI.send(threadId, text).then(function(){
-        $("replyInput").value = "";
-        $("msgStatus").textContent = "اتبعتت.";
-        loadThread();
-      }).catch(function(err){
-        $("msgStatus").textContent = (err && err.status === 429)
-          ? "بعتّ رسايل كتير في وقت قصير. استنى شوية."
-          : "الرسالة ماتبعتتش. جرّب تاني.";
-      }).then(function(){ $("sendBtn").disabled = false; });
-    };
   }
 
   if(!uname){ show("gone"); return; }
   ETGAPI.provider(uname).then(function(d){
     provider = d.provider;
-    document.title = (provider.name || "مزود خدمة") + " | دليل مصر";
+    document.title = (provider.name || "مزود خدمة") + " | " + ETGBRAND.BRAND.nameAr;
     $("pType").textContent = provider.type || "خدمة";
     $("pName").textContent = provider.name || "مزود خدمة";
     $("pDesc").textContent = provider.description || "";
     if(!provider.description) $("pDesc").hidden = true;
+    $("pCountry").textContent = ETGCOUNTRIES.name(provider.country || ETGCOUNTRIES.DEFAULT_COUNTRY);
     $("pCity").textContent = provider.city || "—";
     $("pPrice").textContent = provider.price_pi ? (provider.price_pi + " π") : "حسب الاتفاق";
     if(provider.photos && provider.photos.length){
@@ -224,7 +146,7 @@
       anchor.parentNode.insertBefore(album, anchor.nextSibling);
     }
     show("profile");
-    mountMessaging();
+    decideMessaging();
   }).catch(function(){ show("gone"); });
 })();
 </script>
