@@ -797,7 +797,7 @@ window.MARAFI_DICT={
     while(el){
       if(el.nodeType===1){
         var tn=el.tagName;
-        if(tn==="SCRIPT"||tn==="STYLE"||tn==="NOSCRIPT") return true;
+        if(tn==="SCRIPT"||tn==="STYLE"||tn==="NOSCRIPT"||tn==="TITLE") return true;
         if(el.hasAttribute("data-no-i18n")) return true;
       }
       el=el.parentNode;
@@ -838,7 +838,9 @@ window.MARAFI_DICT={
     }
   }
   var ATTRS=["placeholder","aria-label","title","alt"];
+  var paintCount=0;
   function paint(){
+    if(++paintCount>800) return;   /* runaway guard: the DOM cannot need more than this */
     for(var i=0;i<nodes.length;i++){ var o=nodes[i]; o.n.nodeValue=o.raw.replace(o.key,t(o.key)); }
     for(var j=0;j<attrs.length;j++){ var a=attrs[j]; a.el.setAttribute(a.name,a.raw.replace(a.key,t(a.key))); }
     paintTitle();
@@ -849,7 +851,7 @@ window.MARAFI_DICT={
   }
   function set(l){
     if(l!=="ar"&&l!=="en"&&l!=="fr") return;
-    LANG=l;
+    LANG=l; paintCount=0;
     try{localStorage.setItem(KEY,l);}catch(e){}
     document.documentElement.setAttribute("lang",l);
     document.documentElement.setAttribute("dir", l==="ar" ? "rtl" : "ltr");
