@@ -244,7 +244,14 @@ main{position:relative; z-index:1}
     return (isFinite(n) ? num(n) : String(v)) + " π";
   }
 
-  var ALL = [];
+  var ALL = [], LASTC = [];
+
+  /* the language control sits on this page, so re-render the data-driven parts when it changes */
+  document.addEventListener("marafi:lang", function () {
+    if (!ALL.length && !LASTC.length) return;
+    renderHero(LASTC, ALL);
+    renderRows(ALL);
+  });
 
   function renderHero(countries, providers) {
     var list = countries.slice();
@@ -303,7 +310,7 @@ main{position:relative; z-index:1}
     var txt = el("div", "rtxt");
     txt.appendChild(el("p", "rname", p.name || "مضيف"));
     var bits = [];
-    if (p.type) bits.push(p.type);
+    if (p.type) bits.push(window.MARAFI_LANG ? MARAFI_LANG.t(p.type) : p.type);
     if (p.city) bits.push(p.city);
     if (bits.length === 0 && p.description) bits.push(p.description);
     if (bits.length) txt.appendChild(el("p", "rmeta", bits.join(" · ")));
@@ -367,6 +374,7 @@ main{position:relative; z-index:1}
       providersP.then(function (r) { return (r && r.providers) || []; })
     ]).then(function (res) {
       ALL = res[1];
+      LASTC = res[0];
       renderHero(res[0], ALL);
       renderRows(ALL);
       wireSearch();

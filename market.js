@@ -89,7 +89,7 @@ window.ETGMARKET = (function () {
         }
         var top = el("div", "pcard-top");
         top.appendChild(el("div", "pcard-name", p.name || "مزود خدمة"));
-        if (p.type) top.appendChild(el("span", "tag", p.type));
+        if (p.type) top.appendChild(el("span", "tag", window.MARAFI_LANG ? MARAFI_LANG.t(p.type) : p.type));
         a.appendChild(top);
 
         var bits = [];
@@ -111,7 +111,7 @@ window.ETGMARKET = (function () {
       scope().forEach(function (p) { if (p.type && seen.indexOf(p.type) === -1) seen.push(p.type); });
       if (type !== "all" && seen.indexOf(type) === -1) type = "all";
       ["all"].concat(seen).forEach(function (t) {
-        var b = el("button", "chip", t === "all" ? "الكل" : t);
+        var b = el("button", "chip", t === "all" ? (window.MARAFI_LANG ? MARAFI_LANG.t("الكل") : "الكل") : (window.MARAFI_LANG ? MARAFI_LANG.t(t) : t));
         b.type = "button";
         b.setAttribute("aria-pressed", type === t ? "true" : "false");
         b.onclick = function () { type = t; chips(); render(); };
