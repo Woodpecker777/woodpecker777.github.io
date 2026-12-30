@@ -97,6 +97,15 @@
     return;
   }
 
+  /* "ومدينة واحدة" reads better than "و1 مدينة" on a page people scan. */
+  function citiesPhrase(n){
+    if(n === 0) return "ومفيش مدن مسجلة لسه";
+    if(n === 1) return "ومدينة واحدة";
+    if(n === 2) return "ومدينتين";
+    if(n <= 10) return "و" + n + " مدن";
+    return "و" + n + " مدينة";
+  }
+
   var name = ETGCOUNTRIES.name(code);
   $("cName").textContent = name;
   document.title = name + " | " + ETGBRAND.BRAND.nameAr;
@@ -117,7 +126,7 @@
       var cities = [];
       scope.forEach(function(p){ if(p.city && cities.indexOf(p.city) === -1) cities.push(p.city); });
       $("cIntro").textContent = scope.length
-        ? ("كل المزودين الموافق عليهم في " + name + "، و" + cities.length + " " + (cities.length === 1 ? "مدينة" : "مدن") + ".")
+        ? ("كل المزودين الموافق عليهم في " + name + "، " + citiesPhrase(cities.length) + ".")
         : ("لسه مفيش مزودين في " + name + ". أول ما حد يتوافق عليه هنا، هتلاقيه في الصفحة دي.");
     }
   });
