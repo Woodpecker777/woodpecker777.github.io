@@ -209,3 +209,17 @@ body:has(.bottomnav){padding-bottom:84px}
 .conv-tag{font-size:10.5px; font-weight:800; color:#F4AF47; background:rgba(244,175,71,.16); border-radius:999px; padding:2px 7px; margin-inline-end:6px}
 .conv-bar{position:relative; z-index:1; padding-top:2px}
 
+
+/* messages entry on the profile page (the only way into the messages hub) */
+.msg-entry{display:flex; align-items:center; gap:12px; margin-block:16px; padding:14px 16px; border-radius:var(--r-lg);
+  background:var(--card); border:1px solid var(--line); box-shadow:var(--sh); text-decoration:none; color:inherit; min-height:70px}
+.msg-entry:active{background:#221A40}
+.msg-ico{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:rgba(138,52,142,.22); color:#EBC3EF; flex:0 0 auto}
+.msg-ico svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.msg-txt{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.msg-txt strong{font-size:16px}
+.msg-txt small{font-size:12.5px; color:var(--ink3)}
+.msg-badge{min-width:22px; height:22px; padding-inline:6px; border-radius:999px; background:var(--green); color:#fff; font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.msg-arrow{color:var(--ink3); font-size:20px; flex:0 0 auto}
+
+.msg-badge[hidden]{display:none}
