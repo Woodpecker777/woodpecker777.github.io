@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e3b2e">
-<meta name="description" content="دليل مصر للسفر: القاهرة، الأقصر، أسوان، الإسكندرية، سيناء، البحر الأحمر، سيوة. متى تزور، كيف تتنقل، ماذا ترى، ونصائح محلية.">
-<title>دليل الوجهات | دليل مصر</title>
+<meta name="description" content="مرافي — دليل الوجهات للسفر: القاهرة، الأقصر، أسوان، الإسكندرية، سيناء، البحر الأحمر، سيوة. متى تزور، كيف تتنقل، ماذا ترى، ونصائح محلية.">
+<title>دليل الوجهات | مرافي</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e3b2e'/%3E%3Cpath d='M16 7l7 18H9z' fill='%23d9b46a'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -239,7 +239,7 @@ body:has(.bottomnav){padding-bottom:84px}
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 4l9 24H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 20h10" stroke="currentColor" stroke-width="2.2"/></svg>
       </span>
-      <span class="brand-txt"><strong data-i18n="brand">دليل مصر</strong><small data-i18n="brandSub">Egypt Travel Guide</small></span>
+      <span class="brand-txt"><strong data-i18n="brand">مرافي</strong><small data-i18n="brandSub">MARAFI</small></span>
     </a>
     <div class="lang-switch" role="group" aria-label="Language / اللغة / Langue">
       <button type="button" class="lang-opt" data-lang="ar" lang="ar">عربي</button>
@@ -404,7 +404,7 @@ var CATS=[
  {id:"nature",ar:"طبيعة",en:"Nature",fr:"Nature"}
 ];
 var S={
- ar:{skip:"تخطَّ إلى المحتوى",brand:"دليل مصر",brandSub:"Egypt Travel Guide",langBtn:"English",
+ ar:{skip:"تخطَّ إلى المحتوى",brand:"مرافي",brandSub:"MARAFI",langBtn:"English",
   heroKicker:"سبع وجهات، بلد واحد",heroTitle:"اكتشف مصر",
   heroSub:"من أهرامات الجيزة إلى واحة سيوة: دليل عملي للوجهات الكبرى، متى تزورها وكيف تتنقل فيها.",
   searchLabel:"ابحث عن وجهة أو معلم",searchPh:"ابحث: الأقصر، غطس، صحراء…",searchHint:"تُحدَّث النتائج أثناء الكتابة",
@@ -416,7 +416,7 @@ var S={
   creditsSum:"مصادر الصور والرخص",creditsNote:"كل صورة من ويكيميديا كومنز تحت الرخصة المذكورة بجوارها.",
   sHighlights:"أهم ما تراه",sWhen:"متى تزور",sMove:"كيف تتنقل",sTips:"نصائح محلية",
   countOne:"وجهة واحدة",countMany:"وجهات",close:"إغلاق"},
- en:{skip:"Skip to content",brand:"Egypt",brandSub:"Travel Guide",langBtn:"العربية",
+ en:{skip:"Skip to content",brand:"MARAFI",brandSub:"Travel marketplace",langBtn:"العربية",
   heroKicker:"Seven destinations, one country",heroTitle:"Discover Egypt",
   heroSub:"From the Giza pyramids to Siwa oasis: a practical guide to the main destinations, when to go and how to get around.",
   searchLabel:"Search a destination or sight",searchPh:"Search: Luxor, diving, desert…",searchHint:"Results update as you type",
@@ -567,7 +567,7 @@ function haystack(d){
   return norm(parts.join(" | "));
 }
 
-S.fr={skip:"Aller au contenu",brand:"Égypte",brandSub:"Guide de voyage",
+S.fr={skip:"Aller au contenu",brand:"MARAFI",brandSub:"Marketplace",
  heroKicker:"Sept destinations, un seul pays",heroTitle:"Découvrez l'Égypte",
  heroSub:"Des pyramides de Gizeh à l'oasis de Siwa : un guide pratique des grandes destinations, quand partir et comment se déplacer.",
  searchLabel:"Rechercher une destination ou un site",searchPh:"Rechercher : Louxor, désert…",searchHint:"Les résultats se mettent à jour pendant la saisie",
@@ -669,7 +669,7 @@ Object.assign(S.ar,{bnHome:"الرئيسية",bnMarket:"السوق",bnProfile:"�
  exploreTitle:"الوجهات والمعالم",countOne:"مكان واحد",countMany:"أماكن"});
 Object.assign(S.en,{bnHome:"Home",bnMarket:"Market",bnProfile:"Profile",bnMessages:"Messages",
  exploreTitle:"Destinations and sights",countOne:"place",countMany:"places"});
-S.fr=Object.assign(S.fr||{},{skip:"Aller au contenu",brand:"Égypte",brandSub:"Guide de voyage",langBtn:"العربية",
+S.fr=Object.assign(S.fr||{},{skip:"Aller au contenu",brand:"MARAFI",brandSub:"Marketplace",langBtn:"العربية",
  heroKicker:"Sept destinations, un seul pays",heroTitle:"Découvrez l'Égypte",
  heroSub:"Des pyramides de Gizeh à l'oasis de Siwa : un guide pratique des grandes destinations, quand partir et comment se déplacer.",
  searchLabel:"Chercher une destination ou un site",searchPh:"Chercher : Louxor, plongée, désert…",searchHint:"Les résultats se mettent à jour pendant la saisie",
@@ -1021,9 +1021,9 @@ function applyLang(){
   $$(".lang-opt").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang")===L ? "true":"false");
   });
-  document.title = L==="ar" ? "دليل مصر | Egypt Travel Guide"
-    : (L==="en" ? "Egypt Travel Guide | Discover Egypt"
-                : "Guide de voyage en Égypte | Découvrez l'Égypte");
+  document.title = L==="ar" ? "مرافي | MARAFI"
+    : (L==="en" ? "MARAFI | Discover Egypt"
+                : "MARAFI | Découvrez l'Égypte");
   $("#q").value=state.q;
   renderChips(); renderCards(); renderPractical(); renderCredits();
   if(window.__piRelabel) window.__piRelabel();

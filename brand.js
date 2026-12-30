@@ -1,17 +1,16 @@
 /* The app's name and framing, in one place.
  *
- * The marketplace is no longer Egypt-only, but the name has not been settled
- * yet. So the name stays exactly as it is today and lives here: change
- * nameAr / nameEn below and every page that loads this file follows, without
- * touching the copy of any other page. The country the app started in is
- * homeCountry; everything else about countries lives in countries.js.
+ * The name was settled on 30 Dec 2026: MARAFI / مرافي. It lives here, so
+ * changing nameAr / nameEn below renames every page that loads this file
+ * without touching the copy of any other page. The country the app started in
+ * is homeCountry; everything else about countries lives in countries.js.
  */
 window.ETGBRAND = (function () {
   "use strict";
 
   var BRAND = {
-    nameAr: "دليل مصر",
-    nameEn: "Egypt Travel Guide",
+    nameAr: "مرافي",
+    nameEn: "MARAFI",
     homeCountry: "EG"
   };
 
@@ -39,3 +38,4 @@ window.ETGBRAND = (function () {
 
   return { BRAND: BRAND, apply: apply };
 })();
+
