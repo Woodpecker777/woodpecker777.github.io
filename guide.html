@@ -711,9 +711,9 @@ CATS.push(
  {id:"marine",ar:"محميات بحرية",en:"Marine reserves",fr:"Réserves marines"},
  {id:"reserve",ar:"محميات طبيعية",en:"Nature reserves",fr:"Réserves naturelles"}
 );
-Object.assign(S.ar,{bnHome:"الرئيسية",bnMarket:"استكشف",bnProfile:"حسابي",bnMessages:"رسايلي",
+Object.assign(S.ar,{bnHome:"الرئيسية",bnGuide:"الدليل",bnMarket:"استكشف",bnProfile:"حسابي",bnMessages:"رسايلي",
  exploreTitle:"الوجهات والمعالم",countOne:"مكان واحد",countMany:"أماكن"});
-Object.assign(S.en,{bnHome:"Home",bnMarket:"Market",bnProfile:"Profile",bnMessages:"Messages",
+Object.assign(S.en,{bnHome:"Home",bnGuide:"Guide",bnMarket:"Market",bnProfile:"Profile",bnMessages:"Messages",
  exploreTitle:"Destinations and sights",countOne:"place",countMany:"places"});
 S.fr=Object.assign(S.fr||{},{skip:"Aller au contenu",brand:"MARAFI",brandSub:"Marketplace",langBtn:"العربية",
  heroKicker:"Sept destinations, un seul pays",heroTitle:"Découvrez l'Égypte",
@@ -730,7 +730,7 @@ S.fr=Object.assign(S.fr||{},{skip:"Aller au contenu",brand:"MARAFI",brandSub:"Ma
  creditsSum:"Crédits et licences des photos",creditsNote:"Chaque photo provient de Wikimedia Commons sous la licence indiquée à côté.",
  sHighlights:"À voir",sWhen:"Quand partir",sMove:"Se déplacer",sTips:"Conseils locaux",
  countOne:"lieu",countMany:"lieux",close:"Fermer",
- bnHome:"Accueil",bnMarket:"Marché",bnProfile:"Profil",bnMessages:"Messages"});
+ bnHome:"Accueil",bnGuide:"Guide",bnMarket:"Marché",bnProfile:"Profil",bnMessages:"Messages"});
 DATA.push(
 {id:"gem",img:IMG.gem,tags:["museum","history"],
  kw:["gem","grand egyptian museum","tutankhamun","ramses","متحف","المتحف المصري الكبير","المتحف الكبير","توت عنخ آمون","رمسيس","الهرم","giza","جيزة"],
@@ -1280,10 +1280,10 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 })();
 </script>
 <nav class="bottomnav" aria-label="التنقل">
-  <a class="bn" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg><span>الرئيسية</span></a>
-  <a class="bn on" href="guide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2 2 0 0 1 7 3.5h11v17H7a2 2 0 0 0-2 2z"/><path d="M5 18.5h13"/></svg><span>الدليل</span></a>
-  <a class="bn" href="market.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/></svg><span>استكشف</span></a>
-  <a class="bn" href="my.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.6-3.6 4-5.2 7-5.2s5.4 1.6 7 5.2"/></svg><span>حسابي</span></a>
+  <a class="bn" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg><span data-i18n="bnHome">الرئيسية</span></a>
+  <a class="bn on" href="guide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2 2 0 0 1 7 3.5h11v17H7a2 2 0 0 0-2 2z"/><path d="M5 18.5h13"/></svg><span data-i18n="bnGuide">الدليل</span></a>
+  <a class="bn" href="market.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/></svg><span data-i18n="bnMarket">استكشف</span></a>
+  <a class="bn" href="my.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.6-3.6 4-5.2 7-5.2s5.4 1.6 7 5.2"/></svg><span data-i18n="bnProfile">حسابي</span></a>
 </nav>
 </body>
 </html>
