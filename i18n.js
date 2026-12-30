@@ -754,6 +754,10 @@ window.MARAFI_DICT={
     if(vars) s=s.replace(/\{(\w+)\}/g,function(_,n){ return vars[n]!=null?vars[n]:""; });
     return s;
   }
+  function num(n){
+    if(LANG==="ar"){ try{ return new Intl.NumberFormat("ar-EG").format(n); }catch(e){ return String(n); } }
+    try{ return new Intl.NumberFormat("en-US").format(n); }catch(e){ return String(n); }
+  }
   function digits(x){ return LANG==="ar" ? String(x).replace(/\d/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[+c];}) : String(x); }
   function plural(kind,n){
     var d=digits(n);
@@ -907,6 +911,6 @@ window.MARAFI_DICT={
         attributes:true, attributeFilter:["placeholder","aria-label","title","alt"]});
     }
   }
-  window.MARAFI_LANG={get:function(){return LANG;},set:set,apply:function(){collect(document.body);paint();},t:t,plural:plural,dict:D};
+  window.MARAFI_LANG={get:function(){return LANG;},set:set,apply:function(){collect(document.body);paint();},t:t,plural:plural,num:num,dict:D};
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
 })();

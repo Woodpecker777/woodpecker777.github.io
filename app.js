@@ -5,18 +5,20 @@ window.ETG = (function () {
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
+  /* dates follow the app language: Arabic keeps Arabic-Indic digits, English and French use Latin */
+  function locale() { return (window.MARAFI_LANG && MARAFI_LANG.get() !== "ar") ? "en-GB" : "ar-EG"; }
   function fmtDate(iso) {
     if (!iso) return "";
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "";
-    try { return d.toLocaleString("ar-EG", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" }); }
+    try { return d.toLocaleString(locale(), { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" }); }
     catch (e) { return d.toISOString().slice(0, 16).replace("T", " "); }
   }
   function fmtShort(iso) {
     if (!iso) return "";
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "";
-    try { return d.toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" }); }
+    try { return d.toLocaleDateString(locale(), { year: "numeric", month: "short", day: "numeric" }); }
     catch (e) { return d.toISOString().slice(0, 10); }
   }
 
@@ -219,3 +221,4 @@ window.ETG = (function () {
     showLoginCard: showLoginCard, showRetry: showRetry
   };
 })();
+
