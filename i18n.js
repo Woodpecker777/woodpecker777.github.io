@@ -783,7 +783,16 @@ window.MARAFI_DICT={
     }
     return d;
   }
-  var nodes=[], attrs=[], titleRaw=null, lastTitle=null;
+  var nodes=[], attrs=[], titleOrig=null, titleWritten=null;
+  function paintTitle(){
+    var cur=document.title;
+    if(titleOrig===null){ titleOrig=cur; }
+    else if(titleWritten!==null && cur!==titleWritten){ titleOrig=cur; }
+    var k=(titleOrig||"").trim();
+    var out=D[k] ? titleOrig.replace(k,t(k)) : titleOrig;
+    if(out!==cur) document.title=out;
+    titleWritten=document.title;
+  }
   function skip(el){
     while(el){
       if(el.nodeType===1){
@@ -832,10 +841,7 @@ window.MARAFI_DICT={
   function paint(){
     for(var i=0;i<nodes.length;i++){ var o=nodes[i]; o.n.nodeValue=o.raw.replace(o.key,t(o.key)); }
     for(var j=0;j<attrs.length;j++){ var a=attrs[j]; a.el.setAttribute(a.name,a.raw.replace(a.key,t(a.key))); }
-    if(titleRaw===null) titleRaw=document.title;
-    lastTitle=document.title;
-    var tk=titleRaw.trim();
-    if(D[tk]) document.title=titleRaw.replace(tk,t(tk));
+    paintTitle();
   }
   function markSwitch(){
     var bs=document.querySelectorAll(".lang-opt");
@@ -892,7 +898,7 @@ window.MARAFI_DICT={
             }
           }
         }
-        if(lastTitle!==null && document.title!==lastTitle){ titleRaw=document.title; touched=true; }
+        if(document.title!==titleWritten){ touched=true; }
         if(touched){ busy=true; paint(); busy=false; }
       });
       obs.observe(document.documentElement,{childList:true,subtree:true,characterData:true,
