@@ -68,7 +68,7 @@ window.ETGMARKET = (function () {
       if (countEl) {
         countEl.textContent = items.length === 0
           ? ""
-          : (items.length === 1 ? "مزود واحد" : items.length + " مزودين");
+          : (window.MARAFI_LANG ? MARAFI_LANG.plural("providers", items.length) : items.length + " مزودين");
       }
       if (emptyEl) {
         emptyEl.hidden = items.length !== 0;
@@ -163,7 +163,7 @@ window.ETGMARKET = (function () {
       if (country) {
         countryLink.hidden = false;
         countryLink.href = "country.html?c=" + encodeURIComponent(country);
-        countryLink.textContent = "صفحة " + C.name(country) + " ›";
+        countryLink.textContent = window.MARAFI_LANG ? MARAFI_LANG.t("صفحة {name} ›", {name: C.name(country)}) : ("صفحة " + C.name(country) + " ›");
       } else {
         countryLink.hidden = true;
       }
@@ -238,3 +238,4 @@ window.ETGMARKET = (function () {
 
   return { mount: mount };
 })();
+

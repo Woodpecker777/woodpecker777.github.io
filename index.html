@@ -127,7 +127,7 @@ main{position:relative; z-index:1}
 .tab.on::before{content:""; position:absolute; inset:6px 8px; border-radius:16px; background:rgba(138,52,142,.16)}
 .tab span{position:relative}
 </style>
-<script src="lang.js?v=1" defer></script>
+<script src="i18n.js?v=1" defer></script>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -143,11 +143,7 @@ main{position:relative; z-index:1}
         <circle cx="12" cy="8.5" r="3.6"/><path d="M5.2 19.6c1.7-3.5 4.1-5.1 6.8-5.1s5.1 1.6 6.8 5.1"/>
       </svg>
     </a>
-      <div class="lang-switch" role="group" aria-label="Language / اللغة / Langue">
-        <button type="button" class="lang-opt" data-lang="ar" lang="ar" aria-pressed="true">عربي</button>
-        <button type="button" class="lang-opt" data-lang="en" lang="en" aria-pressed="false">EN</button>
-        <button type="button" class="lang-opt" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
-      </div>
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language / اللغة / Langue"></div>
   </header>
 
   <form class="pill" id="searchForm" action="market.html" method="get" role="search">
@@ -232,20 +228,8 @@ main{position:relative; z-index:1}
   function num(n) {
     try { return new Intl.NumberFormat("ar-EG").format(n); } catch (e) { return String(n); }
   }
-  function citiesLabel(n) {
-    if (!n) return "مفيش مدن لسه";
-    if (n === 1) return "مدينة واحدة";
-    if (n === 2) return "مدينتان";
-    if (n <= 10) return num(n) + " مدن";
-    return num(n) + " مدينة";
-  }
-  function hostsLabel(n) {
-    if (!n) return "مفيش مضيفين لسه";
-    if (n === 1) return "مضيف واحد";
-    if (n === 2) return "مضيفان";
-    if (n <= 10) return num(n) + " مضيفين";
-    return num(n) + " مضيف";
-  }
+  function citiesLabel(n) { return (window.MARAFI_LANG ? MARAFI_LANG.plural("cities", n) : num(n) + " مدينة"); }
+  function hostsLabel(n) { return (window.MARAFI_LANG ? MARAFI_LANG.plural("hosts", n) : num(n) + " مضيف"); }
   function countryOf(p) { return C.normalise(p.country || C.DEFAULT_COUNTRY); }
   function countryName(p) { return C.name(countryOf(p)); }
   function el(tag, cls, text) {
